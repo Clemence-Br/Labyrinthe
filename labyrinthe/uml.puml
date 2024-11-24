@@ -8,4 +8,48 @@ class Main
     + main(args : String)
 }
 
+package model {
+    class Tile {
+            -orientation : Integer
+            -inputs : boolean[4]
+            -coord : int[2]
+
+            +<<Create>> Tile()
+            +getType(): Type
+            +getPosition: int[2]
+            +rotate()
+            +move(direction : Side)
+    }
+
+    class BoardGame{
+        +<<Create>> BoardGame()
+    }
+
+    class Player{
+       -name : String
+       -position : int[2]
+       -goals : Goal[*]
+
+        +<<Create>> Player()
+        +move(direction : Side)
+    }
+
+    enum Goal{
+
+    }
+
+    enum Side {
+        TOP
+        RIGHT
+        BOTTOM
+        LEFT
+    }
+
+    enum Type {
+        STRAIGHT
+        ANGLE
+        T
+    }
+}
+
 @enduml
