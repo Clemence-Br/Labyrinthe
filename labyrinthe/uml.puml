@@ -16,9 +16,10 @@ package model {
 
             +<<Create>> Tile()
             +getType(): Type
-            +getPosition: int[2]
+            +getPosition(): int[2]
             +rotate()
             +move(direction : Side)
+            +getInputOnSide(side : Side): boolean
     }
 
     class BoardGame{
@@ -51,5 +52,15 @@ package model {
         T
     }
 }
+package controller {
+}
+package view {
+ class DisplayBoard extends JFrame{}
+ class DisplayPlayer extends JFrame{}
+}
+
+Tile ..> Side : uses
+Tile ..> Type : return
+Player ..> Side : uses
 
 @enduml
