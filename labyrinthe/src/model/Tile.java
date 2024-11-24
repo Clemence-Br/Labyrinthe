@@ -1,0 +1,93 @@
+package model;
+
+public class Tile {
+    private int _orientation; //est ce que c'est utile comme on a les inputs ?
+    private boolean[] _inputs; //True des cotes ou il y a un chemin
+    private int[] _coord; //coordonees (x,y) de la tuile sur le plateau
+
+    public Tile(){
+        _orientation = 1;
+        _inputs = new  boolean[4];
+        _coord  = new int[2];
+    }
+
+    /**
+     * @return le type Type de tuile
+     */
+    public Type getType(){
+        int counter = 0; //Nombre de true dans le tableau
+        int iFirst = -1; //index du premier true
+        int iSecond = -1; //index du deuxieme true
+        for(int i = 0; i < 4 ; i++){
+            if (_inputs[i]){
+                counter ++;
+                if (iFirst == -1){
+                    iFirst = i;
+                }
+                else {
+                    iSecond = i;
+                }
+            }
+        }
+
+        if (counter == 3){
+            return Type.T;
+        }
+        else if ((iSecond - iFirst == 1 ) || (iFirst == 0 &&iSecond == 3 )){
+            return Type.ANGLE;
+        }
+        return Type.STRAIGHT;
+    }
+
+    /**
+     * donne les coordonnées (x,y) de la tuile
+     * @return un tableau de 2 int contenant les coord
+     */
+    public int[] getPosition(){
+        return _coord;
+    }
+
+    /**
+     * fait tourner la tuile de 90 degres dans le sens horaire
+     */
+    public void rotate(){
+        //On met a jour _inputs
+        boolean temp = _inputs[4]; // Sauvegarde du dernier élément
+        for (int i = 3 ; i > 0; i--)
+        {
+            _inputs[i] = _inputs[i - 1]; //décalde chaque élément de 1 vers la droite
+        }
+        _inputs[0] = temp; // Déplace la dernière valeur en première position
+
+        //Puis on met a jour orientation
+        _orientation = (_orientation + 1) % 4;
+    }
+
+    /**
+     * decale la tuile d'une case du plateau dans la direction demandee, met a jour les coordonnees
+     * @param direction la direction Side dans laquelle bouger la tuile
+     */
+    public void move(Side direction){
+        switch (direction){
+            case TOP -> _coord[1] = (_coord[1] + 1) % 7 ;
+            case BOTTOM -> _coord[1] = (_coord[1] + 6) % 7 ;
+            case RIGHT -> _coord[0] = (_coord[0] + 1) % 7 ;
+            case LEFT -> _coord[0] = (_coord[0] + 6) % 7 ;
+        }
+    }
+
+    /**
+     * permet de savoir si un chemin passe par un cote
+     * @param side le cote pour lequel on veut savoir
+     * @return true si un chemin traverse se cote, false sinon
+     */
+    public boolean getInputOnSide(Side side){
+        return switch (side) {
+            case TOP -> _inputs[Side.TOP.ordinal()];
+            case RIGHT -> _inputs[Side.RIGHT.ordinal()];
+            case BOTTOM -> _inputs[Side.BOTTOM.ordinal()];
+            case LEFT -> _inputs[Side.LEFT.ordinal()];
+        };
+    }
+
+}
