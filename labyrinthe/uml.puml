@@ -19,6 +19,7 @@ package model {
             +getPosition(): Integer[2]
             +rotate()
             +move(direction : Side)
+            +insertTileAt(coord : Integer[2])
             +getInputOnSide(side : Side): boolean
     }
 

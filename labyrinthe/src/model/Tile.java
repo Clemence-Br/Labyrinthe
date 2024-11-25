@@ -69,10 +69,14 @@ public class Tile {
      */
     public void move(Side direction){
         switch (direction){
-            case TOP -> _coord[1] = (_coord[1] + 1) % 7 ;
-            case BOTTOM -> _coord[1] = (_coord[1] + 6) % 7 ;
-            case RIGHT -> _coord[0] = (_coord[0] + 1) % 7 ;
-            case LEFT -> _coord[0] = (_coord[0] + 6) % 7 ;
+            case TOP -> _coord[1] = _coord[1] + 1  ;
+            case BOTTOM -> _coord[1] = _coord[1] - 1 ;
+            case RIGHT -> _coord[0] = _coord[0] + 1 ;
+            case LEFT -> _coord[0] = _coord[0] - 1 ;
+        }
+        if (_coord[0] < 0 || _coord[0] > 6 || _coord[1] < 0 || _coord[1] > 6){
+            _coord[0] = -1;
+            _coord[1] = -1;
         }
     }
 
