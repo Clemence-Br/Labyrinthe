@@ -7,7 +7,9 @@ public class Player {
     private ArrayList<Goal> _goals; //La liste des objectifs que le joueur doit récupérer
     private int done; //Le nombre qu'il a déjà récupéré
 
-    public Player(){}
+    public Player(int[] coord){
+        _position = coord;
+    }
 
     public void move(Side direction){
         //on recupere la tuile sur laquell on est

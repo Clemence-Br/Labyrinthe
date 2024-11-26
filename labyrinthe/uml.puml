@@ -21,6 +21,8 @@ package model {
             +move(direction : Side)
             +setCoord(coord : Integer[2])
             +getInputOnSide(side : Side): boolean
+            -notifyMove()
+            -notifyRotate()
     }
 
     class BoardGame{
@@ -42,9 +44,9 @@ package model {
        +getNbGoalsDone():Integer
        +getPosition(): Integer[2]
        +getNextGoal():Goal
+       -notifyMove()
+       -notifyNextGoal()
     }
-
-
 
     class playerFactory{
         +<<Create>> playerFactory()
@@ -54,29 +56,21 @@ package model {
         +createPlayerRightDown() : Player
     }
 
+    interface PlayerObserver{
+        +reactToMove(coord : Integer[2])
+        +reactToNextGoal()
+    }
+
+    interface TileObserver{
+         +reactToMove(coord Integer[2])
+         +reactToRotate()
+    }
 
     enum Goal{
-        BAGUETTE
-        CRISTAL
-        PIERRE
-        CLÉ
-        AMULETTE
-        ANNEAU
-        COURONNE
-        STATUE
-        CALICE
-        LIVRE
-        MIROIR
-        ORBE
-        CARTE
-        FRAGMENT
-        SCEAU
-        PLUME
-        ÉPÉE
-        TALISMAN
-        LANTERNE
-        RUNE
-        FIOLE
+        BAGUETTE, CRISTAL, PIERRE, CLÉ, AMULETTE, ANNEAU,
+        STATUE, CALICE, LIVRE, MIROIR, COURONNE,
+        ORBE, CARTE, FRAGMENT,SCEAU, PLUME,
+        ÉPÉE, TALISMAN, LANTERNE, RUNE, FIOLE
     }
 
     enum Side {
@@ -97,8 +91,15 @@ package controller {
 }
 
 package view {
- class DisplayBoard extends JFrame{}
- class DisplayPlayer extends JFrame{}
+    class DisplayBoard extends JFrame implements model.TileObserver, model.PlayerObserver{
+        +reactToMove(coord : Integer[2])
+        +reactToNextGoal()
+    }
+
+    class DisplayPlayer extends JFrame implements model.PlayerObserver{
+        +reactToMove(coord Integer[2])
+        +reactToRotate()
+    }
 }
 
 playerFactory ..> Player : uses
@@ -111,8 +112,10 @@ BoardGame ..> playerFactory : uses
 Tile "1" *---> "1\n\n -_goal\t" Goal : owns >
 Tile ..> Side : uses
 Tile ..> Type : return
+Tile "*" *---> "1\n*\n -m_observers\t" TileObserver : notify >
 
 Player "1" o---> "1\n*\n -_goals\t" Goal : owns >
 Player ..> Side : uses
+Player "*" *---> "1\n*\n -m_observers\t" PlayerObserver : notify >
 
 @enduml

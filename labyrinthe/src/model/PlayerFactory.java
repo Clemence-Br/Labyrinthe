@@ -1,7 +1,7 @@
 package model;
 
-public class playerFactory {
-    public playerFactory(){}
+public class PlayerFactory {
+    public PlayerFactory(){}
 
     public Player createPlayerLeftUp(){return new Player(new int[]{0, 7});}
 
