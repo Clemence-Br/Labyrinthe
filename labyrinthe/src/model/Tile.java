@@ -75,9 +75,16 @@ public class Tile {
             case LEFT -> _coord[0] = _coord[0] - 1 ;
         }
         if (_coord[0] < 0 || _coord[0] > 6 || _coord[1] < 0 || _coord[1] > 6){
-            _coord[0] = -1;
-            _coord[1] = -1;
+            int[] coord = {-1,-1};
+            setCoord(coord);
         }
+    }
+
+    /**
+     * donne des nouvelles coordonnées à la tuile
+     */
+    public void setCoord(int[] coord){
+        this._coord = coord;
     }
 
     /**
