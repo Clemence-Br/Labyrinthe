@@ -135,4 +135,12 @@ Player "1" o---> "1\n*\n -_goalsDone\t" Goal : owns >
 Player ..> Side : uses
 Player "*" *---> "1\n*\n -m_observers\t" PlayerObserver : notify >
 
+GameTurn "1" *---> "1\n\n -_players\t" Player : owns >
+GameTurn ..> Side : uses
+
+BoardGameController "1" o---> "1\n -_gameTurn\n\t" GameTurn : owns >
+BoardGameController "1" o---> "1\n -_board\n\t" BoardGame : owns >
+DisplayBoard ..> BoardGameController : uses
+DisplayPlayer ..> BoardGameController : uses
+
 @enduml
