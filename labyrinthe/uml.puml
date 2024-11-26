@@ -9,7 +9,7 @@ class Main
 }
 
 package model {
-    class Tile {
+    class Tile{
             -_orientation : Integer
             -_inputs : boolean[4]
             -_coord : Integer[2]
@@ -26,12 +26,20 @@ package model {
     }
 
     class BoardGame{
-        #giveCoord() : Integer[2]
-        -outTile : Tile
+        #_giveCoord() : Integer[2]
+        -_outTile : Tile
 
         +<<Create>> BoardGame()
         +moveLine(index : Integer, direction : Side)
         +getTileAt(coord Integer[2]) : Tile
+    }
+
+    class GameTurn{
+        -_currentPlayer : Player
+        -_lastTileLocation : Integer
+        -_lastTileDirection : Side
+        -_tilePlaced : boolean
+        -_endTurn : boolean
     }
 
     class Player{
@@ -48,8 +56,8 @@ package model {
        -notifyNextGoal()
     }
 
-    class playerFactory{
-        +<<Create>> playerFactory()
+    class PlayerFactory{
+        +<<Create>> PlayerFactory()
         +createPlayerLeftUp() : Player
         +createPlayerLeftDown() : Player
         +createPlayerRightUp() : Player
@@ -88,6 +96,14 @@ package model {
 }
 
 package controller {
+    class BoardGameController{
+        +<<Create>> BoardGameController()
+        +moveLine(index : Integer, direction : Side)
+        +rotate()
+        +moveTile(direction : Side)
+        +movePlayer(direction : Side)
+        +endTurn()
+    }
 }
 
 package view {
@@ -102,12 +118,12 @@ package view {
     }
 }
 
-playerFactory ..> Player : uses
+PlayerFactory ..> Player : uses
 
 BoardGame "*" *---> "1\n*\n -_players\t" Player : owns >
 BoardGame "*" *---> "1\n[7][7]\n -_tiles\t" Tile : owns >
 BoardGame ..> Side : uses
-BoardGame ..> playerFactory : uses
+BoardGame ..> PlayerFactory : uses
 
 Tile "1" *---> "1\n\n -_goal\t" Goal : owns >
 Tile ..> Side : uses
@@ -115,6 +131,7 @@ Tile ..> Type : return
 Tile "*" *---> "1\n*\n -m_observers\t" TileObserver : notify >
 
 Player "1" o---> "1\n*\n -_goals\t" Goal : owns >
+Player "1" o---> "1\n*\n -_goalsDone\t" Goal : owns >
 Player ..> Side : uses
 Player "*" *---> "1\n*\n -m_observers\t" PlayerObserver : notify >
 
