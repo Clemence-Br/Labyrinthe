@@ -19,58 +19,24 @@ package model {
             +getPosition(): Integer[2]
             +rotate()
             +move(direction : Side)
-            +insertTileAt(coord : Integer[2])
+            +setCoord(coord : Integer[2])
             +getInputOnSide(side : Side): boolean
     }
 
     class BoardGame{
         #giveCoord() : Integer[2]
+        -outTile : Tile
 
         +<<Create>> BoardGame()
         +moveLine(index : Integer, direction : Side)
+        +getTileAt(coord Integer[2]) : Tile
     }
 
     class Player{
        -_position : Integer[2]
        -_done : Integer
 
-       +<<Create>> Player()
-       +move(direction : Side)
-       +nextGoal()
-    }
-
-    class PlayerLeftUp extends Player{
-       -_position : Integer[2]
-       -_done : Integer
-
-       +<<Create>> Player()
-       +move(direction : Side)
-       +nextGoal()
-    }
-
-    class PlayerLeftDown extends Player{
-       -_position : Integer[2]
-       -_done : Integer
-
-       +<<Create>> Player()
-       +move(direction : Side)
-       +nextGoal()
-    }
-
-    class PlayerRightUp extends Player{
-       -_position : Integer[2]
-       -_done : Integer
-
-       +<<Create>> Player()
-       +move(direction : Side)
-       +nextGoal()
-    }
-
-    class PlayerRightDown extends Player{
-       -_position : Integer[2]
-       -_done : Integer
-
-       +<<Create>> Player()
+       +<<Create>> Player(coord : Integer[2])
        +move(direction : Side)
        +nextGoal()
     }
@@ -131,14 +97,11 @@ package view {
 }
 
 playerFactory ..> Player : uses
-playerFactory ..> PlayerLeftDown : uses
-playerFactory ..> PlayerRightDown : uses
-playerFactory ..> PlayerRightUp : uses
-playerFactory ..> PlayerLeftUp : uses
 
 BoardGame "*" *---> "1\n*\n -_players\t" Player : owns >
 BoardGame "*" *---> "1\n[7][7]\n -_tiles\t" Tile : owns >
 BoardGame ..> Side : uses
+BoardGame ..> playerFactory : uses
 
 Tile "1" *---> "1\n\n -_goal\t" Goal : owns >
 Tile ..> Side : uses
