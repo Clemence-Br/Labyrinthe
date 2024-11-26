@@ -37,6 +37,9 @@ package model {
        +<<Create>> Player()
        +move(direction : Side)
        +nextGoal()
+       +getNbGoalsDone():Integer
+       +getPosition(): Integer[2]
+       +getNextGoal():Goal
     }
 
     class PlayerLeftUp extends Player{
