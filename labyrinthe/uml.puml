@@ -75,7 +75,7 @@ package model {
     }
 
     interface TileObserver{
-         +reactToMove(coord Integer[2])
+         +reactToIsMoved(coord Integer[2])
          +reactToRotate()
     }
 
@@ -114,7 +114,9 @@ package controller {
 package view {
     class DisplayBoard extends JFrame implements model.TileObserver, model.PlayerObserver{
         +reactToMove(coord : Integer[2])
+        +reactToIsMoved(coord : Integer[2])
         +reactToNextGoal()
+        +reactToRotate()
     }
 
     class DisplayPlayer extends JFrame implements model.PlayerObserver{
@@ -146,7 +148,14 @@ GameTurn ..> Direction : uses
 
 BoardGameController "1" o---> "1\n -_gameTurn\n\t" GameTurn : owns >
 BoardGameController "1" o---> "1\n -_board\n\t" BoardGame : owns >
+
 DisplayBoard ..> BoardGameController : uses
 DisplayPlayer ..> BoardGameController : uses
+
+Main ..> BoardGameController : > <<create>>
+Main ..> DisplayPlayer : > <<uses>>
+Main ..> DisplayBoard : > <<uses>>
+
+
 
 @enduml
