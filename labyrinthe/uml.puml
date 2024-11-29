@@ -18,9 +18,9 @@ package model {
             +getType(): Type
             +getPosition(): Integer[2]
             +rotate()
-            +move(direction : Side)
+            +move(direction : Direction)
             +setCoord(coord : Integer[2])
-            +getInputOnSide(side : Side): boolean
+            +getInputOnSide(side : Direction): boolean
             -notifyMove()
             -notifyRotate()
     }
@@ -28,16 +28,23 @@ package model {
     class BoardGame{
         +<<Create>> BoardGame()
         #giveCoord(tile : Tile) : Integer[2]
-        +moveLine(index : Integer, direction : Side)
+        +moveLine(index : Integer, direction : Direction)
         +getTileAt(coord Integer[2]) : Tile
     }
 
     class GameTurn{
         -_currentPlayer : Player
         -_lastTileLocation : Integer
-        -_lastTileDirection : Side
+        -_lastMoveDirection : Direction
         -_tilePlaced : boolean
         -_endTurn : boolean
+
+        + <<create>> Player()
+        + getLastTileLocation(): Integer
+        + getLastMoveDirection(): Direction
+        + tileHasBeenPlaced(): boolean
+        + turnHasEnded(): boolean
+
     }
 
     class Player{
@@ -45,7 +52,7 @@ package model {
        -_done : Integer
 
        +<<Create>> Player(coord : Integer[2]))
-       +move(direction : Side)
+       +move(direction : Direction)
        +nextGoal()
        +getNbGoalsDone():Integer
        +getPosition(): Integer[2]
@@ -79,7 +86,7 @@ package model {
         ÉPÉE, TALISMAN, LANTERNE, RUNE, FIOLE
     }
 
-    enum Side {
+    enum Direction {
         TOP
         RIGHT
         BOTTOM
@@ -96,10 +103,10 @@ package model {
 package controller {
     class BoardGameController{
         +<<Create>> BoardGameController()
-        +moveLine(index : Integer, direction : Side)
+        +moveLine(index : Integer, direction : Direction)
         +rotate()
-        +moveTile(direction : Side)
-        +movePlayer(direction : Side)
+        +moveTile(direction : Direction)
+        +movePlayer(direction : Direction)
         +endTurn()
     }
 }
@@ -121,21 +128,21 @@ PlayerFactory ..> Player : uses
 BoardGame "1" *---> "1\n*\n -_players\t" Player : owns >
 BoardGame "1" *---> "1\n -_outTile\t" Tile : owns >
 BoardGame "1" *---> "1\n[7][7]\n -_tiles\t" Tile : owns >
-BoardGame ..> Side : uses
+BoardGame ..> Direction : uses
 BoardGame ..> PlayerFactory : uses
 
 Tile "1" *---> "1\n\n -_goal\t" Goal : owns >
-Tile ..> Side : uses
+Tile ..> Direction : uses
 Tile ..> Type : return
 Tile "*" *---> "1\n*\n -m_observers\t" TileObserver : notify >
 
 Player "1" o---> "1\n*\n -_goals\t" Goal : owns >
 Player "1" o---> "1\n*\n -_goalsDone\t" Goal : owns >
-Player ..> Side : uses
+Player ..> Direction : uses
 Player "*" *---> "1\n*\n -m_observers\t" PlayerObserver : notify >
 
-GameTurn "1" *---> "1\n\n -_players\t" Player : owns >
-GameTurn ..> Side : uses
+GameTurn "1" *---> "1\n\n -_currentPlayer\t" Player : owns >
+GameTurn ..> Direction : uses
 
 BoardGameController "1" o---> "1\n -_gameTurn\n\t" GameTurn : owns >
 BoardGameController "1" o---> "1\n -_board\n\t" BoardGame : owns >
