@@ -81,7 +81,7 @@ package model {
     }
 
     interface GameObserver{
-         reactToNextPlayerTurn(player : Player)
+         reactToNextPlayerTurn()
     }
 
     enum Goal{
@@ -129,7 +129,7 @@ package view {
         +reactToRotate()
     }
 
-    class Game extends JFrame implements model.GameObserver{
+    class DisplayGame extends JFrame implements model.GameObserver{
         +reactToNextPlayerTurn(player : Player)
     }
 }
@@ -165,8 +165,7 @@ DisplayBoard ..> BoardGameController : uses
 DisplayPlayer ..> BoardGameController : uses
 
 Main ..> BoardGameController : > <<create>>
-Main ..> DisplayPlayer : > <<uses>>
-Main ..> DisplayBoard : > <<uses>>
+Main ..> view : > <<uses>>
 
 
 
