@@ -2,11 +2,11 @@ package controller;
 
 import model.BoardGame;
 import model.Direction;
-import model.GameTurn;
+import model.Game;
 
 public class BoardGameController {
     private BoardGame _board ;
-    private GameTurn _gameTurn ;
+    private Game _game ;
 
     public BoardGameController(){
 

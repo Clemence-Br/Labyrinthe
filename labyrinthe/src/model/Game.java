@@ -1,13 +1,17 @@
 package model;
 
-public class GameTurn {
+import java.util.ArrayList;
+
+public class Game {
+    private ArrayList<Player> _players;
+    private BoardGame _boardGame;
     private Player _currentPlayer;
     private int _lastTileLocation;
     private Direction _lastMoveDirection;
     private boolean _tilePlaced;
     private boolean _endTurn;
 
-    public GameTurn(){
+    public Game(){
 
     }
 

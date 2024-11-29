@@ -32,19 +32,20 @@ package model {
         +getTileAt(coord Integer[2]) : Tile
     }
 
-    class GameTurn{
+    class Game{
         -_currentPlayer : Player
         -_lastTileLocation : Integer
         -_lastMoveDirection : Direction
         -_tilePlaced : boolean
         -_endTurn : boolean
 
-        + <<create>> Player()
+        + <<create>> Game()
         + getLastTileLocation(): Integer
         + getLastMoveDirection(): Direction
         + tileHasBeenPlaced(): boolean
         + turnHasEnded(): boolean
-
+        + nextPlayerTurn()
+        -notifyNextPlayerTurn()
     }
 
     class Player{
@@ -77,6 +78,10 @@ package model {
     interface TileObserver{
          +reactToIsMoved(coord Integer[2])
          +reactToRotate()
+    }
+
+    interface GameObserver{
+         reactToNextPlayerTurn(player : Player)
     }
 
     enum Goal{
@@ -120,14 +125,17 @@ package view {
     }
 
     class DisplayPlayer extends JFrame implements model.PlayerObserver{
-        +reactToMove(coord Integer[2])
+        +reactToMove(coord : Integer[2])
         +reactToRotate()
+    }
+
+    class Game extends JFrame implements model.GameObserver{
+        +reactToNextPlayerTurn(player : Player)
     }
 }
 
 PlayerFactory ..> Player : uses
 
-BoardGame "1" *---> "1\n*\n -_players\t" Player : owns >
 BoardGame "1" *---> "1\n -_outTile\t" Tile : owns >
 BoardGame "1" *---> "1\n[7][7]\n -_tiles\t" Tile : owns >
 BoardGame ..> Direction : uses
@@ -143,11 +151,15 @@ Player "1" o---> "1\n*\n -_goalsDone\t" Goal : owns >
 Player ..> Direction : uses
 Player "*" *---> "1\n*\n -m_observers\t" PlayerObserver : notify >
 
-GameTurn "1" *---> "1\n\n -_currentPlayer\t" Player : owns >
-GameTurn ..> Direction : uses
+Game "1" *---> "1\n*\n -_players\t" Player : owns >
+Game "1" *---> "1\n\n -_boardGame\t" BoardGame : owns >
+Game "1" *---> "1\n\n -_currentPlayer\t" Player : owns >
+Game "*" *---> "1\n*\n -m_observers\t" GameObserver : notify >
+Game ..> Direction : uses
 
-BoardGameController "1" o---> "1\n -_gameTurn\n\t" GameTurn : owns >
+BoardGameController "1" o---> "1\n -_game\n\t" Game : owns >
 BoardGameController "1" o---> "1\n -_board\n\t" BoardGame : owns >
+BoardGameController "1" o---> "1\n -_player\n\t" Player : owns >
 
 DisplayBoard ..> BoardGameController : uses
 DisplayPlayer ..> BoardGameController : uses

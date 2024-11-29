@@ -4,7 +4,6 @@ import java.util.ArrayList;
 
 public class BoardGame {
     private int[][] _tiles;
-    private ArrayList<Player> _players;
     private Tile _outTile;
     public BoardGame(){
 
