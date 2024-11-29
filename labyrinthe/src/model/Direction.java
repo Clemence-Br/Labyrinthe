@@ -1,6 +1,6 @@
 package model;
 
-public enum Side {
+public enum Direction {
     TOP,
     RIGHT,
     BOTTOM,

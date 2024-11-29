@@ -67,7 +67,7 @@ public class Tile {
      * decale la tuile d'une case du plateau dans la direction demandee, met a jour les coordonnees
      * @param direction la direction Side dans laquelle bouger la tuile
      */
-    public void move(Side direction){
+    public void move(Direction direction){
         switch (direction){
             case TOP -> _coord[1] = _coord[1] + 1  ;
             case BOTTOM -> _coord[1] = _coord[1] - 1 ;
@@ -89,15 +89,15 @@ public class Tile {
 
     /**
      * permet de savoir si un chemin passe par un cote
-     * @param side le cote pour lequel on veut savoir
+     * @param direction le cote pour lequel on veut savoir
      * @return true si un chemin traverse se cote, false sinon
      */
-    public boolean getInputOnSide(Side side){
-        return switch (side) {
-            case TOP -> _inputs[Side.TOP.ordinal()];
-            case RIGHT -> _inputs[Side.RIGHT.ordinal()];
-            case BOTTOM -> _inputs[Side.BOTTOM.ordinal()];
-            case LEFT -> _inputs[Side.LEFT.ordinal()];
+    public boolean getInputOnSide(Direction direction){
+        return switch (direction) {
+            case TOP -> _inputs[Direction.TOP.ordinal()];
+            case RIGHT -> _inputs[Direction.RIGHT.ordinal()];
+            case BOTTOM -> _inputs[Direction.BOTTOM.ordinal()];
+            case LEFT -> _inputs[Direction.LEFT.ordinal()];
         };
     }
 

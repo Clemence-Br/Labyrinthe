@@ -26,10 +26,8 @@ package model {
     }
 
     class BoardGame{
-        #_giveCoord() : Integer[2]
-        -_outTile : Tile
-
         +<<Create>> BoardGame()
+        #giveCoord(tile : Tile) : Integer[2]
         +moveLine(index : Integer, direction : Side)
         +getTileAt(coord Integer[2]) : Tile
     }
@@ -120,8 +118,9 @@ package view {
 
 PlayerFactory ..> Player : uses
 
-BoardGame "*" *---> "1\n*\n -_players\t" Player : owns >
-BoardGame "*" *---> "1\n[7][7]\n -_tiles\t" Tile : owns >
+BoardGame "1" *---> "1\n*\n -_players\t" Player : owns >
+BoardGame "1" *---> "1\n -_outTile\t" Tile : owns >
+BoardGame "1" *---> "1\n[7][7]\n -_tiles\t" Tile : owns >
 BoardGame ..> Side : uses
 BoardGame ..> PlayerFactory : uses
 
