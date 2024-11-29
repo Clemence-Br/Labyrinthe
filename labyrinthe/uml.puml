@@ -25,6 +25,13 @@ package model {
             -notifyRotate()
     }
 
+    class TileFactory{
+            +<<Create>> TileFactory()
+            +createTileStraight(coord int[], direction Direction) : Tile
+            +createTileAngle(coord int[], direction Direction) : Tile
+            +createTileT(coord int[], direction Direction) : Tile
+    }
+
     class BoardGame{
         +<<Create>> BoardGame()
         #giveCoord(tile : Tile) : Integer[2]
@@ -136,10 +143,12 @@ package view {
 
 PlayerFactory ..> Player : uses
 
+TileFactory ..> Tile : uses
+
 BoardGame "1" *---> "1\n -_outTile\t" Tile : owns >
 BoardGame "1" *---> "1\n[7][7]\n -_tiles\t" Tile : owns >
 BoardGame ..> Direction : uses
-BoardGame ..> PlayerFactory : uses
+BoardGame ..> TileFactory : uses
 
 Tile "1" *---> "1\n\n -_goal\t" Goal : owns >
 Tile ..> Direction : uses
@@ -156,6 +165,7 @@ Game "1" *---> "1\n\n -_boardGame\t" BoardGame : owns >
 Game "1" *---> "1\n\n -_currentPlayer\t" Player : owns >
 Game "*" *---> "1\n*\n -m_observers\t" GameObserver : notify >
 Game ..> Direction : uses
+Game ..> PlayerFactory : uses
 
 BoardGameController "1" o---> "1\n -_game\n\t" Game : owns >
 BoardGameController "1" o---> "1\n -_board\n\t" BoardGame : owns >

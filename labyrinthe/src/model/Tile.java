@@ -1,14 +1,14 @@
 package model;
 
 public class Tile {
-    private int _orientation; //est ce que c'est utile comme on a les inputs ?
+    private Direction _orientation; //est ce que c'est utile comme on a les inputs ?
     private boolean[] _inputs; //True des cotes ou il y a un chemin
     private int[] _coord; //coordonees (x,y) de la tuile sur le plateau
 
-    public Tile(){
-        _orientation = 1;
-        _inputs = new  boolean[4];
-        _coord  = new int[2];
+    public Tile(boolean[] inputs, int[] coord, Direction direction){
+        _orientation = direction;
+        _inputs = inputs;
+        _coord  = coord;
     }
 
     /**
@@ -60,7 +60,7 @@ public class Tile {
         _inputs[0] = temp; // Déplace la dernière valeur en première position
 
         //Puis on met a jour orientation
-        _orientation = (_orientation + 1) % 4;
+        _orientation = Direction.values()[(_orientation.ordinal() + 1) % 4];
     }
 
     /**
