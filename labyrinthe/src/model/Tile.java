@@ -103,7 +103,7 @@ public class Tile {
             case TOP -> _inputs[Direction.TOP.ordinal()];
             case RIGHT -> _inputs[Direction.RIGHT.ordinal()];
             case BOTTOM -> _inputs[Direction.BOTTOM.ordinal()];
-            case LEFT -> _inputs[Direction.LEFT.ordinal()];
+            default ->  _inputs[Direction.LEFT.ordinal()];
         };
     }
 
