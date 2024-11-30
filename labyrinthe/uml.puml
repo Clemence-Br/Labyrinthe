@@ -168,8 +168,6 @@ Game "1" o---> "1\n*\n -_lastMoveDirection\t" Direction : owns >
 Game ..> PlayerFactory : uses
 
 BoardGameController "1" o---> "1\n -_game\n\t" Game : owns >
-BoardGameController "1" o---> "1\n -_board\n\t" BoardGame : owns >
-BoardGameController "1" o---> "1\n -_player\n\t" Player : owns >
 
 DisplayBoard ..> BoardGameController : uses
 DisplayPlayer ..> BoardGameController : uses
