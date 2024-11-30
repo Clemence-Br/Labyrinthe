@@ -57,7 +57,6 @@ package model {
 
     class Player{
        -_position : Integer[2]
-       -_done : Integer
 
        +<<Create>> Player(coord : Integer[2]))
        +move(direction : Direction)
@@ -65,7 +64,7 @@ package model {
        +getNbGoalsDone():Integer
        +getPosition(): Integer[2]
        +getNextGoal():Goal
-       +addPlayerObserver((observer : PlayerObserver)
+       +addPlayerObserver(observer : PlayerObserver)
        -notifyMove()
        -notifyNextGoal()
     }

@@ -67,6 +67,7 @@ public class Tile {
 
         //Puis on met a jour orientation
         _orientation = Direction.values()[(_orientation.ordinal() + 1) % 4];
+        notifyRotate();
     }
 
     /**
@@ -84,14 +85,13 @@ public class Tile {
             int[] coord = {-1,-1};
             setCoord(coord);
         }
+        notifyMove();
     }
 
     /**
      * donne des nouvelles coordonnées à la tuile
      */
-    public void setCoord(int[] coord){
-        this._coord = coord;
-    }
+    public void setCoord(int[] coord){this._coord = coord;}
 
     /**
      * permet de savoir si un chemin passe par un cote
