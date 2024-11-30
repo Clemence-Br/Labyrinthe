@@ -1,14 +1,20 @@
 package model;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+
 public class Tile {
     private Direction _orientation; //est ce que c'est utile comme on a les inputs ?
     private boolean[] _inputs; //True des cotes ou il y a un chemin
     private int[] _coord; //coordonees (x,y) de la tuile sur le plateau
+    private Goal _goal; //Objectif qui se site sur la tuile (peut etre null)
+    private ArrayList<TileObserver> _observers;
 
     public Tile(boolean[] inputs, int[] coord, Direction direction){
         _orientation = direction;
-        _inputs = inputs;
-        _coord  = coord;
+        _inputs = Arrays.copyOf(inputs, 4);
+        _coord  = Arrays.copyOf(coord, 2);
+        _observers = new ArrayList<>();
     }
 
     /**
@@ -99,6 +105,22 @@ public class Tile {
             case BOTTOM -> _inputs[Direction.BOTTOM.ordinal()];
             case LEFT -> _inputs[Direction.LEFT.ordinal()];
         };
+    }
+
+    public void addTileObserver(TileObserver observer){
+        _observers.add(observer);
+    }
+
+    private void notifyMove(){
+        for (TileObserver observer :_observers) {
+            observer.reactToIsMoved(_coord);
+        }
+    }
+
+    private void notifyRotate(){
+        for (TileObserver observer: _observers) {
+            observer.reactToRotate();
+        }
     }
 
 }

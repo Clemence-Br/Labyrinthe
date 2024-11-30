@@ -21,6 +21,7 @@ package model {
             +move(direction : Direction)
             +setCoord(coord : Integer[2])
             +getInputOnSide(side : Direction): boolean
+            +addTileObserver(observer : TileObserver)
             -notifyMove()
             -notifyRotate()
     }
@@ -50,6 +51,7 @@ package model {
         + tileHasBeenPlaced(): boolean
         + turnHasEnded(): boolean
         + nextPlayerTurn()
+        + addGameObserver(observer : GameObserver)
         -notifyNextPlayerTurn()
     }
 
@@ -63,6 +65,7 @@ package model {
        +getNbGoalsDone():Integer
        +getPosition(): Integer[2]
        +getNextGoal():Goal
+       +addPlayerObserver((observer : PlayerObserver)
        -notifyMove()
        -notifyNextGoal()
     }
@@ -151,12 +154,12 @@ BoardGame ..> TileFactory : uses
 Tile "1" *---> "1\n\n -_goal\t" Goal : owns >
 Tile ..> Direction : uses
 Tile ..> Type : return
-Tile "*" *---> "1\n*\n -m_observers\t" TileObserver : notify >
+Tile "*" *---> "1\n*\n -_observers\t" TileObserver : notify >
 
 Player "1" o---> "1\n*\n -_goals\t" Goal : owns >
 Player "1" o---> "1\n*\n -_goalsDone\t" Goal : owns >
 Player ..> Direction : uses
-Player "*" *---> "1\n*\n -m_observers\t" PlayerObserver : notify >
+Player "*" *---> "1\n*\n -_observers\t" PlayerObserver : notify >
 
 Game "1" *---> "1\n*\n -_players\t" Player : owns >
 Game "1" *---> "1\n\n -_boardGame\t" BoardGame : owns >
