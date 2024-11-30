@@ -40,9 +40,7 @@ package model {
     }
 
     class Game{
-        -_currentPlayer : Player
         -_lastTileLocation : Integer
-        -_lastMoveDirection : Direction
         -_tilePlaced : boolean
         -_endTurn : boolean
 
@@ -164,7 +162,7 @@ Game "1" *---> "1\n*\n -_players\t" Player : owns >
 Game "1" *---> "1\n\n -_boardGame\t" BoardGame : owns >
 Game "1" *---> "1\n\n -_currentPlayer\t" Player : owns >
 Game "*" *---> "1\n*\n -m_observers\t" GameObserver : notify >
-Game ..> Direction : uses
+Game "1" o---> "1\n*\n -_lastMoveDirection\t" Direction : owns >
 Game ..> PlayerFactory : uses
 
 BoardGameController "1" o---> "1\n -_game\n\t" Game : owns >
