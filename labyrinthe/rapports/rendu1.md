@@ -35,6 +35,3 @@ Nous avons choisi d'utiliser plusieurs énumérations afin d'améliorer la lisib
 Nous avons pour le moment reperé deux design patterns pertinents pour ce projet.
 - **Observer** : Permet à nos interfaces de réagir aux modifications du modèles sans créer d'interdépendance.
 - **Factory** : Nous permet de facilement instancier les tuiles et les joueurs en fonction de types prédéfinis de tuiles et de joueurs que nous voulons.
-
-
-## Implémentation

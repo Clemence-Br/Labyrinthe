@@ -71,15 +71,15 @@ public class Game {
         }
     }
 
-    public void movePlayer(Direction direction){
+    public void movePlayer(Direction direction) {
         //on recupere la tuile sur laquell on est
-        Tile current =  _boardGame.getTileAt(_players.get(_currentPlayer).getPosition());
+        Tile current = _boardGame.getTileAt(_players.get(_currentPlayer).getPosition());
         //On cherche les coordonees de la case ou le joueur veut se rendre
         int[] nextCoord = new int[2];
         nextCoord[0] = _players.get(_currentPlayer).getPosition()[0];
         nextCoord[1] = _players.get(_currentPlayer).getPosition()[1];
         Direction otherDirection = Direction.RIGHT;
-        switch (direction){
+        switch (direction) {
             case LEFT -> {
                 nextCoord[0] -= 1;
                 otherDirection = Direction.RIGHT;
@@ -102,9 +102,8 @@ public class Game {
         Tile nextTile = _boardGame.getTileAt(nextCoord);
 
         //Puis on regarde si un chemin permet de s'y rendre
-        if (current.getInputOnSide(direction) && nextTile.getInputOnSide(otherDirection)){
+        if (current.getInputOnSide(direction) && nextTile.getInputOnSide(otherDirection)) {
             _players.get(_currentPlayer).move(nextCoord);
         }
     }
-
 }
