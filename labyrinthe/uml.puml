@@ -124,16 +124,17 @@ package controller {
 }
 
 package view {
-    class DisplayBoard extends JFrame implements model.TileObserver, model.PlayerObserver{
+    class DisplayBoard extends JFrame implements model.TileObserver, model.PlayerObserver, model.GameObserver {
         +reactToMove(coord : Integer[2])
         +reactToIsMoved(coord : Integer[2])
         +reactToNextGoal()
         +reactToRotate()
+        +reactToNextPlayerTurn()
     }
 
     class DisplayPlayer extends JFrame implements model.PlayerObserver{
         +reactToMove(coord : Integer[2])
-        +reactToRotate()
+        +reactToNextGoal()
     }
 }
 
