@@ -42,8 +42,8 @@ package model {
 
     class Game{
         -_lastTileLocation : Integer
+        -_currentPlayer : Integer
         -_tilePlaced : boolean
-        -_endTurn : boolean
 
         + <<Create>> Game()
         + getLastTileLocation(): Integer
@@ -51,6 +51,7 @@ package model {
         + tileHasBeenPlaced(): boolean
         + turnHasEnded(): boolean
         + nextPlayerTurn()
+        + movePlayer(direction : Direction)
         + addGameObserver(observer : GameObserver)
         -notifyNextPlayerTurn()
     }
@@ -59,7 +60,7 @@ package model {
        -_position : Integer[2]
 
        +<<Create>> Player(coord : Integer[2]))
-       +move(direction : Direction)
+       +move(coord : Integer[2])
        +nextGoal()
        +getNbGoalsDone():Integer
        +getPosition(): Integer[2]
@@ -83,7 +84,7 @@ package model {
     }
 
     interface TileObserver{
-         +reactToIsMoved(coord Integer[2])
+         +reactToIsMoved(coord : Integer[2])
          +reactToRotate()
     }
 
@@ -159,7 +160,6 @@ Player "*" *---> "1\n*\n -_observers\t" PlayerObserver : notify >
 
 Game "1" *---> "1\n*\n -_players\t" Player : owns >
 Game "1" *---> "1\n\n -_boardGame\t" BoardGame : owns >
-Game "1" *---> "1\n\n -_currentPlayer\t" Player : owns >
 Game "*" *---> "1\n*\n -m_observers\t" GameObserver : notify >
 Game "1" o---> "1\n*\n -_lastMoveDirection\t" Direction : owns >
 Game ..> PlayerFactory : uses
