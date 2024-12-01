@@ -45,7 +45,7 @@ package model {
         -_tilePlaced : boolean
         -_endTurn : boolean
 
-        + <<create>> Game()
+        + <<Create>> Game()
         + getLastTileLocation(): Integer
         + getLastMoveDirection(): Direction
         + tileHasBeenPlaced(): boolean
@@ -134,10 +134,6 @@ package view {
     class DisplayPlayer extends JFrame implements model.PlayerObserver{
         +reactToMove(coord : Integer[2])
         +reactToRotate()
-    }
-
-    class DisplayGame extends JFrame implements model.GameObserver{
-        +reactToNextPlayerTurn(player : Player)
     }
 }
 

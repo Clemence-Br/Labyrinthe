@@ -34,6 +34,3 @@ Une **architecture MVC** organise le code en trois parties : le Modèle qui gèr
 Nous avons pour le moment reperé deux design patterns pertinents pour ce projet.
 - **Observer** : Permet à nos interfaces de réagir aux modifications du modèles sans créer d'interdépendance.
 - **Factory** : Nous permet de facilement instancier les tuiles et les joueurs en fonction de types prédéfinis de tuiles et de joueurs que nous voulons.
-
-
-## Implémentation
