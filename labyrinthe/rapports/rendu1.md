@@ -16,6 +16,7 @@ Une **architecture MVC** organise le code en trois parties : le Modèle qui gèr
 - **TileObserver** : Observe les tuiles pour réagir lors d'ajout et donc de mouvement dans le plateau.
 
 #### Enumérations :
+Nous avons choisi d'utiliser plusieurs énumérations afin d'améliorer la lisibilité du code
 - **Direction** : directions utilisées dans les classes pour gérer l'orientation des tuiles ou encore le déplacement du joueur / des tuiles.
 - **Goal** : tous les goals présents dans le jeu : sur le plateau et dans la liste des joueurs.
 - **Type** : 3 types de tuiles possibles dans le jeu.

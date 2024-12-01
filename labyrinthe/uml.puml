@@ -53,6 +53,7 @@ package model {
         + tileHasBeenPlaced(): boolean
         + nextPlayerTurn()
         + addGameObserver(observer : GameObserver)
+        + movePlayer(direction : Direction)
         -notifyNextPlayerTurn()
     }
 
@@ -60,7 +61,7 @@ package model {
        -_position : Integer[2]
 
        +<<Create>> Player(coord : Integer[2]))
-       +move(direction : Direction)
+       +move(coord : Integer[2])
        +nextGoal()
        +getNbGoalsDone():Integer
        +getPosition(): Integer[2]
