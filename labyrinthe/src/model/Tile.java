@@ -18,6 +18,13 @@ public class Tile {
     }
 
     /**
+     * @return les inputs de la tuile
+     */
+    public boolean[] getInputs(){
+        return _inputs;
+    }
+
+    /**
      * @return le type Type de tuile
      */
     public Type getType(){
