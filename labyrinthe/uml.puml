@@ -80,16 +80,16 @@ package model {
 
     interface PlayerObserver{
         +reactToMove(coord : Integer[2])
-        +reactToNextGoal()
+        +reactToNextGoal(newGoal : Goal)
     }
 
     interface TileObserver{
          +reactToIsMoved(coord : Integer[2])
-         +reactToRotate()
+         +reactToRotate(rotation : int)
     }
 
     interface GameObserver{
-         reactToNextPlayerTurn()
+        +reactToNextPlayerTurn(nextPlayer : Player)
     }
 
     enum Goal{
@@ -125,17 +125,17 @@ package controller {
 }
 
 package view {
-    class DisplayBoard extends JFrame implements model.TileObserver, model.PlayerObserver, model.GameObserver {
+    class DisplayBoard implements model.TileObserver, model.PlayerObserver, model.GameObserver {
         +reactToMove(coord : Integer[2])
         +reactToIsMoved(coord : Integer[2])
-        +reactToNextGoal()
-        +reactToRotate()
-        +reactToNextPlayerTurn()
+        +reactToNextGoal(newGoal : Goal)
+        +reactToRotate(rotation : int)
+        +reactToNextPlayerTurn(nextPlayer : Player)
     }
 
-    class DisplayPlayer extends JFrame implements model.PlayerObserver{
+    class DisplayPlayer implements model.PlayerObserver{
         +reactToMove(coord : Integer[2])
-        +reactToNextGoal()
+        +reactToNextGoal(newGoal : Goal)
     }
 }
 
@@ -144,24 +144,24 @@ PlayerFactory ..> Player : uses
 TileFactory ..> Tile : uses
 
 BoardGame "1" *---> "1\n -_outTile\t" Tile : owns >
-BoardGame "1" *---> "1\n[7][7]\n -_tiles\t" Tile : owns >
+BoardGame "1" *---> "1\n[49]\n -_tiles\t" Tile : owns >
 BoardGame ..> Direction : uses
 BoardGame ..> TileFactory : uses
 
 Tile "1" *---> "1\n\n -_goal\t" Goal : owns >
 Tile ..> Direction : uses
 Tile ..> Type : return
-Tile "*" *---> "1\n*\n -_observers\t" TileObserver : notify >
+Tile "*" *---> "*\n -_observers\t" TileObserver : notify >
 
-Player "1" o---> "1\n*\n -_goals\t" Goal : owns >
-Player "1" o---> "1\n*\n -_goalsDone\t" Goal : owns >
+Player "1" o---> "0..6\n -_goals\t" Goal : owns >
+Player "1" o---> "0..6\n -_goalsDone\t" Goal : owns >
 Player ..> Direction : uses
-Player "*" *---> "1\n*\n -_observers\t" PlayerObserver : notify >
+Player "*" *---> "*\n -_observers\t" PlayerObserver : notify >
 
-Game "1" *---> "1\n*\n -_players\t" Player : owns >
-Game "1" *---> "1\n\n -_boardGame\t" BoardGame : owns >
-Game "*" *---> "1\n*\n -m_observers\t" GameObserver : notify >
-Game "1" o---> "1\n*\n -_lastMoveDirection\t" Direction : owns >
+Game "1" *---> "4\n -_players\t" Player : owns >
+Game "1" *---> "1\n -_boardGame\t" BoardGame : owns >
+Game "*" *---> "*\n -m_observers\t" GameObserver : notify >
+Game "1" o---> "1\n -_lastMoveDirection\t" Direction : owns >
 Game ..> PlayerFactory : uses
 
 BoardGameController "1" o---> "1\n -_game\n\t" Game : owns >
