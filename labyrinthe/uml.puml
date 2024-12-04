@@ -35,7 +35,7 @@ package model {
 
     class BoardGame{
         +<<Create>> BoardGame()
-        #giveCoord(tile : Tile) : Integer[2]
+        ~giveCoord(tile : Tile) : Integer[2]
         +moveLine(index : Integer, direction : Direction)
         +getTileAt(coord Integer[2]) : Tile
     }
@@ -46,7 +46,7 @@ package model {
         -_tilePlaced : boolean
 
         + <<Create>> Game()
-        + getLastTileLocation(): Integer
+        + getLastTileIndex(): Integer
         + getLastMoveDirection(): Direction
         + tileHasBeenPlaced(): boolean
         + turnHasEnded(): boolean
