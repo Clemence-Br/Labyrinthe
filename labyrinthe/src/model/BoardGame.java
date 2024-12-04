@@ -6,8 +6,8 @@ import java.util.Random;
 import java.util.Collections;
 
 public class BoardGame {
-    private Tile[][] _tiles; // à mettre en public pour le test d'affichage console du main
-    private Tile _outTile;
+    public Tile[][] _tiles; // à mettre en private par la suite (juste pour tester dans le main)
+    public Tile _outTile; // idem
     private ArrayList<int[]> _dispoCoord;
 
     public BoardGame(){
@@ -16,8 +16,8 @@ public class BoardGame {
         for (int i = 0 ; i < 7 ; i ++){
             for (int j = 0 ; j < 7 ; j++ ){
                 int[] coord = new int[2];
-                coord[i] = i;  // Coordonnée de ligne
-                coord[j] = j;  // Coordonnée de colonne
+                coord[0] = i;  // Coordonnée de ligne
+                coord[1] = j;  // Coordonnée de colonne
                 _dispoCoord.add(coord);
             }
         }
@@ -25,7 +25,7 @@ public class BoardGame {
         _outTile = null;
     }
 
-    int[] giveCoord(Tile tile){
+    public int[] giveCoord(){ // public pour tester dans le main
         if (!_dispoCoord.isEmpty()){
             return _dispoCoord.remove(0);
         }
@@ -117,6 +117,7 @@ public class BoardGame {
             }
             System.out.println();
         }
+        System.out.println("Tuile supplémentaire : " + getTileSymbol(_outTile));
     }
 
     /**

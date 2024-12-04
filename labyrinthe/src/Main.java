@@ -4,7 +4,6 @@ import model.Tile;
 import model.TileFactory;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -16,17 +15,17 @@ public class Main {
         // Listes de tuiles
         List<Tile> tiles = new ArrayList<>();
         for (int i = 0; i < 20; i++) {
-            int[] coord = board.getRandomCoord();
+            int[] coord = board.giveCoord();
             Direction direction = board.getRandomDirection();
             tiles.add(factory.createTileAngle(coord, direction));
         }
         for (int i = 0; i < 12; i++) {
-            int[] coord = board.getRandomCoord();
+            int[] coord = board.giveCoord();
             Direction direction = board.getRandomDirection();
             tiles.add(factory.createTileT(coord, direction));
         }
-        for (int i = 0; i < 18; i++) {
-            int[] coord = board.getRandomCoord();
+        for (int i = 0; i < 17; i++) {
+            int[] coord = board.giveCoord();
             Direction direction = board.getRandomDirection();
             tiles.add(factory.createTileStraight(coord, direction));
         }
@@ -45,6 +44,7 @@ public class Main {
                 }
             }
         }
+        board._outTile = tiles.get(42);
 
         // Afficher le plateau
         System.out.println("Affichage du plateau :");
