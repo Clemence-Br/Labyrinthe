@@ -10,12 +10,14 @@ public class TileFactory {
     public Tile createTileStraight(int[] coord, Direction direction){
         boolean[] inputs = new boolean[]{false, false, false, false};
         switch (direction){
-            case TOP, BOTTOM :
+            case TOP, BOTTOM:
                 inputs[0] = true;
-                inputs[3] = true;
-            case RIGHT, LEFT:
                 inputs[2] = true;
-                inputs[4] = true;
+                break;
+            case RIGHT, LEFT:
+                inputs[1] = true;
+                inputs[3] = true;
+                break;
         }
         return new Tile(inputs, coord, direction);
     }
@@ -30,15 +32,19 @@ public class TileFactory {
             case TOP :
                 inputs[0] = true;
                 inputs[1] = true;
+                break;
             case BOTTOM :
                 inputs[1] = true;
                 inputs[2] = true;
+                break;
             case RIGHT :
                 inputs[2] = true;
                 inputs[3] = true;
+                break;
             case LEFT :
                 inputs[3] = true;
-                inputs[4] = true;
+                inputs[0] = true;
+                break;
         }
         return new Tile(inputs, coord, direction);
     }
@@ -51,13 +57,17 @@ public class TileFactory {
         boolean[] inputs = new boolean[]{true, true, true, true};
         switch (direction) {
             case TOP:
-                inputs[3] = false;
+                inputs[2] = false;
+                break;
             case BOTTOM:
                 inputs[0] = false;
+                break;
             case RIGHT:
-                inputs[1] = false;
+                inputs[3] = false;
+                break;
             case LEFT:
-                inputs[2] = false;
+                inputs[1] = false;
+                break;
         }
         return new Tile(inputs, coord, direction);
     }
