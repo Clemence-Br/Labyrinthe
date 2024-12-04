@@ -15,6 +15,7 @@ package model {
             -_coord : Integer[2]
 
             +<<Create>> Tile()
+            +getInputs(): boolean[]
             +getType(): Type
             +getPosition(): Integer[2]
             +rotate()
@@ -38,6 +39,8 @@ package model {
         ~giveCoord(tile : Tile) : Integer[2]
         +moveLine(index : Integer, direction : Direction)
         +getTileAt(coord Integer[2]) : Tile
+        -getRandomCoord(): Integer[]
+        -{static}getRandomDirection(): Direction
     }
 
     class Game{
