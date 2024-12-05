@@ -21,9 +21,8 @@ public class Tile {
             case LEFT -> 3;
             default -> 0;
         };
-        for (int i = 0; i < rota; i++) {
+        for (int i = 0; i < rota; i++)
             rotate();
-        }
     }
 
     /**
@@ -67,7 +66,7 @@ public class Tile {
     public void rotate(){
         //On met a jour _inputs
         boolean temp = _inputs[3]; // Sauvegarde du dernier élément
-        for (int i = 2 ; i > 0; i--)
+        for (int i = 3 ; i > 0; i--)
         {
             _inputs[i] = _inputs[i - 1]; //décalde chaque élément de 1 vers la droite
         }

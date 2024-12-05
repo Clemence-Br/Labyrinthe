@@ -50,45 +50,39 @@ public class BoardGame {
      * @param index l'index de la ligne ou colonne a faire coulisser (compris entre 0 et 6)
      * @param direction la direction Direction du mouvement
      */
-    public void moveLine(int index, Direction direction) {
-        //on prepare des parametres pour le deplacement
-        int startX = 0, startY = 0, endX = 6, endY = 6;
-        int increment = 1;
+    public void moveLine(int index, Direction direction){
+        index = 6 - index ; //correction de l'index (le tableau compte de haut en bas)
+        Tile nextOut = _outTile;
         switch (direction) {
             case LEFT -> { // On se déplace de gauche à droite
-                startY = endY = index;
+                nextOut = _tiles[0][index]; //on fait sortir la tuile au bout de la ligne
+                for (int i = 0 ; i < 6 ; i++) { //on fait bouger toute la ligne
+                    _tiles[i][index] = _tiles[i+1][index];
+                }
+                _tiles[6][index]=_outTile; //puis on ajoute a la fin la tuile qui etait dehors
             }
             case RIGHT -> { // On se déplace de droite à gauche
-                startX = 6;
-                startY = endY = index;
-                endX = 0;
-                increment= -1;
+                nextOut = _tiles[6][index];
+                for (int i = 6 ; i > 0 ; i--) {
+                    _tiles[i][index] = _tiles[i-1][index];
+                }
+                _tiles[0][index]=_outTile;
             }
             case TOP -> { // On se déplace de haut en bas
-                startX = endX = index;
-                startY = 6;
-                endY = 0;
-                increment = -1;
+                nextOut = _tiles[index][6];
+                for (int i = 6 ; i > 0 ; i--) {
+                    _tiles[index][i] = _tiles[index][i-1];
+                }
+                _tiles[index][0]=_outTile;
             }
             case BOTTOM -> { // On se déplace de bas en haut
-                startX = endX = index;
+                nextOut = _tiles[index][0];
+                for (int i = 0 ; i < 6 ; i++) {
+                    _tiles[index][i] = _tiles[index][i+1];
+                }
+                _tiles[index][6]=_outTile;
             }
         }
-
-        Tile nextOut = _tiles[startX][startY]; //on fait sortir la tuile au bout de la ligne
-
-        // on deplace chaque tuile dans la direction
-        if (direction == Direction.LEFT || direction == Direction.RIGHT) {
-            for (int i = startX ; i <= endX - increment ; i += increment) {
-                _tiles[i][startY] = _tiles[i + increment][startY];
-            }
-        } else if (direction == Direction.TOP || direction == Direction.BOTTOM) {
-            for (int i = startY ; i <= endY - increment ; i += increment) {
-                _tiles[startX][i] = _tiles[startX][i + increment];
-            }
-        }
-        //puis on ajoute a la fin la tuile qui etait dehors
-        _tiles[endX][endY]=_outTile;
         _outTile = nextOut;
     }
 
@@ -129,7 +123,7 @@ public class BoardGame {
     /**
      * Symbole correspondant aux inputs
      */
-    private String getTileSymbol(Tile tile) {
+    private static String getTileSymbol(Tile tile) {
         // On récupère les entrées actives de la tuile
         boolean[] inputs = tile.getInputs();
 
@@ -147,6 +141,6 @@ public class BoardGame {
         if (inputs[0] && inputs[2]) return "┃";
         if (inputs[1] && inputs[3]) return "━";
 
-        return " ";
+        return "N";
     }
 }
