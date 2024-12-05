@@ -9,7 +9,7 @@ public class Main {
         // Afficher le plateau
         board.displayBoard();
 
-        board.moveLine(6, Direction.RIGHT);
+        board.moveLine(6, Direction.LEFT);
 
         board.displayBoard();
     }

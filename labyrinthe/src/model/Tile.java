@@ -12,6 +12,8 @@ public class Tile {
     private ArrayList<TileObserver> _observers;
 
     public Tile(boolean[] inputs){
+        _observers = new ArrayList<>();
+        _inputs = Arrays.copyOf(inputs, 4);
         _orientation = getRandomDirection();
         int rota = switch (_orientation) {
             case RIGHT -> 1;
@@ -22,9 +24,6 @@ public class Tile {
         for (int i = 0; i < rota; i++) {
             rotate();
         }
-
-        _inputs = Arrays.copyOf(inputs, 4);
-        _observers = new ArrayList<>();
     }
 
     /**
@@ -67,8 +66,8 @@ public class Tile {
      */
     public void rotate(){
         //On met a jour _inputs
-        boolean temp = _inputs[4]; // Sauvegarde du dernier élément
-        for (int i = 3 ; i > 0; i--)
+        boolean temp = _inputs[3]; // Sauvegarde du dernier élément
+        for (int i = 2 ; i > 0; i--)
         {
             _inputs[i] = _inputs[i - 1]; //décalde chaque élément de 1 vers la droite
         }
