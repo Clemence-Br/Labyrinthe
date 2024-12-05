@@ -14,36 +14,29 @@ package model {
             -_inputs : boolean[4]
             -_coord : Integer[2]
 
-            +<<Create>> Tile(inputs : boolean[], coord int[2], direction : Direction)
+            +<<Create>> Tile(inputs : boolean[])
             +getInputs(): boolean[]
             +getType(): Type
-            +getPosition(): Integer[2]
             +rotate()
-            +move(direction : Direction)
-            +setCoord(coord : Integer[2])
+            getRandomDirection()
             +getInputOnSide(direction : Direction): boolean
             +addTileObserver(observer : TileObserver)
-            -notifyMove()
             -notifyRotate()
     }
 
     class TileFactory{
             +<<Create>> TileFactory()
-            +createTileStraight(coord int[], direction Direction) : Tile
-            +createTileAngle(coord int[], direction Direction) : Tile
-            +createTileT(coord int[], direction Direction) : Tile
+            +createTileStraight() : Tile
+            +createTileAngle() : Tile
+            +createTileT() : Tile
     }
 
     class BoardGame{
-        -_dispoCoord : int[*]
-
         +<<Create>> BoardGame()
         -makeAllTiles()
-        ~giveCoord() : Integer[2]
         +getTileAt(coord Integer[2]) : Tile
         +moveLine(index : Integer, direction : Direction)
-        +{static}getRandomDirection(): Direction
-        -setTilesAt(tiles Tiles[*])
+        +placeTilesInBoard(tiles Tiles[*])
     }
 
     class Game{

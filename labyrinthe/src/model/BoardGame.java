@@ -1,8 +1,6 @@
 package model;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Random;
 import java.util.Collections;
 
 public class BoardGame {
@@ -92,17 +90,6 @@ public class BoardGame {
         //puis on ajoute a la fin la tuile qui etait dehors
         _tiles[endX][endY]=_outTile;
         _outTile = nextOut;
-    }
-
-    /**
-     * Choisit une direction aléatoire pour une tuile
-     */
-    public static Direction getRandomDirection() {
-        Random rand = new Random();
-
-        ArrayList<Direction> validDirections = new ArrayList<>();
-        Collections.addAll(validDirections, Direction.values());
-        return validDirections.get(rand.nextInt(validDirections.size()));
     }
 
     /**

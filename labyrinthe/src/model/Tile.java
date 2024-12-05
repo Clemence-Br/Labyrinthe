@@ -2,18 +2,28 @@ package model;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.Random;
 
 public class Tile {
     private Direction _orientation; //est ce que c'est utile comme on a les inputs ?
     private boolean[] _inputs; //True des cotes ou il y a un chemin
-    private int[] _coord; //coordonees (x,y) de la tuile sur le plateau
     private Goal _goal; //Objectif qui se site sur la tuile (peut etre null)
     private ArrayList<TileObserver> _observers;
 
-    public Tile(boolean[] inputs, int[] coord, Direction direction){
-        _orientation = direction;
+    public Tile(boolean[] inputs){
+        _orientation = getRandomDirection();
+        int rota = switch (_orientation) {
+            case RIGHT -> 1;
+            case BOTTOM -> 2;
+            case LEFT -> 3;
+            default -> 0;
+        };
+        for (int i = 0; i < rota; i++) {
+            rotate();
+        }
+
         _inputs = Arrays.copyOf(inputs, 4);
-        _coord  = Arrays.copyOf(coord, 2);
         _observers = new ArrayList<>();
     }
 
@@ -53,14 +63,6 @@ public class Tile {
     }
 
     /**
-     * donne les coordonnées (x,y) de la tuile
-     * @return un tableau de 2 int contenant les coord
-     */
-    public int[] getPosition(){
-        return _coord;
-    }
-
-    /**
      * fait tourner la tuile de 90 degres dans le sens horaire
      */
     public void rotate(){
@@ -78,27 +80,15 @@ public class Tile {
     }
 
     /**
-     * decale la tuile d'une case du plateau dans la direction demandee, met a jour les coordonnees
-     * @param direction la direction Side dans laquelle bouger la tuile
+     * Choisit une direction aléatoire
      */
-    public void move(Direction direction){
-        switch (direction){
-            case TOP -> _coord[1] = _coord[1] + 1  ;
-            case BOTTOM -> _coord[1] = _coord[1] - 1 ;
-            case RIGHT -> _coord[0] = _coord[0] + 1 ;
-            case LEFT -> _coord[0] = _coord[0] - 1 ;
-        }
-        if (_coord[0] < 0 || _coord[0] > 6 || _coord[1] < 0 || _coord[1] > 6){
-            int[] coord = {-1,-1};
-            setCoord(coord);
-        }
-        notifyMove();
-    }
+    public static Direction getRandomDirection() {
+        Random rand = new Random();
 
-    /**
-     * donne des nouvelles coordonnées à la tuile
-     */
-    public void setCoord(int[] coord){this._coord = coord;}
+        ArrayList<Direction> validDirections = new ArrayList<>();
+        Collections.addAll(validDirections, Direction.values());
+        return validDirections.get(rand.nextInt(validDirections.size()));
+    }
 
     /**
      * permet de savoir si un chemin passe par un cote
@@ -116,12 +106,6 @@ public class Tile {
 
     public void addTileObserver(TileObserver observer){
         _observers.add(observer);
-    }
-
-    private void notifyMove(){
-        for (TileObserver observer :_observers) {
-            observer.reactToIsMoved(_coord);
-        }
     }
 
     private void notifyRotate(){
