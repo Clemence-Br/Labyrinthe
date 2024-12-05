@@ -17,16 +17,7 @@ public class Game {
         _boardGame = new BoardGame();
 
         //Creation des joueurs
-        PlayerFactory pf = new PlayerFactory();
-        Player leftUp = pf.createPlayerLeftUp();
-        Player rightUp = pf.createPlayerRightUp();
-        Player rightDown = pf.createPlayerRightDown();
-        Player leftDown = pf.createPlayerLeftDown();
-        _players = new ArrayList<>();
-        _players.add(leftUp);
-        _players.add(rightUp);
-        _players.add(rightDown);
-        _players.add(leftDown);
+        makeAllPlayers();
 
         //premier joueur
         _currentPlayer = 0 ;
@@ -38,6 +29,22 @@ public class Game {
 
         //observeurs
         _observers = new ArrayList<>();
+    }
+
+    /**
+     * cree 4 joueurs, un dans chaque angle
+     */
+    private void makeAllPlayers(){
+        PlayerFactory pf = new PlayerFactory();
+        Player leftUp = pf.createPlayerLeftUp();
+        Player rightUp = pf.createPlayerRightUp();
+        Player rightDown = pf.createPlayerRightDown();
+        Player leftDown = pf.createPlayerLeftDown();
+        _players = new ArrayList<>();
+        _players.add(leftUp);
+        _players.add(rightUp);
+        _players.add(rightDown);
+        _players.add(leftDown);
     }
 
     public int getCurrentPlayer(){
