@@ -22,7 +22,6 @@ public class BoardGame {
             }
         }
         Collections.shuffle(_dispoCoord);  // Mélange les éléments de la liste
-
         _outTile = null;
     }
 
@@ -48,7 +47,6 @@ public class BoardGame {
         switch (direction) {
             case RIGHT -> { // On se déplace de gauche à droite
                 startY = index;
-                endX = 6;
             }
             case LEFT -> { // On se déplace de droite à gauche
                 startX = 6;
@@ -64,7 +62,6 @@ public class BoardGame {
             }
             case TOP -> { // On se déplace de bas en haut
                 startX = index;
-                endY = 6;
             }
         }
 

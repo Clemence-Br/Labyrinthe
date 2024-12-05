@@ -33,7 +33,7 @@ public class Game {
 
         //variables de stockage du tour précédent (aucun)
         _lastTileLocation = -1;
-        _lastMoveDirection = Direction.NONE;
+        _lastMoveDirection = null;
         _tilePlaced = false;
 
         //observeurs
@@ -82,7 +82,6 @@ public class Game {
         switch (direction) {
             case LEFT -> {
                 nextCoord[0] -= 1;
-                otherDirection = Direction.RIGHT;
             }
             case BOTTOM -> {
                 nextCoord[1] -= 1;
