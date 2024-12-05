@@ -1,7 +1,7 @@
 package model;
 
 import java.util.ArrayList;
-import java.util.List;
+import java.util.Arrays;
 import java.util.Random;
 import java.util.Collections;
 
@@ -22,6 +22,7 @@ public class BoardGame {
             }
         }
         Collections.shuffle(_dispoCoord);  // Mélange les éléments de la liste
+
         _outTile = null;
     }
 
@@ -89,16 +90,23 @@ public class BoardGame {
      */
     public static Direction getRandomDirection() {
         Random rand = new Random();
-        Direction[] directions = Direction.values();
 
-        // Exclusion du NONE de l'enum
-        List<Direction> validDirections = new ArrayList<>();
-        for (Direction direction : directions) {
-            if (direction != Direction.NONE) {
-                validDirections.add(direction);
+        ArrayList<Direction> validDirections = new ArrayList<>();
+        Collections.addAll(validDirections, Direction.values());
+        return validDirections.get(rand.nextInt(validDirections.size()));
+    }
+
+    public void setTilesAt(ArrayList<Tile> tiles){
+        for(Tile tile : tiles){
+            if (Arrays.equals(tile.getPosition(), new int[]{-1, -1})){
+                _outTile = tile;
+            }
+            else{
+                int y = tile.getPosition()[0];
+                int x = tile.getPosition()[1];
+                _tiles[x][y] = tile;
             }
         }
-        return validDirections.get(rand.nextInt(validDirections.size()));
     }
 
     /************************** Méthodes provisoires pour tester le plateau *********************/
