@@ -4,6 +4,5 @@ public enum Direction {
     TOP,
     RIGHT,
     BOTTOM,
-    LEFT,
-    NONE
+    LEFT
 }
