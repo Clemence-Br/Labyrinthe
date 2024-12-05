@@ -1,4 +1,5 @@
 import model.BoardGame;
+import model.Direction;
 
 public class Main {
     public static void main(String[] args) {
@@ -6,7 +7,10 @@ public class Main {
         BoardGame board = new BoardGame();
 
         // Afficher le plateau
-        System.out.println("Affichage du plateau :");
+        board.displayBoard();
+
+        board.moveLine(6, Direction.RIGHT);
+
         board.displayBoard();
     }
 }
