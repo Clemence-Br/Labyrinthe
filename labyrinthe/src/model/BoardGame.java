@@ -8,123 +8,89 @@ import java.util.Collections;
 public class BoardGame {
     public Tile[][] _tiles; // à mettre en private par la suite (juste pour tester dans le main)
     public Tile _outTile; // idem
-    private ArrayList<int[]> _dispoCoord;
 
     public BoardGame(){
         _tiles = new Tile[7][7];
-        _dispoCoord = new ArrayList<>();
-        for (int i = 0 ; i < 7 ; i ++){
-            for (int j = 0 ; j < 7 ; j++ ){
-                int[] coord = new int[2];
-                coord[0] = i;  // Coordonnée de ligne
-                coord[1] = j;  // Coordonnée de colonne
-                _dispoCoord.add(coord);
-            }
-        }
-        Collections.shuffle(_dispoCoord);  // Mélange les éléments de la liste
         _outTile = null;
         makeAllTiles();
     }
 
+    /**
+     * cree les 50 tuiles du plateau, les melange aleatoirement et les place
+     */
     private void makeAllTiles(){
         TileFactory factory = new TileFactory();
         ArrayList<Tile> tiles = new ArrayList<>();
-        int nbAngles = 20, nbT = 12, nbStraight = 18;
 
-        //On determine le type de la tuile en trop
-        Random random = new Random();
-        int randInt = random.nextInt(3);
-        Direction direction = BoardGame.getRandomDirection();
-        switch (randInt) {
-            case 0 -> {
-                nbAngles--;
-                tiles.add(factory.createTileAngle(new int[]{-1, -1}, direction));
-            }
-            case 1 -> {
-                nbT--;
-                tiles.add(factory.createTileT(new int[]{-1, -1}, direction));
-            }
-            case 2 -> {
-                nbStraight--;
-                tiles.add(factory.createTileStraight(new int[]{-1, -1}, direction));
-            }
-        }
+        //on cree toutes les tuiles
+        for (int i = 0; i < 20; i++)
+            tiles.add(factory.createTileAngle());
+        for (int i = 0; i < 12; i++)
+            tiles.add(factory.createTileT());
+        for (int i = 0; i < 18; i++)
+            tiles.add(factory.createTileStraight());
 
-        //on cree toutes les autres tuiles
-        for (int i = 0; i < nbAngles; i++) {
-            int[] coord = giveCoord();
-            direction = BoardGame.getRandomDirection();
-            tiles.add(factory.createTileAngle(coord, direction));
-        }
-        for (int i = 0; i < nbT; i++) {
-            int[] coord = giveCoord();
-            direction = BoardGame.getRandomDirection();
-            tiles.add(factory.createTileT(coord, direction));
-        }
-        for (int i = 0; i < nbStraight; i++) {
-            int[] coord = giveCoord();
-            direction = BoardGame.getRandomDirection();
-            tiles.add(factory.createTileStraight(coord, direction));
-        }
+        Collections.shuffle(tiles);  // Mélange des tuiles
 
-        // remplit le plateau
-        setTilesAt(tiles);
+        // remplissage du plateau
+        placeTilesInBoard(tiles);
     }
 
-    public int[] giveCoord(){ // public pour tester dans le main
-        if (!_dispoCoord.isEmpty()){
-            return _dispoCoord.remove(0);
-        }
-        return null;
-    }
-
+    /**
+     * recupere une tuile qui se trouve a une position
+     * @param coord int[x,y] les coordonnées de la tuile (int entre 0 et 6)
+     * @return la tuile actuellement à cette position
+     */
     public Tile getTileAt(int[] coord){
         int x = coord[0];
         int y = coord[1];
         return _tiles[x][y];
     }
 
+    /**
+     * deplace les tuiles d'une colonne ou d'une ligne dans une direction
+     * @param index l'index de la ligne ou colonne a faire coulisser (compris entre 0 et 6)
+     * @param direction la direction Direction du mouvement
+     */
     public void moveLine(int index, Direction direction) {
-        int startX = 0, startY = 0;
-        int endX = 6, endY = 6;
-        int incrementX = 1, incrementY = 1;
-        Tile nextOut; //La tuile qui va sortir du plateau
-        // Définir les coordonnées de départ et d'arrivée en fonction de la direction
+        //on prepare des parametres pour le deplacement
+        int startX = 0, startY = 0, endX = 6, endY = 6;
+        int increment = 1;
         switch (direction) {
-            case RIGHT -> { // On se déplace de gauche à droite
-                startY = index;
+            case LEFT -> { // On se déplace de gauche à droite
+                startY = endY = index;
             }
-            case LEFT -> { // On se déplace de droite à gauche
+            case RIGHT -> { // On se déplace de droite à gauche
                 startX = 6;
-                startY = index;
+                startY = endY = index;
                 endX = 0;
-                incrementX = -1;
+                increment= -1;
             }
-            case BOTTOM -> { // On se déplace de haut en bas
-                startX = index;
+            case TOP -> { // On se déplace de haut en bas
+                startX = endX = index;
                 startY = 6;
                 endY = 0;
-                incrementY = -1;
+                increment = -1;
             }
-            case TOP -> { // On se déplace de bas en haut
-                startX = index;
+            case BOTTOM -> { // On se déplace de bas en haut
+                startX = endX = index;
             }
         }
 
-        nextOut = getTileAt(new int[]{startX, startY});
+        Tile nextOut = _tiles[startX][startY]; //on fait sortir la tuile au bout de la ligne
 
-        // Déplacer chaque tuile dans la direction
+        // on deplace chaque tuile dans la direction
         if (direction == Direction.LEFT || direction == Direction.RIGHT) {
-            for (int i = startX; i <= endX; i += incrementX) { //On se deplace sur une ligne
-                getTileAt(new int[]{i, startY}).move(direction);
+            for (int i = startX ; i <= endX - increment ; i += increment) {
+                _tiles[i][startY] = _tiles[i + increment][startY];
             }
-            _outTile.setCoord(new int[]{endX, index}); //Ajouter la tuile dehors
         } else if (direction == Direction.TOP || direction == Direction.BOTTOM) {
-            for (int i = startY; i <= endY; i += incrementY) { //On se deplace sur une colonne
-                getTileAt(new int[]{startX, i}).move(direction);
+            for (int i = startY ; i <= endY - increment ; i += increment) {
+                _tiles[startX][i] = _tiles[startX][i + increment];
             }
-            _outTile.setCoord(new int[]{index, endY}); //Ajouter la tuile dehors
         }
+        //puis on ajoute a la fin la tuile qui etait dehors
+        _tiles[endX][endY]=_outTile;
         _outTile = nextOut;
     }
 
@@ -139,16 +105,18 @@ public class BoardGame {
         return validDirections.get(rand.nextInt(validDirections.size()));
     }
 
-    public void setTilesAt(ArrayList<Tile> tiles){
-        for(Tile tile : tiles){
-            if (Arrays.equals(tile.getPosition(), new int[]{-1, -1})){
-                _outTile = tile;
+    /**
+     * place une liste de toutes les tuiles dans l'ordre sur le plateau
+     * @param tiles les 50 tile du jeu
+     */
+    public void placeTilesInBoard(ArrayList<Tile> tiles){
+        if (tiles.size()>=50){
+            for (int i = 0 ; i < 7 ; i++){
+                for (int j = 0 ; j < 7 ; j++){
+                    _tiles[i][j] = tiles.remove(0);
+                }
             }
-            else{
-                int y = tile.getPosition()[0];
-                int x = tile.getPosition()[1];
-                _tiles[x][y] = tile;
-            }
+            _outTile = tiles.remove(0);
         }
     }
 
