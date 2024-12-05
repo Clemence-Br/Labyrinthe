@@ -63,19 +63,14 @@ public class Game {
         return _tilePlaced;
     }
 
+    public boolean turnHasEnded(){
+        return false;
+    }
+
     public void nextPlayerTurn(){
         _currentPlayer = (_currentPlayer + 1)%4;
         _tilePlaced = false;
         notifyNextPlayerTurn();
-    }
-    public void addGameObserver(GameObserver observer){
-        _observers.add(observer);
-    }
-
-    private void notifyNextPlayerTurn(){
-        for (GameObserver observer: _observers) {
-            observer.reactToNextPlayerTurn();
-        }
     }
 
     public void movePlayer(Direction direction) {
@@ -110,6 +105,16 @@ public class Game {
         //Puis on regarde si un chemin permet de s'y rendre
         if (current.getInputOnSide(direction) && nextTile.getInputOnSide(otherDirection)) {
             _players.get(_currentPlayer).move(nextCoord);
+        }
+    }
+
+    public void addGameObserver(GameObserver observer){
+        _observers.add(observer);
+    }
+
+    private void notifyNextPlayerTurn(){
+        for (GameObserver observer: _observers) {
+            observer.reactToNextPlayerTurn();
         }
     }
 }

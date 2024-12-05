@@ -14,14 +14,14 @@ package model {
             -_inputs : boolean[4]
             -_coord : Integer[2]
 
-            +<<Create>> Tile()
+            +<<Create>> Tile(inputs : boolean[], coord int[2], direction : Direction)
             +getInputs(): boolean[]
             +getType(): Type
             +getPosition(): Integer[2]
             +rotate()
             +move(direction : Direction)
             +setCoord(coord : Integer[2])
-            +getInputOnSide(side : Direction): boolean
+            +getInputOnSide(direction : Direction): boolean
             +addTileObserver(observer : TileObserver)
             -notifyMove()
             -notifyRotate()
@@ -35,12 +35,15 @@ package model {
     }
 
     class BoardGame{
+        -_dispoCoord : int[*]
+
         +<<Create>> BoardGame()
-        ~giveCoord(tile : Tile) : Integer[2]
-        +moveLine(index : Integer, direction : Direction)
+        -makeAllTiles()
+        ~giveCoord() : Integer[2]
         +getTileAt(coord Integer[2]) : Tile
-        -getRandomCoord(): Integer[]
-        -{static}getRandomDirection(): Direction
+        +moveLine(index : Integer, direction : Direction)
+        +{static}getRandomDirection(): Direction
+        -setTilesAt(tiles Tiles[*])
     }
 
     class Game{
@@ -49,7 +52,9 @@ package model {
         -_tilePlaced : boolean
 
         + <<Create>> Game()
-        + getLastTileIndex(): Integer
+        -makeAllPlayers()
+        +getCurrentPlayer(): Integer
+        +getLastTileLocation(): Integer
         + getLastMoveDirection(): Direction
         + tileHasBeenPlaced(): boolean
         + turnHasEnded(): boolean
@@ -62,11 +67,11 @@ package model {
     class Player{
        -_position : Integer[2]
 
-       +<<Create>> Player(coord : Integer[2]))
+       +<<Create>> Player(coord : Integer[2])
        +move(coord : Integer[2])
        +nextGoal()
-       +getNbGoalsDone():Integer
        +getPosition(): Integer[2]
+       +getNbGoalsDone():Integer
        +getNextGoal():Goal
        +addPlayerObserver(observer : PlayerObserver)
        -notifyMove()
@@ -146,25 +151,27 @@ PlayerFactory ..> Player : uses
 
 TileFactory ..> Tile : uses
 
-BoardGame "1" *---> "1\n -_outTile\t" Tile : owns >
 BoardGame "1" *---> "1\n[49]\n -_tiles\t" Tile : owns >
+BoardGame "1" *---> "1\n -_outTile\t" Tile : owns >
+BoardGame "1" *---> "*\n -_dispoCoord\t" Tile : owns >
 BoardGame ..> Direction : uses
 BoardGame ..> TileFactory : uses
 
+Tile "1" *---> "1\n\n -_orientation\t" Direction : owns >
 Tile "1" *---> "1\n\n -_goal\t" Goal : owns >
-Tile ..> Direction : uses
-Tile ..> Type : return
 Tile "*" *---> "*\n -_observers\t" TileObserver : notify >
+Tile ..> Type : return
+Tile ..> Direction : uses
 
 Player "1" o---> "0..6\n -_goals\t" Goal : owns >
 Player "1" o---> "0..6\n -_goalsDone\t" Goal : owns >
-Player ..> Direction : uses
 Player "*" *---> "*\n -_observers\t" PlayerObserver : notify >
+Player ..> Direction : uses
 
 Game "1" *---> "4\n -_players\t" Player : owns >
 Game "1" *---> "1\n -_boardGame\t" BoardGame : owns >
-Game "*" *---> "*\n -m_observers\t" GameObserver : notify >
 Game "1" o---> "1\n -_lastMoveDirection\t" Direction : owns >
+Game "*" *---> "*\n -m_observers\t" GameObserver : notify >
 Game ..> PlayerFactory : uses
 
 BoardGameController "1" o---> "1\n -_game\n\t" Game : owns >
