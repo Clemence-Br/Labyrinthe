@@ -17,6 +17,8 @@ package model {
             +<<Create>> Tile(inputs : boolean[])
             +getInputs(): boolean[]
             +getType(): Type
+            +getGoal():Goal
+            +setGoal(goal : Goal)
             +rotate()
             getRandomDirection()
             +getInputOnSide(direction : Direction): boolean
@@ -94,10 +96,12 @@ package model {
     }
 
     enum Goal{
-        BAGUETTE, CRISTAL, PIERRE, CLÉ, AMULETTE, ANNEAU,
-        STATUE, CALICE, LIVRE, MIROIR, COURONNE,
-        ORBE, CARTE, FRAGMENT,SCEAU, PLUME,
-        ÉPÉE, TALISMAN, LANTERNE, RUNE, FIOLE
+        BAGUETTE, BANANE, CHEESECAKE, CHIPS,
+        CHOCOLAT, CREPE, CROISSANT, CUPCAKE,
+        DONUT, FRAISE, GATEAU, GLACE,
+        HAMBURGER, MACARON, MOUSSE_AU_CHOCOLAT,
+        PASTEQUE, PIZZA, POISSON, POMME, SUSHI,
+        STEAK, TACO, TARTE
     }
 
     enum Direction {
@@ -119,7 +123,6 @@ package controller {
         +<<Create>> BoardGameController()
         +moveLine(index : Integer, direction : Direction)
         +rotate()
-        +moveTile(direction : Direction)
         +movePlayer(direction : Direction)
         +endTurn()
     }
