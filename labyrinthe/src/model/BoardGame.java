@@ -30,6 +30,13 @@ public class BoardGame {
 
         Collections.shuffle(tiles);  // Mélange des tuiles
 
+        //on donne des objectifs
+        Goal[] goals = Goal.values();
+        for (int i = 0 ; i < 24 ; i ++)
+            tiles.get(0).setGoal(goals[i]);
+
+        Collections.shuffle(tiles);
+
         // remplissage du plateau
         placeTilesInBoard(tiles);
     }

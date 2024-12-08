@@ -23,6 +23,14 @@ public class Tile {
         };
         for (int i = 0; i < rota; i++)
             rotate();
+        _goal = null;
+    }
+
+    Goal getGoal(){
+        return _goal;
+    }
+    void setGoal(Goal goal){
+        _goal = goal;
     }
 
     /**
