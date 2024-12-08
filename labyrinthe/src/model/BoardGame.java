@@ -30,7 +30,7 @@ public class BoardGame {
 
         Collections.shuffle(tiles);  // Mélange des tuiles
 
-        //on donne des objectifs
+        //on donne les objectifs
         Goal[] goals = Goal.values();
         for (int i = 0 ; i < 24 ; i ++)
             tiles.get(0).setGoal(goals[i]);
@@ -50,6 +50,10 @@ public class BoardGame {
         int x = coord[0];
         int y = coord[1];
         return _tiles[x][y];
+    }
+
+    void rotateOutTile(){
+        _outTile.rotate();
     }
 
     /**

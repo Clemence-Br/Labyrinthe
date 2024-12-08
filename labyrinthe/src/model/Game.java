@@ -6,7 +6,7 @@ public class Game {
     private ArrayList<Player> _players; //La liste de tous les joueurs
     private BoardGame _boardGame; //Le plateau du jeu
     private int _currentPlayer; //Index du joueur du tour courant
-    private int _lastTileLocation; //colone ou ligne du dernier mouvement qui a été joué
+    private int _lastTileIndex; //colone ou ligne du dernier mouvement qui a été joué
     private Direction _lastMoveDirection; //Direction du dernier mouvement qui a été fait
     private boolean _tilePlaced; //True si une tuile a deja ete placee durant le tour courant, false sinon
     private ArrayList<GameObserver> _observers;
@@ -23,7 +23,7 @@ public class Game {
         _currentPlayer = 0 ;
 
         //variables de stockage du tour précédent (aucun)
-        _lastTileLocation = -1;
+        _lastTileIndex = -1;
         _lastMoveDirection = null;
         _tilePlaced = false;
 
@@ -47,12 +47,8 @@ public class Game {
         _players.add(leftDown);
     }
 
-    public int getCurrentPlayer(){
-        return _currentPlayer;
-    }
-
-    public int getLastTileLocation(){
-        return _lastTileLocation;
+    public int getLastTileIndex(){
+        return _lastTileIndex;
     }
 
     public Direction getLastMoveDirection(){
@@ -63,8 +59,11 @@ public class Game {
         return _tilePlaced;
     }
 
-    public boolean turnHasEnded(){
-        return false;
+    public void moveLine(int index, Direction direction){
+        _boardGame.moveLine(index,direction);
+        _lastTileIndex = index;
+        _lastMoveDirection = direction;
+        _tilePlaced = true;
     }
 
     public void nextPlayerTurn(){
@@ -80,7 +79,7 @@ public class Game {
         int[] nextCoord = new int[2];
         nextCoord[0] = _players.get(_currentPlayer).getPosition()[0];
         nextCoord[1] = _players.get(_currentPlayer).getPosition()[1];
-        Direction otherDirection = Direction.RIGHT;
+        Direction otherDirection = null;
         switch (direction) {
             case LEFT -> {
                 nextCoord[0] -= 1;
@@ -106,6 +105,10 @@ public class Game {
         if (current.getInputOnSide(direction) && nextTile.getInputOnSide(otherDirection)) {
             _players.get(_currentPlayer).move(nextCoord);
         }
+    }
+
+    public void rotateOutTile(){
+        _boardGame.rotateOutTile();
     }
 
     public void addGameObserver(GameObserver observer){

@@ -1,35 +1,44 @@
 package controller;
 
-import model.BoardGame;
 import model.Direction;
 import model.Game;
 
 public class BoardGameController {
-    private BoardGame _board ;
     private Game _game ;
 
-    public BoardGameController(){
-
-
+    public BoardGameController(Game game){
+        _game = game;
     }
 
-    public void moveLine(int index, Direction direction){
-
+    public void moveLine(int index, Direction direction) {
+        if (index < 0 || index > 6){return;}
+        else if (_game.tileHasBeenPlaced()) { return; }
+        Direction oppositeDir = switch (direction) {
+            case TOP -> Direction.BOTTOM;
+            case RIGHT -> Direction.LEFT;
+            case BOTTOM -> Direction.TOP;
+            case LEFT -> Direction.RIGHT;
+        };
+        if (oppositeDir == _game.getLastMoveDirection() && index == _game.getLastTileIndex()) {
+            return ;
+        }
+        _game.moveLine(index,direction);
     }
 
     public void rotate(){
-
+        _game.rotateOutTile();
     }
 
-    public void moveTile(Direction direction){
-
-    }
 
     public void movePayer(Direction direction){
-
+        if (_game.tileHasBeenPlaced()){
+            movePayer(direction);
+        }
     }
 
     public void endTurn(){
-
+        if (_game.tileHasBeenPlaced()){
+            _game.nextPlayerTurn();
+        }
     }
 }

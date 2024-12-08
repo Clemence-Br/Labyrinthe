@@ -39,6 +39,7 @@ package model {
         +getTileAt(coord Integer[2]) : Tile
         +moveLine(index : Integer, direction : Direction)
         +placeTilesInBoard(tiles Tiles[*])
+        ~rotateOutTile()
     }
 
     class Game{
@@ -48,14 +49,13 @@ package model {
 
         + <<Create>> Game()
         -makeAllPlayers()
-        +getCurrentPlayer(): Integer
         +getLastTileLocation(): Integer
         + getLastMoveDirection(): Direction
         + tileHasBeenPlaced(): boolean
-        + turnHasEnded(): boolean
         + nextPlayerTurn()
         + movePlayer(direction : Direction)
         + addGameObserver(observer : GameObserver)
+        ~rotateOutTile()
         -notifyNextPlayerTurn()
     }
 
