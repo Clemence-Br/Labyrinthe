@@ -40,7 +40,6 @@ package model {
         ~rotateOutTile()
         +moveLine(index : Integer, direction : Direction)
         +placeTilesInBoard(tiles Tiles[*])
-
     }
 
     class Game{
