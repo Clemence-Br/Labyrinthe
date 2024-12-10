@@ -11,6 +11,18 @@ public class Player {
 
     public Player(int[] coord){
         _position = Arrays.copyOf(coord, 2);
+        _goals = new ArrayList<Goal>();
+        /**
+         * TEMPORAIRE
+         */
+        _goals.add(Goal.BAGUETTE);
+        _goalsDone = new ArrayList<Goal>();
+        _goals.add(Goal.CHEESECAKE);
+        _goals.add(Goal.CUPCAKE);
+        _goals.add(Goal.GLACE);
+        /**
+         * TEMPORAIRE
+         */
         _observers = new ArrayList<>();
     }
 
