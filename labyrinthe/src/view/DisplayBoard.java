@@ -7,6 +7,7 @@ import model.TileObserver;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
 public class DisplayBoard extends JFrame implements TileObserver, PlayerObserver {
@@ -34,11 +35,9 @@ public class DisplayBoard extends JFrame implements TileObserver, PlayerObserver
         // Panel qui englobe le jeu
         mainPanel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.fill = GridBagConstraints.BOTH; // BOTH = les composants remplissent l'espace
 
         // Création de la grille 9*9
         JPanel grid = new JPanel(new GridLayout(9, 9, 2, 2));
-
         fillGrid(grid);
 
         // Joueurs
@@ -106,7 +105,7 @@ public class DisplayBoard extends JFrame implements TileObserver, PlayerObserver
                 }
                 else if (isCenter(i, j)) {
                     // Case de la grille 7x7 centrale
-                    JLabel tile = new JLabel(imgFromTile(_board.getTileAt(new int[] {i - 1, j - 1}).getType()));
+                    JLabel tile = new JLabel(imgFromTile(_board.getTileAt(new int[] {i - 1, j - 1})));
                     tile.setHorizontalAlignment(SwingConstants.CENTER);
                     tile.setVerticalAlignment(SwingConstants.CENTER);
 
@@ -134,28 +133,43 @@ public class DisplayBoard extends JFrame implements TileObserver, PlayerObserver
     }
 
     // Image correspondant à la tuile donnée
-    private ImageIcon imgFromTile(model.Type tile) {
+    private ImageIcon imgFromTile(model.Tile tile) {
         ImageIcon icon;
         Image image;
-        switch (tile) {
-            case STRAIGHT -> {
-                icon = new ImageIcon("img/tuile_line.png");
-                image= icon.getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH);
-                icon = new ImageIcon(image);
-                return icon;
+        switch (tile.getType()) {
+            case STRAIGHT -> icon = new ImageIcon("img/tuile_line.png");
+            case ANGLE -> icon = new ImageIcon("img/tuile_angle.png");
+            case T -> icon = new ImageIcon("img/tuile_T.png");
+            default -> throw new IllegalArgumentException("Type de tuile inconnu");
+        }
+        image = icon.getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH);
+
+        if (image == null) {
+            return null;
+        }
+
+        // rotation (ne marche pas pour le moment
+        /*
+        BufferedImage buff = new BufferedImage(100,100, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g2d = buff.createGraphics();
+        g2d.drawImage(image, 0, 0, null);
+        g2d.dispose();
+
+        switch (tile.getOrientation()) {
+            case RIGHT -> buff = rotateClockwise(buff);
+            case BOTTOM -> {
+                buff = rotateClockwise(buff);
+                buff = rotateClockwise(buff);
             }
-            case ANGLE -> {
-                icon = new ImageIcon("img/tuile_angle.png");
-                image = icon.getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH);
-                return new ImageIcon(image);
-            }
-            case T -> {
-                icon = new ImageIcon("img/tuile_T.png");
-                image= icon.getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH);
-                return new ImageIcon(image);
+            case LEFT -> {
+                buff = rotateClockwise(buff);
+                buff = rotateClockwise(buff);
+                buff = rotateClockwise(buff);
             }
         }
-        return null;
+
+        return new ImageIcon(buff); */
+        return new ImageIcon(image);
     }
 
     /**

@@ -26,6 +26,10 @@ public class Tile {
         _goal = null;
     }
 
+    public Direction getOrientation() {
+        return _orientation;
+    }
+
     Goal getGoal(){
         return _goal;
     }
