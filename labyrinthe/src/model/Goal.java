@@ -12,6 +12,7 @@ public enum Goal {
     DONUT,
     FRAISE,
     GATEAU,
+    GAUFFRE,
     GLACE,
     HAMBURGER,
     MACARON,

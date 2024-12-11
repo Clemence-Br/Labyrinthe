@@ -2,6 +2,7 @@ package controller;
 
 import model.Direction;
 import model.Game;
+import model.Goal;
 
 public class BoardGameController {
     private Game _game ;
@@ -40,5 +41,23 @@ public class BoardGameController {
         if (_game.tileHasBeenPlaced()){
             _game.nextPlayerTurn();
         }
+    }
+
+    public Goal getNextGoal(int index){
+        if (index >= 0 && index < 3){
+            return _game.getPlayerNextGoal(index);
+        }
+        return null;
+    }
+
+    public Goal getCurrentGoal(int index){
+        return _game.getPlayerCurrentGoal(index);
+    }
+
+    public  int getNbGoalsDone(int index){
+        if (index >= 0 && index < 4) {
+            return _game.getPlayerNbGoalsDone(index);
+        }
+        return -1;
     }
 }
