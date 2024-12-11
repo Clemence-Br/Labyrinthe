@@ -1,44 +1,42 @@
 package view;
 
 
+import controller.BoardGameController;
 import model.BoardGame;
-import model.PlayerObserver;
+import model.GameObserver;
 import model.TileObserver;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
-public class DisplayBoard extends JFrame implements TileObserver, PlayerObserver {
+public class DisplayBoard extends JFrame implements TileObserver, GameObserver {
     private JPanel mainPanel;
-    private BoardGame _board;
     private ArrayList<JLabel> tilesLabel;
+    private BoardGameController _controller;
 
-    public DisplayBoard(BoardGame board){
+    public DisplayBoard(BoardGameController controller){
         super("Labyrinthe");
         setSize(1500, 1000);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
         // Instanciation
+        _controller = controller;
         tilesLabel = new ArrayList<>();
-        _board = board;
+        mainPanel = new JPanel(new GridBagLayout());
 
-        addComponants();
-
-        setContentPane(mainPanel);
         //pack();
         setVisible(true);
     }
 
-    private void addComponants() {
+    @Override
+    public void initComponant(BoardGame board) {
         // Panel qui englobe le jeu
-        mainPanel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
 
         // Création de la grille 9*9
         JPanel grid = new JPanel(new GridLayout(9, 9, 2, 2));
-        fillGrid(grid);
+        fillGrid(grid, board);
 
         // Joueurs
         JLabel player1 = new JLabel("Joueur 1", SwingConstants.CENTER);
@@ -93,9 +91,12 @@ public class DisplayBoard extends JFrame implements TileObserver, PlayerObserver
         gbc.gridy = 0;
         gbc.weightx = 1;
         controlDisplay.add(controlLabel, gbc);
+
+        setContentPane(mainPanel);
+        setVisible(true);
     }
 
-    private void fillGrid(JPanel grid) {
+    private void fillGrid(JPanel grid, BoardGame board) {
         // Ajout des composants à la grille 9*9
         for (int i = 0; i < 9; i++) {
             for (int j = 0; j < 9; j++) {
@@ -105,7 +106,7 @@ public class DisplayBoard extends JFrame implements TileObserver, PlayerObserver
                 }
                 else if (isCenter(i, j)) {
                     // Case de la grille 7x7 centrale
-                    JLabel tile = new JLabel(imgFromTile(_board.getTileAt(new int[] {i - 1, j - 1})));
+                    JLabel tile = new JLabel(imgFromTile(board.getTileAt(new int[] {i - 1, j - 1})));
                     tile.setHorizontalAlignment(SwingConstants.CENTER);
                     tile.setVerticalAlignment(SwingConstants.CENTER);
 
@@ -197,6 +198,11 @@ public class DisplayBoard extends JFrame implements TileObserver, PlayerObserver
 
     @Override
     public void reactToNextGoal() {
+
+    }
+
+    @Override
+    public void reactToNextPlayerTurn() {
 
     }
 }
