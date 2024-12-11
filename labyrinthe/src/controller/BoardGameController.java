@@ -3,9 +3,6 @@ package controller;
 import model.Direction;
 import model.Game;
 import model.Goal;
-import model.Player;
-
-import java.util.ArrayList;
 
 public class BoardGameController {
     private Game _game ;
@@ -53,8 +50,12 @@ public class BoardGameController {
         return null;
     }
 
+    public Goal getCurrentGoal(int index){
+        return _game.getPlayerCurrentGoal(index);
+    }
+
     public  int getNbGoalsDone(int index){
-        if (index >= 0 && index < 3) {
+        if (index >= 0 && index < 4) {
             return _game.getPlayerNbGoalsDone(index);
         }
         return -1;

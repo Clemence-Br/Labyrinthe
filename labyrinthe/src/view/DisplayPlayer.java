@@ -46,7 +46,7 @@ public class DisplayPlayer extends JFrame implements PlayerObserver{
 
         //Infos de J1
         pseudo1 = new JLabel("Joueur 1", SwingConstants.CENTER);
-        currentObj1 = new JLabel("Image du goal en cours", SwingConstants.CENTER);
+        currentObj1 = new JLabel("Goal actuel (image): "+ _controller.getCurrentGoal(0), SwingConstants.CENTER);
         currentObj1.setOpaque(true);
         currentObj1.setBackground(new Color(0,254,0));
         nbGoalsDone1 = new JLabel("Nombre d'objectifs passés "+ _controller.getNbGoalsDone(0), SwingConstants.CENTER);
@@ -75,7 +75,7 @@ public class DisplayPlayer extends JFrame implements PlayerObserver{
 
         //Infos de J2
         pseudo2 = new JLabel("Joueur 2", SwingConstants.CENTER);
-        currentObj2 = new JLabel("Image du goal en cours", SwingConstants.CENTER);
+        currentObj2 = new JLabel("Goal actuel (image): "+ _controller.getCurrentGoal(1), SwingConstants.CENTER);
         currentObj2.setOpaque(true);
         currentObj2.setBackground(new Color(0,254,0));
         nbGoalsDone2 = new JLabel("Nombre d'objectifs passés "+ _controller.getNbGoalsDone(1), SwingConstants.CENTER);
@@ -101,7 +101,7 @@ public class DisplayPlayer extends JFrame implements PlayerObserver{
         mainPanel.add(p3,gbc);
 
         pseudo3 = new JLabel("Joueur 3", SwingConstants.CENTER);
-        currentObj3 = new JLabel("Image du goal en cours", SwingConstants.CENTER);
+        currentObj3 = new JLabel("Goal actuel (image): "+ _controller.getCurrentGoal(2), SwingConstants.CENTER);
         currentObj3.setOpaque(true);
         currentObj3.setBackground(new Color(0,254,0));
         nbGoalsDone3 = new JLabel("Nombre d'objectifs passés "+  _controller.getNbGoalsDone(2), SwingConstants.CENTER);
@@ -127,7 +127,7 @@ public class DisplayPlayer extends JFrame implements PlayerObserver{
         mainPanel.add(p4,gbc);
 
         pseudo4 = new JLabel("Joueur 4", SwingConstants.CENTER);
-        currentObj4 = new JLabel("Image du goal en cours", SwingConstants.CENTER);
+        currentObj4 = new JLabel("Goal actuel (image): "+ _controller.getCurrentGoal(3), SwingConstants.CENTER);
         currentObj4.setOpaque(true);
         currentObj4.setBackground(new Color(0,254,0));
         nbGoalsDone4 = new JLabel("Nombre d'objectifs passés "+ _controller.getNbGoalsDone(3), SwingConstants.CENTER);
