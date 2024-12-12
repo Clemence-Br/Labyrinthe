@@ -97,6 +97,11 @@ public class DisplayBoard extends JFrame implements TileObserver, GameObserver {
             for (int j = 0; j < 9; j++) {
                 if (isBorder(i, j) && (i + j) % 2 == 0) {
                     JButton btn = new JButton();
+                    btn.setOpaque(false); // transparent
+                    btn.setContentAreaFilled(false); // zone de contenu
+                    btn.setBorderPainted(false); // bordure
+
+                    btn.setIcon(arrowImg(i, j));
                     grid.add(btn);
                 }
                 else if (isCenter(i, j)) {
@@ -128,10 +133,26 @@ public class DisplayBoard extends JFrame implements TileObserver, GameObserver {
         return row > 0 && row < 8 && col > 0 && col < 8;
     }
 
+    private ImageIcon arrowImg(int row, int col) {
+        String path = null;
+        if (col == 0)
+            path = "img/arrow_right.png";
+        if (col == 8)
+            path = "img/arrow_left.png";
+        if (row == 0)
+            path = "img/arrow_bottom.png";
+        if (row == 8)
+            path = "img/arrow_top.png";
+        ImageIcon icon = new ImageIcon(path);
+        Image image = icon.getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH);
+
+        if (image == null) return null;
+
+        return new ImageIcon(image);
+    }
+
     // Image correspondant à la tuile donnée
     private ImageIcon imgFromTile(model.Tile tile) {
-        ImageIcon icon;
-        Image image;
         String path = null;
         if (tile.getType() == model.Type.STRAIGHT)
             path =  switch (tile.getOrientation()) {
@@ -155,8 +176,8 @@ public class DisplayBoard extends JFrame implements TileObserver, GameObserver {
                 case LEFT -> "img/T_left.png";
             };
 
-        icon = new ImageIcon(path);
-        image = icon.getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH);
+        ImageIcon icon = new ImageIcon(path);
+        Image image = icon.getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH);
 
         if (image == null) return null;
 
