@@ -25,26 +25,18 @@ public class DisplayPlayer extends JFrame implements PlayerObserver{
 
         //Fin de à supp plus tard
 
-
         _controller = controller;
-
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.fill = GridBagConstraints.BOTH; // BOTH = les composants remplissent l'espace
 
         mainPanel = new JPanel(new GridLayout(2, 2));
 
         /**
          * Joueur 1
          */
-        //Mise en place des contraintes
-        gbc.gridx = 0;
-        gbc.gridy = 0;
-
         //Conteneur de J1
         p1 = new JPanel(new GridLayout(4, 1));
         p1.setOpaque(true);
         p1.setBackground(new Color(98, 160, 234));
-        mainPanel.add(p1,gbc);
+        mainPanel.add(p1);
 
         //Infos de J1
         pseudo1 = new JLabel("Joueur 1", SwingConstants.CENTER);
@@ -53,27 +45,20 @@ public class DisplayPlayer extends JFrame implements PlayerObserver{
         nbLeftGoals1 = new JLabel("Nombre d'objectifs restants: "+(6 - _controller.getNbGoalsDone(0)), SwingConstants.CENTER);
 
         //Ajouts au conteneur
-        p1.add(pseudo1, gbc);
-        gbc.gridy ++;
-        p1.add(currentObj1, gbc);
-        gbc.gridy ++;
-        p1.add(nbGoalsDone1, gbc);
-        gbc.gridy ++;
-        p1.add(nbLeftGoals1, gbc);
+        p1.add(pseudo1);
+        p1.add(currentObj1);
+        p1.add(nbGoalsDone1);
+        p1.add(nbLeftGoals1);
 
 
         /**
          * Joueur 2
          */
-        //Mise en place des contraintes
-        gbc.gridx = 1;
-        gbc.gridy = 0;
-
         //Conteneur de J2
         p2 = new JPanel(new GridLayout(4, 1));
         p2.setOpaque(true);
         p2.setBackground(new Color(87, 227, 137));
-        mainPanel.add(p2,gbc);
+        mainPanel.add(p2);
 
         //Infos de J2
         pseudo2 = new JLabel("Joueur 2", SwingConstants.CENTER);
@@ -82,66 +67,48 @@ public class DisplayPlayer extends JFrame implements PlayerObserver{
         nbLeftGoals2 = new JLabel("Nombre d'objectifs restants: "+(6 - _controller.getNbGoalsDone(1)), SwingConstants.CENTER);
 
         //Ajouts au conteneur
-        p2.add(pseudo2, gbc);
-        gbc.gridy ++;
-        p2.add(currentObj2, gbc);
-        gbc.gridy ++;
-        p2.add(nbGoalsDone2, gbc);
-        gbc.gridy ++;
-        p2.add(nbLeftGoals2, gbc);
+        p2.add(pseudo2);
+        p2.add(currentObj2);
+        p2.add(nbGoalsDone2);
+        p2.add(nbLeftGoals2);
 
 
         /**
          * Joueur 3
          */
-        gbc.gridx = 0;
-        gbc.gridy = 1;
-
         p3 = new JPanel(new GridLayout(4, 1));
         p3.setOpaque(true);
         p3.setBackground(new Color(248, 228, 92));
-        mainPanel.add(p3,gbc);
+        mainPanel.add(p3);
 
         pseudo3 = new JLabel("Joueur 3", SwingConstants.CENTER);
         currentObj3 = new JLabel("Goal actuel (image): "+ _controller.getCurrentGoal(2), SwingConstants.CENTER);
         nbGoalsDone3 = new JLabel("Nombre d'objectifs passés "+  _controller.getNbGoalsDone(2), SwingConstants.CENTER);
         nbLeftGoals3 = new JLabel("Nombre d'objectifs restants: "+(6 - _controller.getNbGoalsDone(2)), SwingConstants.CENTER);
 
-        gbc.gridy = 0;
-        p3.add(pseudo3, gbc);
-        gbc.gridy ++;
-        p3.add(currentObj3, gbc);
-        gbc.gridy ++;
-        p3.add(nbGoalsDone3, gbc);
-        gbc.gridy ++;
-        p3.add(nbLeftGoals3, gbc);
+        p3.add(pseudo3);
+        p3.add(currentObj3);
+        p3.add(nbGoalsDone3);
+        p3.add(nbLeftGoals3);
 
 
         /**
          * Joueur 4
          */
-        gbc.gridx = 1;
-        gbc.gridy = 1;
-
         p4 = new JPanel(new GridLayout(4, 1));
         p4.setOpaque(true);
         p4.setBackground(new Color(237, 51, 59));
-        mainPanel.add(p4,gbc);
+        mainPanel.add(p4);
 
         pseudo4 = new JLabel("Joueur 4", SwingConstants.CENTER);
         currentObj4 = new JLabel("Goal actuel (image): "+ _controller.getCurrentGoal(3), SwingConstants.CENTER);
         nbGoalsDone4 = new JLabel("Nombre d'objectifs passés "+ _controller.getNbGoalsDone(3), SwingConstants.CENTER);
         nbLeftGoals4 = new JLabel("Nombre d'objectifs restants: "+(6- _controller.getNbGoalsDone(3)), SwingConstants.CENTER);
 
-
-        gbc.gridy = 0;
-        p4.add(pseudo4, gbc);
-        gbc.gridy ++;
-        p4.add(currentObj4, gbc);
-        gbc.gridy ++;
-        p4.add(nbGoalsDone4, gbc);
-        gbc.gridy ++;
-        p4.add(nbLeftGoals4, gbc);
+        p4.add(pseudo4);
+        p4.add(currentObj4);
+        p4.add(nbGoalsDone4);
+        p4.add(nbLeftGoals4);
 
         //Pour test
         setContentPane(mainPanel);
