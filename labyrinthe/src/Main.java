@@ -1,13 +1,18 @@
+import controller.BoardGameController;
 import model.BoardGame;
 import model.Direction;
+import model.Game;
 import view.DisplayBoard;
 
 public class Main {
     public static void main(String[] args) {
 
-        BoardGame board = new BoardGame();
-        DisplayBoard display = new DisplayBoard(board);
+        Game game = new Game();
+        BoardGameController controller = new BoardGameController(game);
+        DisplayBoard display = new DisplayBoard(controller);
+        display.initComponant(game.getBoardgame());
 
+        BoardGame board = new BoardGame();
         // Afficher le plateau
         board.displayBoard();
 

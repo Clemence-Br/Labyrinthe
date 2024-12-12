@@ -31,6 +31,10 @@ public class Game {
         _observers = new ArrayList<>();
     }
 
+    public BoardGame getBoardgame() {
+        return _boardGame;
+    }
+
     /**
      * cree 4 joueurs, un dans chaque angle
      */
@@ -128,6 +132,12 @@ public class Game {
     private void notifyNextPlayerTurn(){
         for (GameObserver observer: _observers) {
             observer.reactToNextPlayerTurn();
+        }
+    }
+
+    private void notifyInitDisplay(){
+        for (GameObserver observer: _observers) {
+            observer.initComponant(_boardGame);
         }
     }
 }

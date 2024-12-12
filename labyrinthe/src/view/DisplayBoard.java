@@ -1,45 +1,42 @@
 package view;
 
 
+import controller.BoardGameController;
 import model.BoardGame;
-import model.PlayerObserver;
+import model.GameObserver;
 import model.TileObserver;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ComponentAdapter;
-import java.awt.event.ComponentEvent;
+import java.util.ArrayList;
 
-public class DisplayBoard extends JFrame implements TileObserver, PlayerObserver {
+public class DisplayBoard extends JFrame implements TileObserver, GameObserver {
     private JPanel mainPanel;
-    private BoardGame _board;
+    private ArrayList<JLabel> tilesLabel;
+    private BoardGameController _controller;
 
-    public DisplayBoard(BoardGame board){
+    public DisplayBoard(BoardGameController controller){
         super("Labyrinthe");
         setSize(1500, 1000);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
-        _board = board;
+        // Instanciation
+        _controller = controller;
+        tilesLabel = new ArrayList<>();
+        mainPanel = new JPanel(new GridBagLayout());
 
-        addComponants();
-
-
-
-
-
-        setContentPane(mainPanel);
+        //pack();
         setVisible(true);
     }
 
-    private void addComponants(){
+    @Override
+    public void initComponant(BoardGame board) {
         // Panel qui englobe le jeu
-        mainPanel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.fill = GridBagConstraints.BOTH; // BOTH = les composants remplissent l'espace
 
         // Création de la grille 9*9
-        JPanel grid = new JPanel(new GridLayout(9, 9));
-        fillGrid(grid);
+        JPanel grid = new JPanel(new GridLayout(9, 9, 2, 2));
+        fillGrid(grid, board);
 
         // Joueurs
         JLabel player1 = new JLabel("Joueur 1", SwingConstants.CENTER);
@@ -63,46 +60,43 @@ public class DisplayBoard extends JFrame implements TileObserver, PlayerObserver
         gbc.gridx = 1;
         gbc.gridy = 0;
         gbc.weightx = 0.2;
-        gbc.weighty = 1;
         mainPanel.add(player1, gbc);
 
         // Position du label joueur 2 (haut droite)
         gbc.gridx = 2;
         gbc.gridy = 0;
         gbc.weightx = 0.2;
-        gbc.weighty = 1;
         mainPanel.add(player2, gbc);
 
         // Position du label joueur 3 (bas droite)
         gbc.gridx = 1;
         gbc.gridy = 1;
         gbc.weightx = 0.2;
-        gbc.weighty = 1;
         mainPanel.add(player3, gbc);
 
         // Position du label joueur 4 (bas droite)
         gbc.gridx = 2;
         gbc.gridy = 1;
         gbc.weightx = 0.2;
-        gbc.weighty = 1;
         mainPanel.add(player4, gbc);
 
         // Position du panel de contrôle (bas)
         gbc.gridx = 0;
         gbc.gridy = 1;
         gbc.weightx = 0.2;
-        gbc.weighty = 1;
         mainPanel.add(controlDisplay, gbc);
 
         // Position du label de contrôle
         gbc.gridx = 0;
         gbc.gridy = 0;
         gbc.weightx = 1;
-        gbc.weighty = 1;
         controlDisplay.add(controlLabel, gbc);
+
+        setContentPane(mainPanel);
+        setVisible(true);
     }
 
-    private void fillGrid(JPanel grid){
+    private void fillGrid(JPanel grid, BoardGame board) {
         // Ajout des composants à la grille 9*9
         for (int i = 0; i < 9; i++) {
             for (int j = 0; j < 9; j++) {
@@ -112,10 +106,12 @@ public class DisplayBoard extends JFrame implements TileObserver, PlayerObserver
                 }
                 else if (isCenter(i, j)) {
                     // Case de la grille 7x7 centrale
-                    //JLabel tile = new JLabel((i - 1) + "-" + (j - 1));
-                    ImageIcon icon = imgFromTile(_board.getTileAt(new int[] {i - 1, j - 1}).getType());
-                    JLabel tile = createTileLabel(icon);
+                    JLabel tile = new JLabel(imgFromTile(board.getTileAt(new int[] {i - 1, j - 1})));
+                    tile.setHorizontalAlignment(SwingConstants.CENTER);
+                    tile.setVerticalAlignment(SwingConstants.CENTER);
+
                     grid.add(tile);
+                    tilesLabel.add(tile); // Ajout dans la liste de labels de tuiles
                 }
                 else{
                     grid.add(new JLabel()); // Label vide pour les espaces exterieurs
@@ -123,30 +119,6 @@ public class DisplayBoard extends JFrame implements TileObserver, PlayerObserver
             }
         }
     }
-
-    private JLabel createTileLabel(ImageIcon icon) {
-        JLabel label = new JLabel();
-        label.setSize(1,1);
-        label.setHorizontalAlignment(SwingConstants.CENTER);
-        label.setVerticalAlignment(SwingConstants.CENTER);
-
-        // Listener pour ajuster l'image à la taille du conteneur
-        // Lorsque le JLabel est redimensionné, la méthode componentResized est appelée
-        label.addComponentListener(new ComponentAdapter() {
-            @Override
-            public void componentResized(ComponentEvent e) {
-                // Redimensionne l'image à la taille actuelle du label
-                if (icon != null) {
-                    Image img = icon.getImage();
-                    Image resizedImage = img.getScaledInstance(label.getWidth(), label.getHeight(), Image.SCALE_SMOOTH);
-                    label.setIcon(new ImageIcon(resizedImage));
-                }
-            }
-        });
-
-        return label;
-    }
-
 
     // Vérifier si une case est sur la bordure
     private boolean isBorder(int row, int col) {
@@ -162,19 +134,43 @@ public class DisplayBoard extends JFrame implements TileObserver, PlayerObserver
     }
 
     // Image correspondant à la tuile donnée
-    private ImageIcon imgFromTile(model.Type tile) {
-        switch (tile) {
-            case STRAIGHT -> {
-                return new ImageIcon("img/tuile_line.png");
+    private ImageIcon imgFromTile(model.Tile tile) {
+        ImageIcon icon;
+        Image image;
+        switch (tile.getType()) {
+            case STRAIGHT -> icon = new ImageIcon("img/tuile_line.png");
+            case ANGLE -> icon = new ImageIcon("img/tuile_angle.png");
+            case T -> icon = new ImageIcon("img/tuile_T.png");
+            default -> throw new IllegalArgumentException("Type de tuile inconnu");
+        }
+        image = icon.getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH);
+
+        if (image == null) {
+            return null;
+        }
+
+        // rotation (ne marche pas pour le moment
+        /*
+        BufferedImage buff = new BufferedImage(100,100, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g2d = buff.createGraphics();
+        g2d.drawImage(image, 0, 0, null);
+        g2d.dispose();
+
+        switch (tile.getOrientation()) {
+            case RIGHT -> buff = rotateClockwise(buff);
+            case BOTTOM -> {
+                buff = rotateClockwise(buff);
+                buff = rotateClockwise(buff);
             }
-            case ANGLE -> {
-                return new ImageIcon("img/tuile_angle.png");
-            }
-            case T -> {
-                return new ImageIcon("img/tuile_T.png");
+            case LEFT -> {
+                buff = rotateClockwise(buff);
+                buff = rotateClockwise(buff);
+                buff = rotateClockwise(buff);
             }
         }
-        return null;
+
+        return new ImageIcon(buff); */
+        return new ImageIcon(image);
     }
 
     /**
@@ -202,6 +198,11 @@ public class DisplayBoard extends JFrame implements TileObserver, PlayerObserver
 
     @Override
     public void reactToNextGoal() {
+
+    }
+
+    @Override
+    public void reactToNextPlayerTurn() {
 
     }
 }
