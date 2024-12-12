@@ -21,6 +21,14 @@ public class TileFactory {
      * @return une tuile en T
      */
     public Tile createTileT() {
-        return new Tile(new boolean[]{false, true, true, true});
+        return new Tile(new boolean[]{true, true, true, false});
+    }
+
+    public Tile createTileAngle(int orienation){
+        return new Tile(new boolean[]{true, true, false, false},orienation);
+    }
+
+    public Tile createTileT(int orientation) {
+        return new Tile(new boolean[]{false, true, true, true}, orientation);
     }
 }

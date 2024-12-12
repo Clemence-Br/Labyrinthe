@@ -26,6 +26,15 @@ public class Tile {
         _goal = null;
     }
 
+    public Tile(boolean[] inputs,int orientation){
+        _observers = new ArrayList<>();
+        _inputs = Arrays.copyOf(inputs, 4);
+        _orientation = Direction.values()[orientation];
+        for (int i = 0; i < orientation; i++)
+            rotate();
+        _goal = null;
+    }
+
     Goal getGoal(){
         return _goal;
     }

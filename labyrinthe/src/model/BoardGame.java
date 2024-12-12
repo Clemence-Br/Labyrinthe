@@ -21,11 +21,11 @@ public class BoardGame {
         ArrayList<Tile> tiles = new ArrayList<>();
 
         //on cree toutes les tuiles
-        for (int i = 0; i < 20; i++)
+        for (int i = 0; i < 16; i++)
             tiles.add(factory.createTileAngle());
-        for (int i = 0; i < 12; i++)
+        for (int i = 0; i < 6; i++)
             tiles.add(factory.createTileT());
-        for (int i = 0; i < 18; i++)
+        for (int i = 0; i < 12; i++)
             tiles.add(factory.createTileStraight());
 
         Collections.shuffle(tiles);  // Mélange des tuiles
@@ -34,11 +34,35 @@ public class BoardGame {
         Goal[] goals = Goal.values();
         for (int i = 0 ; i < 23 ; i ++)
             tiles.get(0).setGoal(goals[i]);
-
         Collections.shuffle(tiles);
+
+        addFixedTiles(tiles);
 
         // remplissage du plateau
         placeTilesInBoard(tiles);
+    }
+
+    private ArrayList<Tile> addFixedTiles(ArrayList<Tile> tiles){
+        TileFactory tf = new TileFactory();
+        tiles.add(0,tf.createTileAngle(1));
+        tiles.add(2,tf.createTileT(3));
+        tiles.add(4,tf.createTileT(3));
+        tiles.add(6,tf.createTileAngle(0));
+        tiles.add(14,tf.createTileT(2));
+        tiles.add(16,tf.createTileT(3));
+        tiles.add(18,tf.createTileT(0));
+        tiles.add(20,tf.createTileT(0));
+        tiles.add(28,tf.createTileT(2));
+        tiles.add(30,tf.createTileT(2));
+        tiles.add(32,tf.createTileT(1));
+        tiles.add(34,tf.createTileT(0));
+        tiles.add(42,tf.createTileAngle(2));
+        tiles.add(44,tf.createTileT(1));
+        tiles.add(46,tf.createTileT(1));
+        tiles.add(48,tf.createTileAngle(3));
+
+        return tiles;
+
     }
 
     /**
