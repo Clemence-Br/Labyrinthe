@@ -16,7 +16,7 @@ public enum Goal {
     GLACE,
     HAMBURGER,
     MACARON,
-    MOUSSE_AU_CHOCOLAT,
+    MOUSSE,
     PASTEQUE,
     PIZZA,
     POISSON,
