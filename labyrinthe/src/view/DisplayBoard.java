@@ -184,15 +184,6 @@ public class DisplayBoard extends JFrame implements TileObserver, GameObserver {
         return new ImageIcon(image);
     }
 
-    /**
-     * quand une tuile est deplacee
-     * @param coord un int[2] representant les coordonnées (x,y) de la destination
-     */
-    @Override
-    public void reactToIsMoved(int[] coord) {
-
-    }
-
     @Override
     public void reactToRotate() {
 

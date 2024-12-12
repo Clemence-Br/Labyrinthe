@@ -4,10 +4,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 
 public class BoardGame {
-    public Tile[][] _tiles; // à mettre en private par la suite (juste pour tester dans le main)
-    public Tile _outTile; // idem
+    private Tile[][] _tiles; // à mettre en private par la suite (juste pour tester dans le main)
+    private Tile _outTile; // idem
 
-    public BoardGame(){
+     BoardGame(){
         _tiles = new Tile[7][7];
         _outTile = null;
         makeAllTiles();
@@ -62,7 +62,6 @@ public class BoardGame {
         tiles.add(48,tf.createTileAngle(3));
 
         return tiles;
-
     }
 
     /**
@@ -85,7 +84,7 @@ public class BoardGame {
      * @param index l'index de la ligne ou colonne a faire coulisser (compris entre 0 et 6)
      * @param direction la direction Direction du mouvement
      */
-    public void moveLine(int index, Direction direction){
+     void moveLine(int index, Direction direction){
         index = 6 - index ; //correction de l'index (le tableau compte de haut en bas)
         Tile nextOut = _outTile;
         switch (direction) {
@@ -125,7 +124,7 @@ public class BoardGame {
      * place une liste de toutes les tuiles dans l'ordre sur le plateau
      * @param tiles les 50 tile du jeu
      */
-    public void placeTilesInBoard(ArrayList<Tile> tiles){
+    private void placeTilesInBoard(ArrayList<Tile> tiles){
         if (tiles.size()>=50){
             for (int i = 0 ; i < 7 ; i++){
                 for (int j = 0 ; j < 7 ; j++){

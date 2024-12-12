@@ -55,14 +55,14 @@ public class Game {
         return _lastTileIndex;
     }
 
-    public Goal getPlayerCurrentGoal(int index){
-        return _players.get(index).getCurrentGoal();
+    public Goal getPlayerCurrentGoal(int indexP){
+        return _players.get(indexP).getCurrentGoal();
     }
-    public Goal getPlayerNextGoal(int index) {
-        return _players.get(index).getNextGoal();
+    public Goal getPlayerNextGoal(int indexP) {
+        return _players.get(indexP).getNextGoal();
     }
-    public int getPlayerNbGoalsDone(int index) {
-        return _players.get(index).getNbGoalsDone();
+    public int getPlayerNbGoalsDone(int indexP) {
+        return _players.get(indexP).getNbGoalsDone();
     }
 
     public Direction getLastMoveDirection(){

@@ -10,7 +10,7 @@ public class Tile {
     private Goal _goal; //Objectif qui se site sur la tuile (peut etre null)
     private ArrayList<TileObserver> _observers;
 
-    public Tile(boolean[] inputs){
+     Tile(boolean[] inputs){
         _observers = new ArrayList<>();
         _inputs = Arrays.copyOf(inputs, 4);
         Direction orientation = getRandomDirection();
@@ -19,7 +19,7 @@ public class Tile {
         _goal = null;
     }
 
-    public Tile(boolean[] inputs,int orientation){
+     Tile(boolean[] inputs,int orientation){
         _observers = new ArrayList<>();
         _inputs = Arrays.copyOf(inputs, 4);
         for (int i = 0; i < orientation; i++)
@@ -37,7 +37,7 @@ public class Tile {
     /**
      * @return les inputs de la tuile
      */
-    public boolean[] getInputs(){
+    boolean[] getInputs(){
         return _inputs;
     }
 
@@ -96,7 +96,7 @@ public class Tile {
     /**
      * fait tourner la tuile de 90 degres dans le sens horaire
      */
-    public void rotate(){
+     void rotate(){
         //On met a jour _inputs
         boolean temp = _inputs[3]; // Sauvegarde du dernier élément
         for (int i = 3 ; i > 0; i--)
@@ -110,7 +110,7 @@ public class Tile {
     /**
      * Choisit une direction aléatoire
      */
-    public static Direction getRandomDirection() {
+     private Direction getRandomDirection() {
         Random rand = new Random();
 
         ArrayList<Direction> validDirections = new ArrayList<>();
@@ -123,7 +123,7 @@ public class Tile {
      * @param direction le cote pour lequel on veut savoir
      * @return true si un chemin traverse se cote, false sinon
      */
-    public boolean getInputOnSide(Direction direction){
+     boolean getInputOnSide(Direction direction){
         return switch (direction) {
             case TOP -> _inputs[Direction.TOP.ordinal()];
             case RIGHT -> _inputs[Direction.RIGHT.ordinal()];

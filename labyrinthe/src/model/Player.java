@@ -9,7 +9,7 @@ public class Player {
     private ArrayList<Goal> _goalsDone; //La liste des objectifs que le joueur a récupéré
     private ArrayList<PlayerObserver> _observers;
 
-    public Player(int[] coord, ArrayList<Goal> goals){
+     Player(int[] coord, ArrayList<Goal> goals){
         _position = Arrays.copyOf(coord, 2);
         _goals = new ArrayList<>(goals);
         _goalsDone = new ArrayList<>();
@@ -17,33 +17,33 @@ public class Player {
     }
 
 
-    public void move(int[] coord){
+     void move(int[] coord){
         _position[0] = coord[0];
         _position[1] = coord[1];
         notifyMove();
     }
 
-    public void nextGoal(){
+     void nextGoal(){
         notifyNextGoal();
         if (!_goals.isEmpty())
             _goalsDone.add(_goals.remove(0));
     }
 
-    public Goal getCurrentGoal(){
+     Goal getCurrentGoal(){
         if (!_goals.isEmpty())
             return _goals.get(0);
         return null;
     }
 
-    public int[] getPosition(){
+    int[] getPosition(){
         return _position;
     }
 
-    public int getNbGoalsDone(){
+    int getNbGoalsDone(){
         return _goalsDone.size();
     }
 
-    public Goal getNextGoal(){
+    Goal getNextGoal(){
         if (!_goals.isEmpty())
             return _goals.get(0);
         return null;

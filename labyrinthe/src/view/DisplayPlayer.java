@@ -7,13 +7,13 @@ import javax.swing.*;
 import java.awt.*;
 
 public class DisplayPlayer extends JFrame implements PlayerObserver{
-    BoardGameController _controller;
+    private BoardGameController _controller;
     JPanel mainPanel;
-    JPanel p1, p2, p3,p4;
-    JLabel pseudo1, pseudo2, pseudo3, pseudo4;
-    JLabel currentObj1, currentObj2, currentObj3, currentObj4;
-    JLabel nbGoalsDone1, nbGoalsDone2, nbGoalsDone3, nbGoalsDone4;
-    JLabel nbLeftGoals1, nbLeftGoals2, nbLeftGoals3, nbLeftGoals4;
+    private JPanel p1, p2, p3,p4;
+    private JLabel pseudo1, pseudo2, pseudo3, pseudo4;
+    private JLabel currentObj1, currentObj2, currentObj3, currentObj4;
+    private JLabel nbGoalsDone1, nbGoalsDone2, nbGoalsDone3, nbGoalsDone4;
+    private JLabel nbLeftGoals1, nbLeftGoals2, nbLeftGoals3, nbLeftGoals4;
 
     public DisplayPlayer(BoardGameController controller){
 
@@ -21,9 +21,7 @@ public class DisplayPlayer extends JFrame implements PlayerObserver{
 
         mainPanel = new JPanel(new GridLayout(2, 2));
 
-        /**
-         * Joueur 1
-         */
+        //Joueur 1
         //Conteneur de J1
         p1 = new JPanel(new GridLayout(4, 1));
         p1.setOpaque(true);
@@ -43,9 +41,7 @@ public class DisplayPlayer extends JFrame implements PlayerObserver{
         p1.add(nbLeftGoals1);
 
 
-        /**
-         * Joueur 2
-         */
+        //Joueur 2
         //Conteneur de J2
         p2 = new JPanel(new GridLayout(4, 1));
         p2.setOpaque(true);
@@ -65,9 +61,7 @@ public class DisplayPlayer extends JFrame implements PlayerObserver{
         p2.add(nbLeftGoals2);
 
 
-        /**
-         * Joueur 3
-         */
+         // Joueur 3
         p3 = new JPanel(new GridLayout(4, 1));
         p3.setOpaque(true);
         p3.setBackground(new Color(248, 228, 92));
@@ -84,9 +78,7 @@ public class DisplayPlayer extends JFrame implements PlayerObserver{
         p3.add(nbLeftGoals3);
 
 
-        /**
-         * Joueur 4
-         */
+        //Joueur 4
         p4 = new JPanel(new GridLayout(4, 1));
         p4.setOpaque(true);
         p4.setBackground(new Color(237, 51, 59));
