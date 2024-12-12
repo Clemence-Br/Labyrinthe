@@ -16,14 +16,6 @@ public class DisplayPlayer extends JFrame implements PlayerObserver{
     JLabel nbLeftGoals1, nbLeftGoals2, nbLeftGoals3, nbLeftGoals4;
 
     public DisplayPlayer(BoardGameController controller){
-        //Pour le test
-        //A supp plus tard
-
-        super("Joueurs");
-        setSize(500, 1000);
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
-
-        //Fin de à supp plus tard
 
         _controller = controller;
 
@@ -109,10 +101,6 @@ public class DisplayPlayer extends JFrame implements PlayerObserver{
         p4.add(currentObj4);
         p4.add(nbGoalsDone4);
         p4.add(nbLeftGoals4);
-
-        //Pour test
-        setContentPane(mainPanel);
-        setVisible(true);
     }
 
 
