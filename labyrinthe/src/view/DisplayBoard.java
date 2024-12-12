@@ -3,6 +3,7 @@ package view;
 import controller.BoardGameController;
 import model.BoardGame;
 import model.GameObserver;
+import model.Player;
 import model.TileObserver;
 
 import javax.swing.*;
@@ -185,7 +186,7 @@ public class DisplayBoard extends JFrame implements TileObserver, GameObserver {
     }
 
     @Override
-    public void reactToRotate() {
+    public void reactToRotate(int rotation) {
 
     }
 
@@ -204,7 +205,7 @@ public class DisplayBoard extends JFrame implements TileObserver, GameObserver {
     }
 
     @Override
-    public void reactToNextPlayerTurn() {
+    public void reactToNextPlayerTurn(Player nextPlayer) {
 
     }
 }

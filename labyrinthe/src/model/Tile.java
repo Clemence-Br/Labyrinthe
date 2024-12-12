@@ -138,7 +138,7 @@ public class Tile {
 
     private void notifyRotate(){
         for (TileObserver observer: _observers) {
-            observer.reactToRotate();
+            observer.reactToRotate(getOrientation().ordinal());
         }
     }
 

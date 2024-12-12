@@ -131,7 +131,7 @@ public class Game {
 
     private void notifyNextPlayerTurn(){
         for (GameObserver observer: _observers) {
-            observer.reactToNextPlayerTurn();
+            observer.reactToNextPlayerTurn(_players.get(_currentPlayer));
         }
     }
 

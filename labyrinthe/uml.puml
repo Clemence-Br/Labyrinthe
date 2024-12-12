@@ -98,7 +98,7 @@ package model {
     }
 
     interface TileObserver{
-         +reactToRotate(rotation : int)
+         +reactToRotate(rotation : Integer)
     }
 
     interface GameObserver{

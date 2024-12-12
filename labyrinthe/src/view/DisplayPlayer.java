@@ -1,6 +1,7 @@
 package view;
 
 import controller.BoardGameController;
+import model.Goal;
 import model.PlayerObserver;
 
 import javax.swing.*;
@@ -102,7 +103,7 @@ public class DisplayPlayer extends JFrame implements PlayerObserver{
     }
 
     @Override
-    public void reactToNextGoal() {
+    public void reactToNextGoal(Goal newGoal) {
 
     }
 

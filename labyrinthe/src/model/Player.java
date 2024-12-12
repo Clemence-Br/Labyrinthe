@@ -61,7 +61,7 @@ public class Player {
 
     private void notifyNextGoal(){
         for (PlayerObserver obs: _observers) {
-            obs.reactToNextGoal();
+            obs.reactToNextGoal(_goals.get(0));
         }
     }
 

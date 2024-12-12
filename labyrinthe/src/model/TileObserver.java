@@ -1,5 +1,5 @@
 package model;
 
 public interface TileObserver {
-    void reactToRotate();
+    void reactToRotate(int rotation);
 }
