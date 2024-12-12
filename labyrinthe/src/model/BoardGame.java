@@ -159,22 +159,18 @@ public class BoardGame {
      * Symbole correspondant aux inputs
      */
     private static String getTileSymbol(Tile tile) {
-        // On récupère les entrées actives de la tuile
-        boolean[] inputs = tile.getInputs();
+        if (tile.getType() == Type.T && tile.getOrientation() == Direction.TOP) return "┣";
+        if (tile.getType() == Type.T && tile.getOrientation() == Direction.RIGHT) return "┳";
+        if (tile.getType() == Type.T && tile.getOrientation() == Direction.BOTTOM) return "┻";
+        if (tile.getType() == Type.T && tile.getOrientation() == Direction.LEFT) return "┫";
 
-        // Les caractères sont choisis en fonction des côtés connectés
-        if (inputs[0] && inputs[1] && inputs[2] && !inputs[3]) return "┣";
-        if (inputs[0] && inputs[1] && inputs[3] && !inputs[2]) return "┳";
-        if (inputs[1] && inputs[2] && inputs[3] && !inputs[0]) return "┻";
-        if (inputs[0] && inputs[2] && inputs[3] && !inputs[1]) return "┫";
+        if (tile.getType() == Type.ANGLE && tile.getOrientation() == Direction.TOP) return "┗";
+        if (tile.getType() == Type.ANGLE && tile.getOrientation() == Direction.RIGHT) return "┏";
+        if (tile.getType() == Type.ANGLE && tile.getOrientation() == Direction.BOTTOM) return "┓";
+        if (tile.getType() == Type.ANGLE && tile.getOrientation() == Direction.LEFT) return "┛";
 
-        if (inputs[0] && inputs[1]) return "┗";
-        if (inputs[1] && inputs[2]) return "┏";
-        if (inputs[2] && inputs[3]) return "┓";
-        if (inputs[3] && inputs[0]) return "┛";
-
-        if (inputs[0] && inputs[2]) return "┃";
-        if (inputs[1] && inputs[3]) return "━";
+        if (tile.getType() == Type.STRAIGHT && tile.getOrientation() == Direction.TOP || tile.getOrientation() == Direction.BOTTOM) return "┃";
+        if (tile.getType() == Type.STRAIGHT && tile.getOrientation() == Direction.RIGHT || tile.getOrientation() == Direction.LEFT) return "━";
 
         return "N";
     }
