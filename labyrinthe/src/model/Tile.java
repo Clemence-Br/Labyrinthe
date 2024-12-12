@@ -6,7 +6,6 @@ import java.util.Collections;
 import java.util.Random;
 
 public class Tile {
-    private Direction _orientation; //est ce que c'est utile comme on a les inputs ?
     private boolean[] _inputs; //True des cotes ou il y a un chemin
     private Goal _goal; //Objectif qui se site sur la tuile (peut etre null)
     private ArrayList<TileObserver> _observers;
@@ -14,20 +13,17 @@ public class Tile {
     public Tile(boolean[] inputs){
         _observers = new ArrayList<>();
         _inputs = Arrays.copyOf(inputs, 4);
-        _orientation = getRandomDirection();
-        int rota = switch (_orientation) {
+        Direction orientation = getRandomDirection();
+        int rota = switch (orientation) {
             case RIGHT -> 1;
             case BOTTOM -> 2;
             case LEFT -> 3;
             default -> 0;
         };
+
         for (int i = 0; i < rota; i++)
             rotate();
         _goal = null;
-    }
-
-    public Direction getOrientation() {
-        return _orientation;
     }
 
     Goal getGoal(){
@@ -47,22 +43,20 @@ public class Tile {
     /**
      * @return le type Type de tuile
      */
-    public Type getType(){
+    public Type getType() {
         int counter = 0; //Nombre de true dans le tableau
         int iFirst = -1; //index du premier true
         int iSecond = -1; //index du deuxieme true
-        for(int i = 0; i < 4 ; i++){
-            if (_inputs[i]){
-                counter ++;
-                if (iFirst == -1){
+        for (int i = 0; i < 4; i++) {
+            if (_inputs[i]) {
+                counter++;
+                if (iFirst == -1) {
                     iFirst = i;
-                }
-                else {
+                } else {
                     iSecond = i;
                 }
             }
         }
-
         if (counter == 3){
             return Type.T;
         }
@@ -70,6 +64,32 @@ public class Tile {
             return Type.ANGLE;
         }
         return Type.STRAIGHT;
+    }
+
+    /**
+     * @return la direction de la tuile
+     */
+    public Direction getOrientation() {
+        if (getType() == Type.T) {
+            if (_inputs[0] && _inputs[1] && _inputs[2] && !_inputs[3]) return Direction.TOP;
+            if (_inputs[0] && _inputs[1] && _inputs[3] && !_inputs[2]) return Direction.RIGHT;
+            if (_inputs[0] && _inputs[2] && _inputs[3] && !_inputs[1]) return Direction.BOTTOM;
+            if (_inputs[1] && _inputs[2] && _inputs[3] && !_inputs[0]) return Direction.LEFT;
+        }
+
+        if (getType() == Type.ANGLE) {
+            if (_inputs[0] && _inputs[1]) return Direction.TOP;
+            if (_inputs[1] && _inputs[2]) return Direction.RIGHT;
+            if (_inputs[2] && _inputs[3]) return Direction.BOTTOM;
+            if (_inputs[3] && _inputs[0]) return Direction.LEFT;
+        }
+
+        if (getType() == Type.STRAIGHT) {
+            if (_inputs[0] && _inputs[2]) return Direction.TOP;
+            if (_inputs[1] && _inputs[3]) return Direction.RIGHT;
+        }
+
+        return null;
     }
 
     /**
@@ -83,9 +103,6 @@ public class Tile {
             _inputs[i] = _inputs[i - 1]; //décalde chaque élément de 1 vers la droite
         }
         _inputs[0] = temp; // Déplace la dernière valeur en première position
-
-        //Puis on met a jour orientation
-        _orientation = Direction.values()[(_orientation.ordinal() + 1) % 4];
         notifyRotate();
     }
 

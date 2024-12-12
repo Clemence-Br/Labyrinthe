@@ -12,12 +12,15 @@ public class Main {
         DisplayBoard display = new DisplayBoard(controller);
         display.initComponant(game.getBoardgame());
 
+        game.getBoardgame().displayBoard();
+
+        /*
         BoardGame board = new BoardGame();
         // Afficher le plateau
         board.displayBoard();
 
         board.moveLine(5, Direction.LEFT);
 
-        board.displayBoard();
+        board.displayBoard();*/
     }
 }

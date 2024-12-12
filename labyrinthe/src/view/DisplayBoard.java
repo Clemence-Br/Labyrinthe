@@ -1,10 +1,10 @@
 package view;
 
-
 import controller.BoardGameController;
 import model.BoardGame;
 import model.GameObserver;
 import model.TileObserver;
+import model.Type;
 
 import javax.swing.*;
 import java.awt.*;
@@ -12,8 +12,9 @@ import java.util.ArrayList;
 
 public class DisplayBoard extends JFrame implements TileObserver, GameObserver {
     private JPanel mainPanel;
-    private ArrayList<JLabel> tilesLabel;
+    private ArrayList<JLabel> _tilesLabel;
     private BoardGameController _controller;
+    private ImageHelper _imgHelp;
 
     public DisplayBoard(BoardGameController controller){
         super("Labyrinthe");
@@ -22,8 +23,9 @@ public class DisplayBoard extends JFrame implements TileObserver, GameObserver {
 
         // Instanciation
         _controller = controller;
-        tilesLabel = new ArrayList<>();
+        _tilesLabel = new ArrayList<>();
         mainPanel = new JPanel(new GridBagLayout());
+        _imgHelp = new ImageHelper();
 
         //pack();
         setVisible(true);
@@ -106,12 +108,12 @@ public class DisplayBoard extends JFrame implements TileObserver, GameObserver {
                 }
                 else if (isCenter(i, j)) {
                     // Case de la grille 7x7 centrale
-                    JLabel tile = new JLabel(imgFromTile(board.getTileAt(new int[] {i - 1, j - 1})));
+                    JLabel tile = new JLabel(imgFromTile(board.getTileAt(new int[] {j - 1, i - 1})));
                     tile.setHorizontalAlignment(SwingConstants.CENTER);
                     tile.setVerticalAlignment(SwingConstants.CENTER);
 
                     grid.add(tile);
-                    tilesLabel.add(tile); // Ajout dans la liste de labels de tuiles
+                    _tilesLabel.add(tile); // Ajout dans la liste de labels de tuiles
                 }
                 else{
                     grid.add(new JLabel()); // Label vide pour les espaces exterieurs
@@ -137,39 +139,34 @@ public class DisplayBoard extends JFrame implements TileObserver, GameObserver {
     private ImageIcon imgFromTile(model.Tile tile) {
         ImageIcon icon;
         Image image;
-        switch (tile.getType()) {
-            case STRAIGHT -> icon = new ImageIcon("img/tuile_line.png");
-            case ANGLE -> icon = new ImageIcon("img/tuile_angle.png");
-            case T -> icon = new ImageIcon("img/tuile_T.png");
-            default -> throw new IllegalArgumentException("Type de tuile inconnu");
-        }
+        String path = null;
+        if (tile.getType() == model.Type.STRAIGHT)
+            path =  switch (tile.getOrientation()) {
+                case TOP, BOTTOM -> "img/line_top.png";
+                case RIGHT,LEFT -> "img/line_right.png";
+            };
+
+        if (tile.getType() == model.Type.ANGLE)
+            path = switch (tile.getOrientation()) {
+                case TOP -> "img/angle_top.png";
+                case RIGHT -> "img/angle_right.png";
+                case BOTTOM -> "img/angle_bottom.png";
+                case LEFT -> "img/angle_left.png";
+            };
+
+        if (tile.getType() == model.Type.T)
+            path = switch (tile.getOrientation()) {
+                case TOP -> "img/T_top.png";
+                case RIGHT -> "img/T_right.png";
+                case BOTTOM -> "img/T_bottom.png";
+                case LEFT -> "img/T_left.png";
+            };
+
+        icon = new ImageIcon(path);
         image = icon.getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH);
 
-        if (image == null) {
-            return null;
-        }
+        if (image == null) return null;
 
-        // rotation (ne marche pas pour le moment
-        /*
-        BufferedImage buff = new BufferedImage(100,100, BufferedImage.TYPE_INT_ARGB);
-        Graphics2D g2d = buff.createGraphics();
-        g2d.drawImage(image, 0, 0, null);
-        g2d.dispose();
-
-        switch (tile.getOrientation()) {
-            case RIGHT -> buff = rotateClockwise(buff);
-            case BOTTOM -> {
-                buff = rotateClockwise(buff);
-                buff = rotateClockwise(buff);
-            }
-            case LEFT -> {
-                buff = rotateClockwise(buff);
-                buff = rotateClockwise(buff);
-                buff = rotateClockwise(buff);
-            }
-        }
-
-        return new ImageIcon(buff); */
         return new ImageIcon(image);
     }
 
