@@ -24,5 +24,9 @@ public enum Goal {
     SUSHI,
     STEAK,
     TACO,
-    TARTE
+    TARTE,
+    START_BLUE,
+    START_GREEN,
+    START_YELLOW,
+    START_RED
 }

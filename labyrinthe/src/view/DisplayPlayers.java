@@ -8,7 +8,7 @@ import javax.swing.*;
 import java.awt.*;
 
 public class DisplayPlayers extends JFrame implements PlayerObserver{
-    private BoardGameController _controller;
+    private final BoardGameController _controller;
     JPanel mainPanel;
     private JPanel p1, p2, p3,p4;
     private JLabel pseudo1, pseudo2, pseudo3, pseudo4;
@@ -31,9 +31,9 @@ public class DisplayPlayers extends JFrame implements PlayerObserver{
 
         //Infos de J1
         pseudo1 = new JLabel("Joueur 1", SwingConstants.CENTER);
-        currentObj1 = new JLabel("Goal actuel (image): "+ _controller.getCurrentGoal(0), SwingConstants.CENTER);
-        nbGoalsDone1 = new JLabel("Nombre d'objectifs passés "+ _controller.getNbGoalsDone(0), SwingConstants.CENTER);
-        nbLeftGoals1 = new JLabel("Nombre d'objectifs restants: "+(6 - _controller.getNbGoalsDone(0)), SwingConstants.CENTER);
+        currentObj1 = new JLabel("Goal actuel: "+ _controller.getCurrentGoal(0), SwingConstants.CENTER);
+        nbGoalsDone1 = new JLabel("Objectifs trouvés: "+ _controller.getNbGoalsDone(0), SwingConstants.CENTER);
+        nbLeftGoals1 = new JLabel("Objectifs restants: "+(6 - _controller.getNbGoalsDone(0)), SwingConstants.CENTER);
 
         //Ajouts au conteneur
         p1.add(pseudo1);
@@ -51,9 +51,9 @@ public class DisplayPlayers extends JFrame implements PlayerObserver{
 
         //Infos de J2
         pseudo2 = new JLabel("Joueur 2", SwingConstants.CENTER);
-        currentObj2 = new JLabel("Goal actuel (image): "+ _controller.getCurrentGoal(1), SwingConstants.CENTER);
-        nbGoalsDone2 = new JLabel("Nombre d'objectifs passés "+ _controller.getNbGoalsDone(1), SwingConstants.CENTER);
-        nbLeftGoals2 = new JLabel("Nombre d'objectifs restants: "+(6 - _controller.getNbGoalsDone(1)), SwingConstants.CENTER);
+        currentObj2 = new JLabel("Goal actuel: "+ _controller.getCurrentGoal(1), SwingConstants.CENTER);
+        nbGoalsDone2 = new JLabel("Objectifs trouvés: "+ _controller.getNbGoalsDone(1), SwingConstants.CENTER);
+        nbLeftGoals2 = new JLabel("Objectifs restants: "+(6 - _controller.getNbGoalsDone(1)), SwingConstants.CENTER);
 
         //Ajouts au conteneur
         p2.add(pseudo2);
@@ -69,9 +69,9 @@ public class DisplayPlayers extends JFrame implements PlayerObserver{
         mainPanel.add(p3);
 
         pseudo3 = new JLabel("Joueur 3", SwingConstants.CENTER);
-        currentObj3 = new JLabel("Goal actuel (image): "+ _controller.getCurrentGoal(2), SwingConstants.CENTER);
-        nbGoalsDone3 = new JLabel("Nombre d'objectifs passés "+  _controller.getNbGoalsDone(2), SwingConstants.CENTER);
-        nbLeftGoals3 = new JLabel("Nombre d'objectifs restants: "+(6 - _controller.getNbGoalsDone(2)), SwingConstants.CENTER);
+        currentObj3 = new JLabel("Goal actuel: "+ _controller.getCurrentGoal(2), SwingConstants.CENTER);
+        nbGoalsDone3 = new JLabel("Objectifs trouvés: "+  _controller.getNbGoalsDone(2), SwingConstants.CENTER);
+        nbLeftGoals3 = new JLabel("Objectifs restants: "+(6 - _controller.getNbGoalsDone(2)), SwingConstants.CENTER);
 
         p3.add(pseudo3);
         p3.add(currentObj3);
@@ -86,9 +86,9 @@ public class DisplayPlayers extends JFrame implements PlayerObserver{
         mainPanel.add(p4);
 
         pseudo4 = new JLabel("Joueur 4", SwingConstants.CENTER);
-        currentObj4 = new JLabel("Goal actuel (image): "+ _controller.getCurrentGoal(3), SwingConstants.CENTER);
-        nbGoalsDone4 = new JLabel("Nombre d'objectifs passés "+ _controller.getNbGoalsDone(3), SwingConstants.CENTER);
-        nbLeftGoals4 = new JLabel("Nombre d'objectifs restants: "+(6- _controller.getNbGoalsDone(3)), SwingConstants.CENTER);
+        currentObj4 = new JLabel("Goal actuel: "+ _controller.getCurrentGoal(3), SwingConstants.CENTER);
+        nbGoalsDone4 = new JLabel("Objectifs trouvés: "+ _controller.getNbGoalsDone(3), SwingConstants.CENTER);
+        nbLeftGoals4 = new JLabel("Objectifs restants: "+(6- _controller.getNbGoalsDone(3)), SwingConstants.CENTER);
 
         p4.add(pseudo4);
         p4.add(currentObj4);
