@@ -45,9 +45,11 @@ public class BoardGame {
     private ArrayList<Tile> addFixedTiles(ArrayList<Tile> tiles){
         TileFactory tf = new TileFactory();
         tiles.add(0,tf.createTileAngle(1));
+        tiles.get(0).setGoal(Goal.START_BLUE);
         tiles.add(2,tf.createTileT(3));
         tiles.add(4,tf.createTileT(3));
         tiles.add(6,tf.createTileAngle(0));
+        tiles.get(6).setGoal(Goal.START_YELLOW);
         tiles.add(14,tf.createTileT(2));
         tiles.add(16,tf.createTileT(3));
         tiles.add(18,tf.createTileT(0));
@@ -57,9 +59,11 @@ public class BoardGame {
         tiles.add(32,tf.createTileT(1));
         tiles.add(34,tf.createTileT(0));
         tiles.add(42,tf.createTileAngle(2));
+        tiles.get(42).setGoal(Goal.START_GREEN);
         tiles.add(44,tf.createTileT(1));
         tiles.add(46,tf.createTileT(1));
         tiles.add(48,tf.createTileAngle(3));
+        tiles.get(48).setGoal(Goal.START_RED);
 
         return tiles;
     }
