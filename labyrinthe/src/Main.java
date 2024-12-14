@@ -1,16 +1,20 @@
 import controller.BoardGameController;
 import model.Game;
 import view.DisplayBoard;
-import view.DisplayPlayer;
+import view.DisplayControls;
+import view.DisplayGame;
+import view.DisplayPlayers;
 
 public class Main {
     public static void main(String[] args) {
 
         Game game = new Game();
         BoardGameController controller = new BoardGameController(game);
-        DisplayPlayer dp = new DisplayPlayer(controller);
-        DisplayBoard display = new DisplayBoard(controller, dp);
-        display.initComponant(game.getBoardgame());
+        DisplayPlayers dp = new DisplayPlayers(controller);
+        DisplayBoard db = new DisplayBoard(controller);
+        db.initComponant(game.getBoardgame());
+        DisplayControls dc = new DisplayControls();
+        DisplayGame dg = new DisplayGame(controller,dp,db,dc);
 
         game.getBoardgame().displayBoard();
 

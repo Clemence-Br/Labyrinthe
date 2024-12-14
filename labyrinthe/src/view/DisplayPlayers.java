@@ -7,7 +7,7 @@ import model.PlayerObserver;
 import javax.swing.*;
 import java.awt.*;
 
-public class DisplayPlayer extends JFrame implements PlayerObserver{
+public class DisplayPlayers extends JFrame implements PlayerObserver{
     private BoardGameController _controller;
     JPanel mainPanel;
     private JPanel p1, p2, p3,p4;
@@ -16,7 +16,7 @@ public class DisplayPlayer extends JFrame implements PlayerObserver{
     private JLabel nbGoalsDone1, nbGoalsDone2, nbGoalsDone3, nbGoalsDone4;
     private JLabel nbLeftGoals1, nbLeftGoals2, nbLeftGoals3, nbLeftGoals4;
 
-    public DisplayPlayer(BoardGameController controller){
+    public DisplayPlayers(BoardGameController controller){
 
         _controller = controller;
 
@@ -96,6 +96,9 @@ public class DisplayPlayer extends JFrame implements PlayerObserver{
         p4.add(nbLeftGoals4);
     }
 
+    public JPanel getMainPanel(){
+        return mainPanel;
+    }
 
     @Override
     public void reactToMove(int[] coord) {

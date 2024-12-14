@@ -27,6 +27,13 @@ public class Player {
         notifyNextGoal();
         if (!_goals.isEmpty())
             _goalsDone.add(_goals.remove(0));
+        else{
+            System.out.println("Gagné !");
+            //Doit etre changé pcq on gagne que quand on revient au depart
+            //On pourrait ajouter un objectif bleun jaune, rouge et vert sur
+            // les cases de depart des joeueurs correspondants comme elles
+            // sont fixes et ajouter rouge bleu ou vert à chaque joueur en dernier objectif
+        }
     }
 
      Goal getCurrentGoal(){

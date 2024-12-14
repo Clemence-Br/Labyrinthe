@@ -15,23 +15,19 @@ public class DisplayBoard extends JFrame implements TileObserver, GameObserver {
     private ArrayList<JLabel> _tilesLabel;
     private BoardGameController _controller;
     private ImageHelper _imgHelp;
-    private DisplayPlayer _dp;
 
-
-    public DisplayBoard(BoardGameController controller, DisplayPlayer dp){
-        super("Labyrinthe");
-        setSize(1400, 1000);
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
-
+    public DisplayBoard(BoardGameController controller){
         // Instanciation
         _controller = controller;
-        _dp = dp;
         _tilesLabel = new ArrayList<>();
         mainPanel = new JPanel(new GridBagLayout());
         _imgHelp = new ImageHelper();
 
         //pack();
-        setVisible(true);
+    }
+
+    public JPanel getMainPanel(){
+        return mainPanel;
     }
 
     @Override
@@ -43,53 +39,7 @@ public class DisplayBoard extends JFrame implements TileObserver, GameObserver {
         JPanel grid = new JPanel(new GridLayout(9, 9, 2, 2));
         fillGrid(grid, board);
 
-        // Panel de controle (tuile supplémentaire + rotation tuile + touches déplacement)
-        JPanel controlDisplay = new JPanel(new GridLayout(3,3));
-        JLabel controlLabel = new JLabel("Display de contrôle", SwingConstants.CENTER);
-
-        // Positionnement des composants
-        // Position de la grille (gauche)
-        gbc.gridx = 0;                 // Colonne 0
-        gbc.gridy = 0;                 // Ligne 0
-        gbc.gridwidth = 2;             // Prend deux colonnes (2/3 de la largeur)
-        gbc.gridheight = 3;            // Prend trois lignes (3/4 de la hauteur)
-        gbc.weightx = 2.0;             // Poids horizontal (2/3)
-        gbc.weighty = 3.0;             // Poids vertical (3/4)
-        gbc.fill = GridBagConstraints.BOTH; // Remplit l'espace disponible
-        mainPanel.add(grid, gbc);
-
-        // Configuration de Control Display
-        gbc.gridx = 0;                 // Colonne 0
-        gbc.gridy = 3;                 // Ligne 3 (en dessous de `grid`)
-        gbc.gridwidth = 2;             // Prend deux colonnes (2/3 de la largeur)
-        gbc.gridheight = 1;            // Prend une ligne (1/4 de la hauteur)
-        gbc.weightx = 2.0;             // Poids horizontal (2/3)
-        gbc.weighty = 1.0;             // Poids vertical (1/4)
-        gbc.fill = GridBagConstraints.BOTH; // Remplit l'espace disponible
-        mainPanel.add(controlDisplay, gbc);
-
-        // Configuration de _dp.mainPanel
-        gbc.gridx = 2;                 // Colonne 2 (tiers droit)
-        gbc.gridy = 0;                 // Ligne 0
-        gbc.gridwidth = 1;             // Prend une colonne (1/3 de la largeur)
-        gbc.gridheight = 4;            // Prend toutes les lignes (4/4 de la hauteur)
-        gbc.weightx = 1.0;             // Poids horizontal (1/3)
-        gbc.weighty = 4.0;             // Poids vertical (toute la hauteur)
-        gbc.fill = GridBagConstraints.BOTH; // Remplit l'espace disponible
-        mainPanel.add(_dp.mainPanel, gbc);
-
-
-        // Position du label de contrôle
-        gbc.gridx = 0;
-        gbc.gridy = 0;
-        gbc.weightx = 1;
-        controlDisplay.add(controlLabel, gbc);
-
-        mainPanel.revalidate();
-        mainPanel.repaint();
-
-        setContentPane(mainPanel);
-        setVisible(true);
+        mainPanel = grid;
     }
 
     private void fillGrid(JPanel grid, BoardGame board) {

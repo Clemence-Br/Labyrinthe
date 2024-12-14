@@ -118,6 +118,10 @@ public class Game {
         //Puis on regarde si un chemin permet de s'y rendre
         if (current.getInputOnSide(direction) && nextTile.getInputOnSide(otherDirection)) {
             _players.get(_currentPlayer).move(nextCoord);
+            if (_boardGame.getTileAt(nextCoord).getGoal() == _players.get(_currentPlayer).getCurrentGoal()){
+                _players.get(_currentPlayer).nextGoal();
+                nextPlayerTurn();
+            }
         }
     }
 
