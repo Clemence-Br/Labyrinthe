@@ -27,6 +27,7 @@ public class DisplayBoard extends JFrame implements TileObserver, GameObserver {
     }
 
     public JPanel getMainPanel(){
+        pack();
         return mainPanel;
     }
 

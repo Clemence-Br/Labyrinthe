@@ -4,21 +4,116 @@ import javax.swing.*;
 import java.awt.*;
 
 public class DisplayControls {
-    private JPanel mainPanel;
+    private JPanel _mainPanel;
+    private JLabel currentPlayer, outTile;
+    private JButton rotate,left,up,right,down,endTurn;
     public DisplayControls(){
+        //Initialisation des composants
         // Panel de controle (tuile supplémentaire + rotation tuile + touches déplacement)
-        mainPanel = new JPanel(new GridLayout(3,3));
-        JLabel controlLabel = new JLabel("Display de contrôle", SwingConstants.CENTER);
+        _mainPanel = new JPanel(new GridBagLayout());
 
-        // Position du label de contrôle
+        outTile = new JLabel("tile", SwingConstants.CENTER);
+        currentPlayer = new JLabel("Tour de : Player 1", SwingConstants.CENTER);
+
+        rotate = new JButton("rotate");
+        left = new JButton("<");
+        up = new JButton("^");
+        right = new JButton(">");
+        down = new JButton("v");
+        endTurn = new JButton("finir");
+
+        // Positionnement des composants
         GridBagConstraints gbc = new GridBagConstraints();
+
+        // currentPlayer : tout à gauche, en haut
         gbc.gridx = 0;
         gbc.gridy = 0;
-        gbc.weightx = 1;
-        mainPanel.add(controlLabel, gbc);
+        gbc.gridwidth = 2;
+        gbc.gridheight = 1;
+        gbc.weightx = 0.2;
+        gbc.weighty = 1.0;
+        gbc.anchor = GridBagConstraints.CENTER;
+        gbc.fill = GridBagConstraints.NONE;
+        _mainPanel.add(currentPlayer, gbc);
+
+        // rotate : tout à gauche, centré verticalement
+        gbc.gridx = 0;
+        gbc.gridy = 1;
+        gbc.gridwidth = 1;
+        gbc.gridheight = 1;
+        gbc.weightx = 0.2;
+        gbc.weighty = 1.0;
+        gbc.anchor = GridBagConstraints.CENTER;
+        gbc.fill = GridBagConstraints.NONE;
+        _mainPanel.add(rotate, gbc);
+
+    // tile : juste après currentPlayer, prend 2 colonnes et 2 lignes
+        gbc.gridx = 1;
+        gbc.gridy = 1;
+        gbc.gridwidth = 2;
+        gbc.gridheight = 2;
+        gbc.weightx = 1.0;
+        gbc.weighty = 1.0;
+        gbc.fill = GridBagConstraints.BOTH;
+        _mainPanel.add(outTile, gbc);
+
+// left : à droite de tile, centré verticalement
+        gbc.gridx = 3;
+        gbc.gridy = 1;
+        gbc.gridwidth = 1;
+        gbc.gridheight = 1;
+        gbc.weightx = 0.1;
+        gbc.weighty = 1.0;
+        gbc.anchor = GridBagConstraints.CENTER;
+        gbc.fill = GridBagConstraints.NONE;
+        _mainPanel.add(left, gbc);
+
+// up : au-dessus de left, réduit en hauteur
+        gbc.gridx = 4;
+        gbc.gridy = 0;
+        gbc.gridwidth = 1;
+        gbc.gridheight = 1;
+        gbc.weighty = 1.0;
+        gbc.anchor = GridBagConstraints.PAGE_START;
+        gbc.fill = GridBagConstraints.NONE;
+        _mainPanel.add(up, gbc);
+
+// down : en dessous de left, réduit en hauteur
+        gbc.gridx = 4;
+        gbc.gridy = 2;
+        gbc.gridwidth = 1;
+        gbc.gridheight = 1;
+        gbc.weighty = 1.0;
+        gbc.anchor = GridBagConstraints.PAGE_END;
+        gbc.fill = GridBagConstraints.NONE;
+        _mainPanel.add(down, gbc);
+
+// right : à droite des boutons up et down, centré verticalement
+        gbc.gridx = 5;
+        gbc.gridy = 1;
+        gbc.gridwidth = 1;
+        gbc.gridheight = 1;
+        gbc.weighty = 1.0;
+        gbc.anchor = GridBagConstraints.CENTER;
+        gbc.fill = GridBagConstraints.NONE;
+        _mainPanel.add(right, gbc);
+
+// endTurn : tout à droite, en bas
+        gbc.gridx = 6;
+        gbc.gridy = 2;
+        gbc.gridwidth = 1;
+        gbc.gridheight = 1;
+        gbc.weightx = 0.5;
+        gbc.weighty = 1.0;
+        gbc.anchor = GridBagConstraints.LAST_LINE_END;
+        gbc.fill = GridBagConstraints.NONE;
+        _mainPanel.add(endTurn, gbc);
+
+
+
     }
     public JPanel getMainPanel(){
-        return mainPanel;
+        return _mainPanel;
     }
 
 }

@@ -15,7 +15,7 @@ public class DisplayGame extends JFrame {
 
     public DisplayGame (BoardGameController controller, DisplayPlayers players, DisplayBoard board, DisplayControls controls){
         super("Labyrinthe");
-        setSize(1400, 1000);
+        setSize(1600, 1000);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
         // Instanciation
@@ -30,39 +30,39 @@ public class DisplayGame extends JFrame {
 
         mainPanel = new JPanel(new GridBagLayout());
 
-        // Panel qui englobe le jeu
-        GridBagConstraints gbc = new GridBagConstraints();
+        pBoard.setPreferredSize(new Dimension(800, 1000)); // Exemple pour moitié de l'écran
+        pPlayers.setPreferredSize(new Dimension(800, 600));
 
-      // Positionnement des composants
-        // Position de la grille (gauche)
-        gbc.gridx = 0;                 // Colonne 0
-        gbc.gridy = 0;                 // Ligne 0
-        gbc.gridwidth = 2;             // Prend deux colonnes (2/3 de la largeur)
-        gbc.gridheight = 3;            // Prend trois lignes (3/4 de la hauteur)
-        gbc.weightx = 2.0;             // Poids horizontal (2/3)
-        gbc.weighty = 3.0;             // Poids vertical (3/4)
-        gbc.fill = GridBagConstraints.BOTH; // Remplit l'espace disponible
+        GridBagConstraints gbc = new GridBagConstraints();
+// Configuration de pBoard (moitié gauche)
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.gridwidth = 1;             // Une seule colonne (moitié gauche)
+        gbc.gridheight = 4;
+        gbc.weightx = 0.5;             // Poids horizontal à exactement 0.5
+        gbc.weighty = 1.0;
+        gbc.fill = GridBagConstraints.BOTH;
         mainPanel.add(pBoard, gbc);
 
-        // Configuration de Control Display
-        gbc.gridx = 0;                 // Colonne 0
-        gbc.gridy = 3;                 // Ligne 3 (en dessous de `grid`)
-        gbc.gridwidth = 2;             // Prend deux colonnes (2/3 de la largeur)
-        gbc.gridheight = 1;            // Prend une ligne (1/4 de la hauteur)
-        gbc.weightx = 2.0;             // Poids horizontal (2/3)
-        gbc.weighty = 1.0;             // Poids vertical (1/4)
-        gbc.fill = GridBagConstraints.BOTH; // Remplit l'espace disponible
-        mainPanel.add(pControls, gbc);
-
-        // Configuration des infos des joueurs
-        gbc.gridx = 2;                 // Colonne 2 (tiers droit)
-        gbc.gridy = 0;                 // Ligne 0
-        gbc.gridwidth = 1;             // Prend une colonne (1/3 de la largeur)
-        gbc.gridheight = 4;            // Prend toutes les lignes (4/4 de la hauteur)
-        gbc.weightx = 1.0;             // Poids horizontal (1/3)
-        gbc.weighty = 4.0;             // Poids vertical (toute la hauteur)
-        gbc.fill = GridBagConstraints.BOTH; // Remplit l'espace disponible
+// Configuration de pPlayers (moitié droite, en haut)
+        gbc.gridx = 1;
+        gbc.gridy = 0;
+        gbc.gridwidth = 1;
+        gbc.gridheight = 2;
+        gbc.weightx = 0.5;             // Poids horizontal à exactement 0.5
+        gbc.weighty = 0.6;
+        gbc.fill = GridBagConstraints.BOTH;
         mainPanel.add(pPlayers, gbc);
+
+// Configuration de pControls (moitié droite, en bas)
+        gbc.gridx = 1;
+        gbc.gridy = 2;
+        gbc.gridwidth = 1;
+        gbc.gridheight = 2;
+        gbc.weightx = 0.5;             // Poids horizontal égal pour garantir l'équilibre
+        gbc.weighty = 0.4;
+        gbc.fill = GridBagConstraints.BOTH;
+        mainPanel.add(pControls, gbc);
 
         setContentPane(mainPanel);
         setVisible(true);
