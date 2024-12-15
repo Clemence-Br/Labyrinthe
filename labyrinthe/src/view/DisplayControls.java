@@ -1,19 +1,21 @@
 package view;
 
+import controller.BoardGameController;
+
 import javax.swing.*;
 import java.awt.*;
 
-public class DisplayControls {
+public class DisplayControls extends JFrame{
     private JPanel _mainPanel;
     private JLabel currentPlayer, outTile;
     private JButton rotate,left,up,right,down,endTurn;
-    public DisplayControls(){
+    public DisplayControls(BoardGameController controller){
         //Initialisation des composants
         // Panel de controle (tuile supplémentaire + rotation tuile + touches déplacement)
         _mainPanel = new JPanel(new GridBagLayout());
 
         outTile = new JLabel("tile", SwingConstants.CENTER);
-        currentPlayer = new JLabel("Tour de : Player 1", SwingConstants.CENTER);
+        currentPlayer = new JLabel("Tour de : " + controller.getCurrentPlayerName(), SwingConstants.CENTER);
 
         rotate = new JButton("rotate");
         left = new JButton("<");

@@ -35,6 +35,10 @@ public class Game {
         return _boardGame;
     }
 
+    public int getcurrentPlayerIndex(){
+        return _currentPlayer;
+    }
+
     /**
      * cree 4 joueurs, un dans chaque angle
      */

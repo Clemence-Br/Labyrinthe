@@ -60,4 +60,15 @@ public class BoardGameController {
         }
         return -1;
     }
+
+    public String getCurrentPlayerName(){
+        int indexPlayer = _game.getcurrentPlayerIndex();
+        switch (indexPlayer){
+            case 0 : return "Joueur 1";
+            case 1 : return "Joueur 2";
+            case 2 : return "Joueur 3";
+            case 3 : return "Joueur 4";
+            default: return "Inconnu";
+        }
+    }
 }

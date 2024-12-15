@@ -1,9 +1,6 @@
 import controller.BoardGameController;
 import model.Game;
-import view.DisplayBoard;
-import view.DisplayControls;
-import view.DisplayGame;
-import view.DisplayPlayers;
+import view.*;
 
 public class Main {
     public static void main(String[] args) {
@@ -13,9 +10,9 @@ public class Main {
         DisplayPlayers dp = new DisplayPlayers(controller);
         DisplayBoard db = new DisplayBoard(controller);
         db.initComponant(game.getBoardgame());
-        DisplayControls dc = new DisplayControls();
+        DisplayControls dc = new DisplayControls(controller);
         DisplayGame dg = new DisplayGame(controller,dp,db,dc);
-
+        DisplayEnd de = new DisplayEnd(controller);
         game.getBoardgame().displayBoard();
 
         /*
