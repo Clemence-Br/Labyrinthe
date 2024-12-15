@@ -6,10 +6,12 @@ import java.util.Collections;
 public class BoardGame {
     public Tile[][] _tiles; // à mettre en private par la suite (juste pour tester dans le main)
     public Tile _outTile; // idem
+    private ArrayList<BoardObserver> _observers;
 
     public BoardGame(){
         _tiles = new Tile[7][7];
         _outTile = null;
+        _observers = new ArrayList<>();
         makeAllTiles();
     }
 
@@ -76,6 +78,10 @@ public class BoardGame {
         return _tiles[x][y];
     }
 
+    public Tile getOutTile() {
+        return _outTile;
+    }
+
     void rotateOutTile(){
         _outTile.rotate();
     }
@@ -119,6 +125,7 @@ public class BoardGame {
             }
         }
         _outTile = nextOut;
+        notifyMoveTiles(index, direction);
     }
 
     /**
@@ -133,6 +140,16 @@ public class BoardGame {
                 }
             }
             _outTile = tiles.remove(0);
+        }
+    }
+
+    public void addGameObserver(BoardObserver observer){
+        _observers.add(observer);
+    }
+
+    private void notifyMoveTiles(int index, Direction direction){
+        for (BoardObserver observer: _observers) {
+            observer.reactToIsMoved(index, direction);
         }
     }
 
