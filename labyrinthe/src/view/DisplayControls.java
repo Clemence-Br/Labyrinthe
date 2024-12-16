@@ -10,7 +10,7 @@ public class DisplayControls extends JFrame implements GameObserver, TileObserve
     private JPanel _mainPanel;
     private JLabel currentPlayer, outTile;
     BoardGameController _controller;
-    public DisplayControls(BoardGameController controller){
+    public DisplayControls(BoardGameController controller, BoardGame board){
         _controller = controller;
 
         //Initialisation des composants
@@ -18,6 +18,7 @@ public class DisplayControls extends JFrame implements GameObserver, TileObserve
         _mainPanel = new JPanel(new GridBagLayout());
 
         outTile = new JLabel("Tile", SwingConstants.CENTER);
+        outTile.setIcon(DisplayBoard.imgFromTile(board.getOutTile())); // A change !!!!!
         currentPlayer = new JLabel("Tour de : Joueur " + _controller.getCurrentPlayerNum(), SwingConstants.CENTER);
 
         JButton rotate,left,up,right,down,endTurn;
@@ -127,11 +128,6 @@ public class DisplayControls extends JFrame implements GameObserver, TileObserve
         currentPlayer.setText("Tour de : Joueur " + _controller.getCurrentPlayerNum());
         //METTRE A JOUR L'IMAGE D'_outTile
         repaint();
-    }
-
-    @Override
-    public void initComponant(BoardGame boardGame) {
-        //Rien à faire
     }
 
     @Override

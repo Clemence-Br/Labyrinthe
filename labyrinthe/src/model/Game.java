@@ -148,12 +148,6 @@ public class Game {
         }
     }
 
-    private void notifyInitDisplay(){
-        for (GameObserver observer: _observers) {
-            observer.initComponant(_boardGame);
-        }
-    }
-
     public void addAllObservers(DisplayControls dc, DisplayBoard db, DisplayPlayers dp, DisplayEnd de){
         addGameObserver(dc);
         for (Player p: _players) {

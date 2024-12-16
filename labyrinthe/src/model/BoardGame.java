@@ -81,7 +81,7 @@ public class BoardGame {
         return _tiles[x][y];
     }
 
-    Tile getOutTile(){
+    public Tile getOutTile(){
         return _outTile;
     }
 

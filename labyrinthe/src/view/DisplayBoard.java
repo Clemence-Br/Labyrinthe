@@ -7,13 +7,12 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
 
-public class DisplayBoard extends JFrame implements GameObserver, PlayerObserver, BoardObserver {
+public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserver {
     private JPanel mainPanel;
     private JLabel[][] _tilesLabel;
     private ArrayList<JButton> _arrowBtn;
     private BoardGameController _controller;
     private ImageHelper _imgHelp;
-    private DisplayPlayer _dp;
     private JLabel _outTileLabel;
 
     public DisplayBoard(BoardGameController controller){
@@ -25,97 +24,16 @@ public class DisplayBoard extends JFrame implements GameObserver, PlayerObserver
         _imgHelp = new ImageHelper();
         _outTileLabel = new JLabel();
 
-        //pack();
+        // Création de la grille 9*9
+        JPanel grid = new JPanel(new GridLayout(9, 9, 2, 2));
+        fillGrid(grid, controller.getBoardGame());
+        arrowClick();
+        mainPanel = grid;
     }
 
     public JPanel getMainPanel(){
         pack();
         return mainPanel;
-    }
-
-    @Override
-    public void reactToNextPlayerTurn(Player nextPlayer, Tile outTile) {
-
-    }
-
-    /**
-     * initilalisation des composants
-     */
-    @Override
-    public void initComponant(BoardGame board) {
-        // Panel qui englobe le jeu
-        GridBagConstraints gbc = new GridBagConstraints();
-
-        // Création de la grille 9*9
-        JPanel grid = new JPanel(new GridLayout(9, 9, 2, 2));
-        fillGrid(grid, board);
-
-        // mainPanel = grid;
-
-        // Tuile exterieure
-        _outTileLabel.setIcon(imgFromTile(board.getOutTile()));
-
-        // Panel de controle (tuile supplémentaire + rotation tuile + touches déplacement)
-        JPanel controlDisplay = new JPanel(new GridLayout(3,3));
-        JLabel controlLabel = new JLabel("Display de contrôle", SwingConstants.CENTER);
-
-        // Positionnement des composants
-        // Position de la grille (gauche)
-        gbc.gridx = 0;                 // Colonne 0
-        gbc.gridy = 0;                 // Ligne 0
-        gbc.gridwidth = 2;             // Prend deux colonnes (2/3 de la largeur)
-        gbc.gridheight = 3;            // Prend trois lignes (3/4 de la hauteur)
-        gbc.weightx = 2.0;             // Poids horizontal (2/3)
-        gbc.weighty = 3.0;             // Poids vertical (3/4)
-        gbc.fill = GridBagConstraints.BOTH; // Remplit l'espace disponible
-        mainPanel.add(grid, gbc);
-
-        // Configuration de out tile
-        gbc.gridx = 0;                 // Colonne 0
-        gbc.gridy = 3;                 // Ligne 3 (en dessous de `grid`)
-        gbc.gridwidth = 1;             // Prend deux colonnes (2/3 de la largeur)
-        gbc.gridheight = 1;            // Prend une ligne (1/4 de la hauteur)
-        gbc.weightx = 2.0;             // Poids horizontal (2/3)
-        gbc.weighty = 1.0;             // Poids vertical (1/4)
-        gbc.fill = GridBagConstraints.BOTH; // Remplit l'espace disponible
-        mainPanel.add(_outTileLabel, gbc);
-
-        // Configuration de Control Display
-        gbc.gridx = 1;                 // Colonne 0
-        gbc.gridy = 3;                 // Ligne 3 (en dessous de `grid`)
-        gbc.gridwidth = 1;             // Prend deux colonnes (2/3 de la largeur)
-        gbc.gridheight = 1;            // Prend une ligne (1/4 de la hauteur)
-        gbc.weightx = 1.0;             // Poids horizontal (2/3)
-        gbc.weighty = 1.0;             // Poids vertical (1/4)
-        gbc.fill = GridBagConstraints.BOTH; // Remplit l'espace disponible
-        mainPanel.add(controlDisplay, gbc);
-
-        // Configuration de _dp.mainPanel
-        gbc.gridx = 2;                 // Colonne 2 (tiers droit)
-        gbc.gridy = 0;                 // Ligne 0
-        gbc.gridwidth = 1;             // Prend une colonne (1/3 de la largeur)
-        gbc.gridheight = 4;            // Prend toutes les lignes (4/4 de la hauteur)
-        gbc.weightx = 1.0;             // Poids horizontal (1/3)
-        gbc.weighty = 4.0;             // Poids vertical (toute la hauteur)
-        gbc.fill = GridBagConstraints.BOTH; // Remplit l'espace disponible
-        mainPanel.add(_dp.mainPanel, gbc);
-
-
-        // Position du label de contrôle
-        gbc.gridx = 0;
-        gbc.gridy = 0;
-        gbc.weightx = 1;
-        controlDisplay.add(controlLabel, gbc);
-
-        mainPanel.revalidate();
-        mainPanel.repaint();
-
-        setContentPane(mainPanel);
-
-        // Event
-        arrowClick();
-
-        setVisible(true);
     }
 
     /**
@@ -199,7 +117,7 @@ public class DisplayBoard extends JFrame implements GameObserver, PlayerObserver
      * @param tile tuile dont on a besoin l'image
      * @return image correspondant à une tuile en fonction de son type et sa direction
      */
-    private ImageIcon imgFromTile(model.Tile tile) {
+    static ImageIcon imgFromTile(model.Tile tile) {
         String path = null;
         if (tile.getType() == model.Type.STRAIGHT)
             path =  switch (tile.getOrientation()) {

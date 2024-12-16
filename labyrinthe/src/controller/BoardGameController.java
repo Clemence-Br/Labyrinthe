@@ -1,5 +1,6 @@
 package controller;
 
+import model.BoardGame;
 import model.Direction;
 import model.Game;
 import model.Goal;
@@ -67,5 +68,9 @@ public class BoardGameController {
 
     public int getCurrentPlayerNum(){
         return  _game.getcurrentPlayerIndex() + 1;
+    }
+
+    public BoardGame getBoardGame(){
+        return _game.getBoardgame();
     }
 }
