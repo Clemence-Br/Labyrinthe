@@ -28,11 +28,7 @@ public class Player {
         if (!_goals.isEmpty())
             _goalsDone.add(_goals.remove(0));
         else{
-            System.out.println("Gagné !");
-            //Doit etre changé pcq on gagne que quand on revient au depart
-            //On pourrait ajouter un objectif bleun jaune, rouge et vert sur
-            // les cases de depart des joeueurs correspondants comme elles
-            // sont fixes et ajouter rouge bleu ou vert à chaque joueur en dernier objectif
+            System.out.println("Gagné !"); //Leur dernier objectif se trouve sur leur case de départ
         }
     }
 
@@ -69,6 +65,12 @@ public class Player {
     private void notifyNextGoal(){
         for (PlayerObserver obs: _observers) {
             obs.reactToNextGoal(_goals.get(0), _goals.size(), _goalsDone.size());
+        }
+    }
+
+    private void notifyWin(){
+        for (PlayerObserver obs: _observers) {
+            obs.reactToWin();
         }
     }
 

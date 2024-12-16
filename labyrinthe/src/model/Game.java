@@ -85,6 +85,10 @@ public class Game {
     }
 
     public void nextPlayerTurn(){
+        //Si l'objectif du joueur correspond à l'objectif sur lequel il se trouve à la fin de son tour, on le met a jour
+        if (_boardGame.getTileAt(_players.get(_currentPlayer).getPosition()).getGoal() == _players.get(_currentPlayer).getCurrentGoal()){
+            _players.get(_currentPlayer).nextGoal();
+        }
         _currentPlayer = (_currentPlayer + 1)%4;
         _tilePlaced = false;
         notifyNextPlayerTurn();
@@ -122,10 +126,6 @@ public class Game {
         //Puis on regarde si un chemin permet de s'y rendre
         if (current.getInputOnSide(direction) && nextTile.getInputOnSide(otherDirection)) {
             _players.get(_currentPlayer).move(nextCoord);
-            if (_boardGame.getTileAt(nextCoord).getGoal() == _players.get(_currentPlayer).getCurrentGoal()){
-                _players.get(_currentPlayer).nextGoal();
-                nextPlayerTurn();
-            }
         }
     }
 
