@@ -150,6 +150,7 @@ public class Game {
 
     public void addAllObservers(DisplayControls dc, DisplayBoard db, DisplayPlayers dp, DisplayEnd de){
         addGameObserver(dc);
+        _boardGame.addBoardObserver(db);
         for (Player p: _players) {
             p.addPlayerObserver(db);
             p.addPlayerObserver(dp);

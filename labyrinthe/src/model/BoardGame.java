@@ -145,7 +145,7 @@ public class BoardGame {
         }
     }
 
-    public void addGameObserver(BoardObserver observer){
+    public void addBoardObserver(BoardObserver observer){
         _observers.add(observer);
     }
 
@@ -180,8 +180,8 @@ public class BoardGame {
     private static String getTileSymbol(Tile tile) {
         if (tile.getType() == Type.T && tile.getOrientation() == Direction.TOP) return "┣";
         if (tile.getType() == Type.T && tile.getOrientation() == Direction.RIGHT) return "┳";
-        if (tile.getType() == Type.T && tile.getOrientation() == Direction.BOTTOM) return "┻";
-        if (tile.getType() == Type.T && tile.getOrientation() == Direction.LEFT) return "┫";
+        if (tile.getType() == Type.T && tile.getOrientation() == Direction.BOTTOM) return "┫";
+        if (tile.getType() == Type.T && tile.getOrientation() == Direction.LEFT) return "┻";
 
         if (tile.getType() == Type.ANGLE && tile.getOrientation() == Direction.TOP) return "┗";
         if (tile.getType() == Type.ANGLE && tile.getOrientation() == Direction.RIGHT) return "┏";
