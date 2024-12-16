@@ -91,24 +91,9 @@ public class BoardGame {
      * @param index l'index de la ligne ou colonne a faire coulisser (compris entre 0 et 6)
      * @param direction la direction Direction du mouvement
      */
-    public void moveLine(int index, Direction direction){
-        index = 6 - index ; //correction de l'index (le tableau compte de haut en bas)
+    public void moveLine(int index, Direction direction) {
         Tile nextOut = _outTile;
         switch (direction) {
-            case LEFT -> { // On se déplace de gauche à droite
-                nextOut = _tiles[0][index]; //on fait sortir la tuile au bout de la ligne
-                for (int i = 0 ; i < 6 ; i++) { //on fait bouger toute la ligne
-                    _tiles[i][index] = _tiles[i+1][index];
-                }
-                _tiles[6][index]=_outTile; //puis on ajoute a la fin la tuile qui etait dehors
-            }
-            case RIGHT -> { // On se déplace de droite à gauche
-                nextOut = _tiles[6][index];
-                for (int i = 6 ; i > 0 ; i--) {
-                    _tiles[i][index] = _tiles[i-1][index];
-                }
-                _tiles[0][index]=_outTile;
-            }
             case TOP -> { // On se déplace de haut en bas
                 nextOut = _tiles[index][6];
                 for (int i = 6 ; i > 0 ; i--) {
@@ -116,16 +101,34 @@ public class BoardGame {
                 }
                 _tiles[index][0]=_outTile;
             }
+            case RIGHT -> { // On se déplace de droite à gauche
+                nextOut = _tiles[0][index];
+                for (int i = 0 ; i < 6 ; i++) {
+                    _tiles[i][index] = _tiles[i + 1][index];
+                }
+                _tiles[6][index]=_outTile;
+            }
             case BOTTOM -> { // On se déplace de bas en haut
+                //index = 6 - index; // inversion de l'index
                 nextOut = _tiles[index][0];
                 for (int i = 0 ; i < 6 ; i++) {
                     _tiles[index][i] = _tiles[index][i+1];
                 }
                 _tiles[index][6]=_outTile;
             }
+            case LEFT -> { // On se déplace de gauche à droite
+                //index = 6 - index; // inversion de l'index
+                nextOut = _tiles[6][index];
+                for (int i = 6 ; i > 0 ; i--) {
+                    _tiles[i][index] = _tiles[i - 1][index];
+                }
+                _tiles[0][index]=_outTile;
+            }
         }
         _outTile = nextOut;
-        notifyMoveTiles(index, direction);
+        displayBoard();
+
+        notifyMoveTiles(index,direction);
     }
 
     /**
