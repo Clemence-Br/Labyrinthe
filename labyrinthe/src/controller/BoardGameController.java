@@ -12,17 +12,18 @@ public class BoardGameController {
     }
 
     public void moveLine(int index, Direction direction) {
-        if (index < 0 || index > 6){return;}
-        else if (_game.tileHasBeenPlaced()) { return; }
+        if (index < 0 || index > 6)
+            return;
+        //else if (_game.tileHasBeenPlaced())
+            // return;
         Direction oppositeDir = switch (direction) {
             case TOP -> Direction.BOTTOM;
             case RIGHT -> Direction.LEFT;
             case BOTTOM -> Direction.TOP;
             case LEFT -> Direction.RIGHT;
         };
-        if (oppositeDir == _game.getLastMoveDirection() && index == _game.getLastTileIndex()) {
+        if (oppositeDir == _game.getLastMoveDirection() && index == _game.getLastTileIndex())
             return ;
-        }
         _game.moveLine(index,direction);
     }
 

@@ -1,4 +1,5 @@
 import controller.BoardGameController;
+import model.Direction;
 import model.Game;
 import view.DisplayBoard;
 import view.DisplayPlayer;
@@ -12,15 +13,13 @@ public class Main {
         DisplayBoard display = new DisplayBoard(controller, dp);
         display.initComponant(game.getBoardgame());
 
+        game.getBoardgame().addGameObserver(display);
         game.getBoardgame().displayBoard();
-
+        // Test terminal
         /*
-        BoardGame board = new BoardGame();
-        // Afficher le plateau
-        board.displayBoard();
-
-        board.moveLine(5, Direction.LEFT);
-
-        board.displayBoard();*/
+        game.getBoardgame().displayBoard();
+        game.getBoardgame().moveLine(1,Direction.LEFT);
+        game.getBoardgame().displayBoard();
+         */
     }
 }
