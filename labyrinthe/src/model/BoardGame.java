@@ -4,11 +4,11 @@ import java.util.ArrayList;
 import java.util.Collections;
 
 public class BoardGame {
-    public Tile[][] _tiles; // à mettre en private par la suite (juste pour tester dans le main)
-    public Tile _outTile; // idem
+    private Tile[][] _tiles; // à mettre en private par la suite (juste pour tester dans le main)
+    private Tile _outTile; // idem
     private ArrayList<BoardObserver> _observers;
 
-    public BoardGame(){
+     BoardGame(){
         _tiles = new Tile[7][7];
         _outTile = null;
         _observers = new ArrayList<>();
@@ -47,9 +47,11 @@ public class BoardGame {
     private ArrayList<Tile> addFixedTiles(ArrayList<Tile> tiles){
         TileFactory tf = new TileFactory();
         tiles.add(0,tf.createTileAngle(1));
+        tiles.get(0).setGoal(Goal.START_BLUE);
         tiles.add(2,tf.createTileT(3));
         tiles.add(4,tf.createTileT(3));
         tiles.add(6,tf.createTileAngle(0));
+        tiles.get(6).setGoal(Goal.START_YELLOW);
         tiles.add(14,tf.createTileT(2));
         tiles.add(16,tf.createTileT(3));
         tiles.add(18,tf.createTileT(0));
@@ -59,12 +61,13 @@ public class BoardGame {
         tiles.add(32,tf.createTileT(1));
         tiles.add(34,tf.createTileT(0));
         tiles.add(42,tf.createTileAngle(2));
+        tiles.get(42).setGoal(Goal.START_GREEN);
         tiles.add(44,tf.createTileT(1));
         tiles.add(46,tf.createTileT(1));
         tiles.add(48,tf.createTileAngle(3));
+        tiles.get(48).setGoal(Goal.START_RED);
 
         return tiles;
-
     }
 
     /**
@@ -78,7 +81,7 @@ public class BoardGame {
         return _tiles[x][y];
     }
 
-    public Tile getOutTile() {
+    Tile getOutTile(){
         return _outTile;
     }
 
@@ -91,7 +94,7 @@ public class BoardGame {
      * @param index l'index de la ligne ou colonne a faire coulisser (compris entre 0 et 6)
      * @param direction la direction Direction du mouvement
      */
-    public void moveLine(int index, Direction direction) {
+     void moveLine(int index, Direction direction){
         Tile nextOut = _outTile;
         switch (direction) {
             case TOP -> { // On se déplace de haut en bas
@@ -109,7 +112,6 @@ public class BoardGame {
                 _tiles[6][index]=_outTile;
             }
             case BOTTOM -> { // On se déplace de bas en haut
-                //index = 6 - index; // inversion de l'index
                 nextOut = _tiles[index][0];
                 for (int i = 0 ; i < 6 ; i++) {
                     _tiles[index][i] = _tiles[index][i+1];
@@ -117,7 +119,6 @@ public class BoardGame {
                 _tiles[index][6]=_outTile;
             }
             case LEFT -> { // On se déplace de gauche à droite
-                //index = 6 - index; // inversion de l'index
                 nextOut = _tiles[6][index];
                 for (int i = 6 ; i > 0 ; i--) {
                     _tiles[i][index] = _tiles[i - 1][index];
@@ -126,8 +127,6 @@ public class BoardGame {
             }
         }
         _outTile = nextOut;
-        displayBoard();
-
         notifyMoveTiles(index,direction);
     }
 
@@ -135,7 +134,7 @@ public class BoardGame {
      * place une liste de toutes les tuiles dans l'ordre sur le plateau
      * @param tiles les 50 tile du jeu
      */
-    public void placeTilesInBoard(ArrayList<Tile> tiles){
+    private void placeTilesInBoard(ArrayList<Tile> tiles){
         if (tiles.size()>=50){
             for (int i = 0 ; i < 7 ; i++){
                 for (int j = 0 ; j < 7 ; j++){

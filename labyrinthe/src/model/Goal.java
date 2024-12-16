@@ -16,7 +16,7 @@ public enum Goal {
     GLACE,
     HAMBURGER,
     MACARON,
-    MOUSSE_AU_CHOCOLAT,
+    MOUSSE,
     PASTEQUE,
     PIZZA,
     POISSON,
@@ -24,5 +24,9 @@ public enum Goal {
     SUSHI,
     STEAK,
     TACO,
-    TARTE
+    TARTE,
+    START_BLUE,
+    START_GREEN,
+    START_YELLOW,
+    START_RED
 }

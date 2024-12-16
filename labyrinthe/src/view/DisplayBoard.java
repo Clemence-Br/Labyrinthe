@@ -7,7 +7,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
 
-public class DisplayBoard extends JFrame implements TileObserver, GameObserver, BoardObserver {
+public class DisplayBoard extends JFrame implements GameObserver, PlayerObserver, BoardObserver {
     private JPanel mainPanel;
     private JLabel[][] _tilesLabel;
     private ArrayList<JButton> _arrowBtn;
@@ -16,14 +16,9 @@ public class DisplayBoard extends JFrame implements TileObserver, GameObserver, 
     private DisplayPlayer _dp;
     private JLabel _outTileLabel;
 
-    public DisplayBoard(BoardGameController controller, DisplayPlayer dp){
-        super("Labyrinthe");
-        setSize(1400, 1000);
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
-
+    public DisplayBoard(BoardGameController controller){
         // Instanciation
         _controller = controller;
-        _dp = dp;
         _tilesLabel = new JLabel[7][7];
         _arrowBtn = new ArrayList<>();
         mainPanel = new JPanel(new GridBagLayout());
@@ -31,7 +26,16 @@ public class DisplayBoard extends JFrame implements TileObserver, GameObserver, 
         _outTileLabel = new JLabel();
 
         //pack();
-        setVisible(true);
+    }
+
+    public JPanel getMainPanel(){
+        pack();
+        return mainPanel;
+    }
+
+    @Override
+    public void reactToNextPlayerTurn(Player nextPlayer, Tile outTile) {
+
     }
 
     /**
@@ -45,6 +49,8 @@ public class DisplayBoard extends JFrame implements TileObserver, GameObserver, 
         // Création de la grille 9*9
         JPanel grid = new JPanel(new GridLayout(9, 9, 2, 2));
         fillGrid(grid, board);
+
+        // mainPanel = grid;
 
         // Tuile exterieure
         _outTileLabel.setIcon(imgFromTile(board.getOutTile()));
@@ -267,45 +273,6 @@ public class DisplayBoard extends JFrame implements TileObserver, GameObserver, 
      */
     @Override
     public void reactToIsMoved(int index, Direction direction) {
-        /*switch (direction) {
-            case TOP -> { // On se déplace de haut en bas
-                Icon out = _tilesLabel.get(48 - index).getIcon();
-                for (int i = 0 ; i < 6 ; i++) { //on fait bouger toute la ligne
-                    Icon icon = _tilesLabel.get(48 - index - (i + 1) * 7).getIcon();
-                    _tilesLabel.get(48 - index - i * 7).setIcon(icon);
-                }
-                _tilesLabel.get(index).setIcon(_outTileLabel.getIcon());
-                _outTileLabel.setIcon(out);
-            }
-            //vérifier right et left
-            case RIGHT -> { // On se déplace de droite à gauche
-                Icon out = _tilesLabel.get(index * 7 + 1).getIcon();
-                for (int i = 0 ; i < 6 ; i++) { //on fait bouger toute la ligne
-                    Icon icon = _tilesLabel.get(index * 7 + i + 1).getIcon();
-                    _tilesLabel.get(index * 7 + i).setIcon(icon);
-                }
-                _tilesLabel.get(index * 7 + 7).setIcon(_outTileLabel.getIcon());
-                _outTileLabel.setIcon(out);
-            }
-            case LEFT -> { // On se déplace de gauche à droite
-                Icon out = _tilesLabel.get(index * 7 + 7).getIcon();
-                for (int i = 6 ; i > 0 ; i--) { //on fait bouger toute la ligne
-                    Icon icon = _tilesLabel.get(index * 7 + i - 1).getIcon();
-                    _tilesLabel.get(index * 7 + i).setIcon(icon);
-                }
-                _tilesLabel.get(index * 7 + 1).setIcon(_outTileLabel.getIcon());
-                _outTileLabel.setIcon(out);
-            }
-            case BOTTOM -> { // On se déplace de bas en haut
-                Icon out = _tilesLabel.get(index).getIcon();
-                for (int i = 0 ; i < 6 ; i++) { //on fait bouger toute la ligne
-                    Icon icon = _tilesLabel.get(7 * (i + 1) + index + 1).getIcon();
-                    _tilesLabel.get(7 * i + index + 1).setIcon(icon);
-                }
-                _tilesLabel.get(43 + index).setIcon(_outTileLabel.getIcon());
-                _outTileLabel.setIcon(out);
-            }
-        }*/
         Icon nextOut = _outTileLabel.getIcon();
         switch (direction) {
             case TOP -> { // On se déplace de haut en bas
@@ -344,27 +311,24 @@ public class DisplayBoard extends JFrame implements TileObserver, GameObserver, 
         mainPanel.repaint();
     }
 
-    @Override
-    public void reactToRotate(Tile tile) {
-
-    }
-
     /**
      * quand le joueur se deplace
      * @param coord un int[2] representant les coordonnées (x,y) de la destination
      */
     @Override
     public void reactToMove(int[] coord) {
-
+        //A supp avec initComponant
     }
 
     @Override
-    public void reactToNextGoal() {
-
+    public void reactToNextGoal(Goal newGoal, int nbGoalsLeft, int nbGoalsDone) {
+        //Rien à faire
     }
 
     @Override
-    public void reactToNextPlayerTurn() {
-
+    public void reactToWin() {
+        mainPanel.removeAll(); // Supprime tous les composants
+        mainPanel.revalidate(); // Réorganise le layout
+        mainPanel.repaint(); //Redessine le panel
     }
 }

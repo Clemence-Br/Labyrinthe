@@ -5,14 +5,17 @@ import java.util.Collections;
 
 public class PlayerFactory {
     private static ArrayList<Goal> _freeGoals ;
-    public PlayerFactory(){
-        _freeGoals = new ArrayList<>(24);
+     PlayerFactory(){
+        _freeGoals = new ArrayList<>(28);
         Goal[] goals = Goal.values();
         Collections.addAll(_freeGoals, goals);
+        //On enleve les objectifs de retour à la ce départ
+         if (_freeGoals.size() > 4)
+             _freeGoals.subList(_freeGoals.size() - 4, _freeGoals.size()).clear();
         Collections.shuffle(_freeGoals);
     }
 
-    public ArrayList<Goal> createSubGoalsList(int nbObj){
+     ArrayList<Goal> createSubGoalsList(int nbObj){
         if (_freeGoals.size() >= nbObj){
             ArrayList<Goal> toGive = new ArrayList<>(_freeGoals.subList(0,nbObj));
             _freeGoals.subList(0,nbObj).clear();
@@ -21,11 +24,27 @@ public class PlayerFactory {
         return null;
     }
 
-    public Player createPlayerLeftUp(){return new Player(new int[]{0, 7},createSubGoalsList(6));}
+     Player createPlayerLeftUp(){
+         ArrayList<Goal> goals = createSubGoalsList(6);
+         goals.add(Goal.START_BLUE);
+         return new Player(new int[]{0, 7},goals);
+     }
 
-    public Player createPlayerLeftDown(){return new Player(new int[]{0, 0},createSubGoalsList(6));}
+     Player createPlayerLeftDown(){
+         ArrayList<Goal> goals = createSubGoalsList(6);
+         goals.add(Goal.START_YELLOW);
+         return new Player(new int[]{0, 0},goals);
+     }
 
-    public Player createPlayerRightUp(){return new Player(new int[]{7, 7},createSubGoalsList(6));}
+     Player createPlayerRightUp(){
+         ArrayList<Goal> goals = createSubGoalsList(6);
+         goals.add(Goal.START_GREEN);
+         return new Player(new int[]{7, 7},goals);
+     }
 
-    public Player createPlayerRightDown(){return new Player(new int[]{7, 0},createSubGoalsList(6));}
+     Player createPlayerRightDown(){
+         ArrayList<Goal> goals = createSubGoalsList(6);
+         goals.add(Goal.START_RED);
+         return new Player(new int[]{7, 0},goals);
+     }
 }

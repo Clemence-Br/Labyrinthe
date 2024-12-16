@@ -1,5 +1,10 @@
 package model;
 
+import view.DisplayBoard;
+import view.DisplayControls;
+import view.DisplayEnd;
+import view.DisplayPlayers;
+
 import java.util.ArrayList;
 
 public class Game {
@@ -35,6 +40,10 @@ public class Game {
         return _boardGame;
     }
 
+    public int getcurrentPlayerIndex(){
+        return _currentPlayer;
+    }
+
     /**
      * cree 4 joueurs, un dans chaque angle
      */
@@ -55,14 +64,14 @@ public class Game {
         return _lastTileIndex;
     }
 
-    public Goal getPlayerCurrentGoal(int index){
-        return _players.get(index).getCurrentGoal();
+    public Goal getPlayerCurrentGoal(int indexP){
+        return _players.get(indexP).getCurrentGoal();
     }
-    public Goal getPlayerNextGoal(int index) {
-        return _players.get(index).getNextGoal();
+    public Goal getPlayerNextGoal(int indexP) {
+        return _players.get(indexP).getNextGoal();
     }
-    public int getPlayerNbGoalsDone(int index) {
-        return _players.get(index).getNbGoalsDone();
+    public int getPlayerNbGoalsDone(int indexP) {
+        return _players.get(indexP).getNbGoalsDone();
     }
 
     public Direction getLastMoveDirection(){
@@ -81,6 +90,10 @@ public class Game {
     }
 
     public void nextPlayerTurn(){
+        //Si l'objectif du joueur correspond à l'objectif sur lequel il se trouve à la fin de son tour, on le met a jour
+        if (_boardGame.getTileAt(_players.get(_currentPlayer).getPosition()).getGoal() == _players.get(_currentPlayer).getCurrentGoal()){
+            _players.get(_currentPlayer).nextGoal();
+        }
         _currentPlayer = (_currentPlayer + 1)%4;
         _tilePlaced = false;
         notifyNextPlayerTurn();
@@ -131,13 +144,27 @@ public class Game {
 
     private void notifyNextPlayerTurn(){
         for (GameObserver observer: _observers) {
-            observer.reactToNextPlayerTurn();
+            observer.reactToNextPlayerTurn(_players.get(_currentPlayer), _boardGame.getOutTile());
         }
     }
 
     private void notifyInitDisplay(){
         for (GameObserver observer: _observers) {
             observer.initComponant(_boardGame);
+        }
+    }
+
+    public void addAllObservers(DisplayControls dc, DisplayBoard db, DisplayPlayers dp, DisplayEnd de){
+        addGameObserver(dc);
+        for (Player p: _players) {
+            p.addPlayerObserver(db);
+            p.addPlayerObserver(dp);
+            p.addPlayerObserver(de);
+        }
+        for (int i = 0 ; i < 7 ; i ++){
+            for (int j = 0 ; j < 7 ; j ++){
+                _boardGame.getTileAt(new int[]{i,j}).addTileObserver(dc);
+            }
         }
     }
 }
