@@ -13,6 +13,7 @@ public class Main {
         DisplayControls dc = new DisplayControls(controller);
         DisplayGame dg = new DisplayGame(controller,dp,db,dc);
         DisplayEnd de = new DisplayEnd(controller);
+        game.addAllObservers(dc,db,dp,de);
         game.getBoardgame().displayBoard();
 
         /*

@@ -126,6 +126,7 @@ public class DisplayControls extends JFrame implements GameObserver, TileObserve
     public void reactToNextPlayerTurn(Player nextPlayer, Tile outTile) {
         currentPlayer.setText("Tour de : Joueur " + _controller.getCurrentPlayerNum());
         //METTRE A JOUR L'IMAGE D'_outTile
+        repaint();
     }
 
     @Override
@@ -136,5 +137,6 @@ public class DisplayControls extends JFrame implements GameObserver, TileObserve
     @Override
     public void reactToRotate(model.Type type, Direction direction) {
         //METTRE A JOUR L'IMAGE DE _outTile
+        repaint();
     }
 }

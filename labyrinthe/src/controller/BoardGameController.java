@@ -44,14 +44,14 @@ public class BoardGameController {
     }
 
     public Goal getNextGoal(int index){
-        if (index >= 0 && index < 3){
+        if (index >= 0 && index <= 3){
             return _game.getPlayerNextGoal(index);
         }
         return null;
     }
 
     public Goal getCurrentGoal(int index){
-        if (index >= 0 && index < 3){
+        if (index >= 0 && index < 4){
             return _game.getPlayerCurrentGoal(index);
         }
         return null;

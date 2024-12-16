@@ -1,5 +1,10 @@
 package model;
 
+import view.DisplayBoard;
+import view.DisplayControls;
+import view.DisplayEnd;
+import view.DisplayPlayers;
+
 import java.util.ArrayList;
 
 public class Game {
@@ -146,6 +151,20 @@ public class Game {
     private void notifyInitDisplay(){
         for (GameObserver observer: _observers) {
             observer.initComponant(_boardGame);
+        }
+    }
+
+    public void addAllObservers(DisplayControls dc, DisplayBoard db, DisplayPlayers dp, DisplayEnd de){
+        addGameObserver(dc);
+        for (Player p: _players) {
+            p.addPlayerObserver(db);
+            p.addPlayerObserver(dp);
+            p.addPlayerObserver(de);
+        }
+        for (int i = 0 ; i < 7 ; i ++){
+            for (int j = 0 ; j < 7 ; j ++){
+                _boardGame.getTileAt(new int[]{i,j}).addTileObserver(dc);
+            }
         }
     }
 }
