@@ -51,7 +51,10 @@ public class BoardGameController {
     }
 
     public Goal getCurrentGoal(int index){
-        return _game.getPlayerCurrentGoal(index);
+        if (index >= 0 && index < 3){
+            return _game.getPlayerCurrentGoal(index);
+        }
+        return null;
     }
 
     public  int getNbGoalsDone(int index){
@@ -61,14 +64,7 @@ public class BoardGameController {
         return -1;
     }
 
-    public String getCurrentPlayerName(){
-        int indexPlayer = _game.getcurrentPlayerIndex();
-        switch (indexPlayer){
-            case 0 : return "Joueur 1";
-            case 1 : return "Joueur 2";
-            case 2 : return "Joueur 3";
-            case 3 : return "Joueur 4";
-            default: return "Inconnu";
-        }
+    public int getCurrentPlayerNum(){
+        return  _game.getcurrentPlayerIndex() + 1;
     }
 }

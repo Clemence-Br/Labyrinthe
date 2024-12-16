@@ -1,8 +1,6 @@
 package model;
 
 public interface GameObserver {
-    void reactToMove(int[] coord);
-    void reactToNextGoal();
-    void reactToNextPlayerTurn(Player nextPlayer);
+    void reactToNextPlayerTurn(Player nextPlayer, Tile outTile);
     void initComponant(BoardGame boardGame);
 }

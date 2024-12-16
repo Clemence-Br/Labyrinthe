@@ -20,7 +20,7 @@ public class DisplayEnd extends JFrame {
         JPanel mainPanel = new JPanel(new BorderLayout());  // Nouveau panel
 
         // Création du label
-        JLabel label = new JLabel(" " + controller.getCurrentPlayerName() + " a gagné la partie ! ", JLabel.CENTER); // Label centré
+        JLabel label = new JLabel(" Joueur " + controller.getCurrentPlayerNum() + " a gagné la partie ! ", JLabel.CENTER); // Label centré
         label.setForeground(Color.GREEN);  // Couleur du texte en bleu
         label.setBackground(Color.GRAY);  // Fond jaune
         label.setOpaque(true);

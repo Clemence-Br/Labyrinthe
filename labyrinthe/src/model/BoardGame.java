@@ -79,6 +79,10 @@ public class BoardGame {
         return _tiles[x][y];
     }
 
+    Tile getOutTile(){
+        return _outTile;
+    }
+
     void rotateOutTile(){
         _outTile.rotate();
     }

@@ -109,9 +109,4 @@ public class DisplayPlayers extends JFrame implements PlayerObserver{
     public void reactToNextGoal(Goal newGoal) {
 
     }
-
-    @Override
-    public void reactToNextPlayerTurn() {
-
-    }
 }

@@ -1,16 +1,13 @@
 package view;
 
 import controller.BoardGameController;
-import model.BoardGame;
-import model.GameObserver;
-import model.Player;
-import model.TileObserver;
+import model.*;
 
 import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
 
-public class DisplayBoard extends JFrame implements TileObserver, GameObserver {
+public class DisplayBoard extends JFrame implements GameObserver {
     private JPanel mainPanel;
     private ArrayList<JLabel> _tilesLabel;
     private BoardGameController _controller;
@@ -137,26 +134,7 @@ public class DisplayBoard extends JFrame implements TileObserver, GameObserver {
     }
 
     @Override
-    public void reactToRotate(int rotation) {
-
-    }
-
-    /**
-     * quand le joueur se deplace
-     * @param coord un int[2] representant les coordonnées (x,y) de la destination
-     */
-    @Override
-    public void reactToMove(int[] coord) {
-
-    }
-
-    @Override
-    public void reactToNextGoal() {
-
-    }
-
-    @Override
-    public void reactToNextPlayerTurn(Player nextPlayer) {
+    public void reactToNextPlayerTurn(Player nextPlayer, Tile outTile) {
 
     }
 }

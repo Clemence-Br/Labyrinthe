@@ -1,22 +1,26 @@
 package view;
 
 import controller.BoardGameController;
+import model.*;
 
 import javax.swing.*;
 import java.awt.*;
 
-public class DisplayControls extends JFrame{
+public class DisplayControls extends JFrame implements GameObserver, TileObserver {
     private JPanel _mainPanel;
     private JLabel currentPlayer, outTile;
-    private JButton rotate,left,up,right,down,endTurn;
+    BoardGameController _controller;
     public DisplayControls(BoardGameController controller){
+        _controller = controller;
+
         //Initialisation des composants
         // Panel de controle (tuile supplémentaire + rotation tuile + touches déplacement)
         _mainPanel = new JPanel(new GridBagLayout());
 
-        outTile = new JLabel("tile", SwingConstants.CENTER);
-        currentPlayer = new JLabel("Tour de : " + controller.getCurrentPlayerName(), SwingConstants.CENTER);
+        outTile = new JLabel("Tile", SwingConstants.CENTER);
+        currentPlayer = new JLabel("Tour de : Joueur " + _controller.getCurrentPlayerNum(), SwingConstants.CENTER);
 
+        JButton rotate,left,up,right,down,endTurn;
         rotate = new JButton("rotate");
         left = new JButton("<");
         up = new JButton("^");
@@ -118,4 +122,19 @@ public class DisplayControls extends JFrame{
         return _mainPanel;
     }
 
+    @Override
+    public void reactToNextPlayerTurn(Player nextPlayer, Tile outTile) {
+        currentPlayer.setText("Tour de : Joueur " + _controller.getCurrentPlayerNum());
+        //METTRE A JOUR L'IMAGE D'_outTile
+    }
+
+    @Override
+    public void initComponant(BoardGame boardGame) {
+        //Rien à faire
+    }
+
+    @Override
+    public void reactToRotate(model.Type type, Direction direction) {
+        //METTRE A JOUR L'IMAGE DE _outTile
+    }
 }
