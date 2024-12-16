@@ -133,4 +133,9 @@ public class DisplayPlayers extends JFrame implements PlayerObserver{
             }
         }
     }
+
+    @Override
+    public void reactToWin() {
+        //Rien à faire
+    }
 }

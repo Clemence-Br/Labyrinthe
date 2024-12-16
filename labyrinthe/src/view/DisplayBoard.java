@@ -7,7 +7,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
 
-public class DisplayBoard extends JFrame implements GameObserver {
+public class DisplayBoard extends JFrame implements GameObserver, PlayerObserver {
     private JPanel mainPanel;
     private ArrayList<JLabel> _tilesLabel;
     private BoardGameController _controller;
@@ -26,6 +26,11 @@ public class DisplayBoard extends JFrame implements GameObserver {
     public JPanel getMainPanel(){
         pack();
         return mainPanel;
+    }
+
+    @Override
+    public void reactToNextPlayerTurn(Player nextPlayer, Tile outTile) {
+
     }
 
     @Override
@@ -134,7 +139,19 @@ public class DisplayBoard extends JFrame implements GameObserver {
     }
 
     @Override
-    public void reactToNextPlayerTurn(Player nextPlayer, Tile outTile) {
+    public void reactToMove(int[] coord) {
+        //A supp avec initComponant
+    }
 
+    @Override
+    public void reactToNextGoal(Goal newGoal, int nbGoalsLeft, int nbGoalsDone) {
+        //Rien à faire
+    }
+
+    @Override
+    public void reactToWin() {
+        mainPanel.removeAll(); // Supprime tous les composants
+        mainPanel.revalidate(); // Réorganise le layout
+        mainPanel.repaint(); //Redessine le panel
     }
 }
