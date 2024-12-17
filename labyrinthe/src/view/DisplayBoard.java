@@ -98,13 +98,13 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
     private ImageIcon arrowImg(int row, int col) {
         String path = null;
         if (col == 0)
-            path = "img/arrow_right.png";
+            path = "img/imgPaths/arrow_right.png";
         if (col == 8)
-            path = "img/arrow_left.png";
+            path = "img/imgPaths/arrow_left.png";
         if (row == 0)
-            path = "img/arrow_bottom.png";
+            path = "img/imgPaths/arrow_bottom.png";
         if (row == 8)
-            path = "img/arrow_top.png";
+            path = "img/imgPaths/arrow_top.png";
         ImageIcon icon = new ImageIcon(path);
         Image image = icon.getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH);
 
@@ -121,24 +121,24 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
         String path = null;
         if (tile.getType() == model.Type.STRAIGHT)
             path =  switch (tile.getOrientation()) {
-                case TOP, BOTTOM -> "img/line_top.png";
-                case RIGHT,LEFT -> "img/line_right.png";
+                case TOP, BOTTOM -> "img/imgPaths/line_top.png";
+                case RIGHT,LEFT -> "img/imgPaths/line_right.png";
             };
 
         if (tile.getType() == model.Type.ANGLE)
             path = switch (tile.getOrientation()) {
-                case TOP -> "img/angle_top.png";
-                case RIGHT -> "img/angle_right.png";
-                case BOTTOM -> "img/angle_bottom.png";
-                case LEFT -> "img/angle_left.png";
+                case TOP -> "img/imgPaths/angle_top.png";
+                case RIGHT -> "img/imgPaths/angle_right.png";
+                case BOTTOM -> "img/imgPaths/angle_bottom.png";
+                case LEFT -> "img/imgPaths/angle_left.png";
             };
 
         if (tile.getType() == model.Type.T)
             path = switch (tile.getOrientation()) {
-                case TOP -> "img/T_top.png";
-                case RIGHT -> "img/T_right.png";
-                case BOTTOM -> "img/T_bottom.png";
-                case LEFT -> "img/T_left.png";
+                case TOP -> "img/imgPaths/T_top.png";
+                case RIGHT -> "img/imgPaths/T_right.png";
+                case BOTTOM -> "img/imgPaths/T_bottom.png";
+                case LEFT -> "img/imgPaths/T_left.png";
             };
 
         ImageIcon icon = new ImageIcon(path);
