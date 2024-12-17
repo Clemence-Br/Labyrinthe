@@ -165,5 +165,6 @@ public class Game {
                 _boardGame.getTileAt(new int[]{i,j}).addTileObserver(db);
             }
         }
+        _boardGame.getOutTile().addTileObserver(db);
     }
 }
