@@ -35,7 +35,7 @@ public class BoardGame {
         //on donne les objectifs
         Goal[] goals = Goal.values();
         for (int i = 0 ; i < 23 ; i ++)
-            tiles.get(0).setGoal(goals[i]);
+            tiles.get(i).setGoal(goals[i]);
         Collections.shuffle(tiles);
 
         addFixedTiles(tiles);
