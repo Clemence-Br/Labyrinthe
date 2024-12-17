@@ -27,7 +27,7 @@ public class Tile {
         _goal = null;
     }
 
-    Goal getGoal(){
+    public Goal getGoal(){
         return _goal;
     }
     void setGoal(Goal goal){
@@ -138,7 +138,7 @@ public class Tile {
 
     private void notifyRotate(){
         for (TileObserver observer: _observers) {
-            observer.reactToRotate(getType(), getOrientation());
+            observer.reactToRotate(getType(), getOrientation(), getGoal());
         }
     }
 }
