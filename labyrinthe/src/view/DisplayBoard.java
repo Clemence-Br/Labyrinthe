@@ -5,7 +5,6 @@ import model.*;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
 public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserver {
@@ -251,7 +250,7 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
      */
     @Override
     public void reactToMove(int[] coord) {
-        //A supp avec initComponant
+
     }
 
     @Override

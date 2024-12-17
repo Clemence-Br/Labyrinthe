@@ -84,9 +84,40 @@ public class Game {
 
     public void moveLine(int index, Direction direction){
         _boardGame.moveLine(index,direction);
+        movePlayerWithLine(index,direction);
         _lastTileIndex = index;
         _lastMoveDirection = direction;
         _tilePlaced = true;
+    }
+
+    private void movePlayerWithLine(int index, Direction direction){
+        for (Player p: _players) {
+            int[] coord = p.getPosition();
+            if (direction == Direction.TOP ){
+                if (index == coord[0] ) {
+                    coord[0] = (coord[0] + 1)%7;
+                    p.move(coord);
+                }
+            }
+            else if (direction == Direction.BOTTOM){
+                if (index == coord[0] ) {
+                    coord[0] = (coord[0] - 1)%7;
+                    p.move(coord);
+                }
+            }
+            else if (direction == Direction.RIGHT){
+                if (index == coord[1] ) {
+                    coord[1] = (coord[1] - 1)%7;
+                    p.move(coord);
+                }
+            }
+            else if (direction == Direction.LEFT){
+                if (index == coord[1] ) {
+                    coord[1] = (coord[1] + 1)%7;
+                    p.move(coord);
+                }
+            }
+        }
     }
 
     public void nextPlayerTurn(){

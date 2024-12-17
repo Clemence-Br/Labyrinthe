@@ -1,4 +1,4 @@
-To do:
+**To do**
 
 - test des methodes du modele --> "securiser" le code + commenter proprement
 - corriger la taille d'affichage de certains objectifs pour qu'ils soient reconnaissables et bloquent pas la vue
@@ -12,3 +12,8 @@ To do:
 - reactions du plateau
 - reactions du player
 - ecrire les rendu 2
+
+
+**QUESTIONS**
+
+- il se passe quoi si le joueur essaie de sortir du plateau et qu'il y a pas de mur qui l'en empeche ? 
