@@ -7,13 +7,14 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
 
-public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserver {
+public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserver, TileObserver {
     private JPanel mainPanel;
     private JLabel[][] _tilesLabel;
     private ArrayList<JButton> _arrowBtn;
     private static BoardGameController _controller;
     private static ImageHelper _imgHelp;
     private JLabel _outTileLabel;
+    private JButton _rotate;
 
     public DisplayBoard(BoardGameController controller){
         // Instanciation
@@ -23,12 +24,44 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
         mainPanel = new JPanel(new GridBagLayout());
         _imgHelp = new ImageHelper();
         _outTileLabel = new JLabel();
+        _rotate = new JButton("rotate");
 
         // Création de la grille 9*9
         JPanel grid = new JPanel(new GridLayout(9, 9, 2, 2));
         fillGrid(grid, controller.getBoardGame());
+
+        // Event
         arrowClick();
-        mainPanel = grid;
+
+        // Panel de la outTile et bouton rotate
+        JPanel outPanel = new JPanel();
+        outPanel.setLayout(new BoxLayout(outPanel, BoxLayout.Y_AXIS));
+        _rotate.setAlignmentX(Component.CENTER_ALIGNMENT); // alignement
+        _outTileLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        outPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 30, 10)); // Espace autour du panel
+        outPanel.add(_rotate);
+        outPanel.add(Box.createRigidArea(new Dimension(0, 10))); // Espace vertical de 10 pixels
+        outPanel.add(_outTileLabel);
+
+        // Positionnement des composants
+        GridBagConstraints gbc = new GridBagConstraints();
+
+        // grid : à gauche
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.weightx = 0.6; // Donne plus de poids à grid
+        gbc.weighty = 1;
+        gbc.fill = GridBagConstraints.BOTH; // Remplit toute la cellule
+        mainPanel.add(grid, gbc);
+
+// panelOut : en haut à droite
+        gbc.gridx = 1;
+        gbc.gridy = 0;
+        gbc.weightx = 0.4; // Moins d'importance pour le panelOut
+        gbc.weighty = 1;
+        gbc.fill = GridBagConstraints.HORIZONTAL; // Étire horizontalement
+        gbc.anchor = GridBagConstraints.SOUTH; // Positionne vers le haut
+        mainPanel.add(outPanel, gbc);
     }
 
     public JPanel getMainPanel(){
@@ -67,6 +100,7 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
                 }
             }
         }
+        _outTileLabel.setIcon(imgFromTile(board.getOutTile()));
     }
 
     /**
@@ -242,6 +276,12 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
         _outTileLabel.setIcon(nextOut);
         mainPanel.revalidate();
         mainPanel.repaint();
+    }
+
+    @Override
+    public void reactToRotate(model.Type type, Direction direction) {
+        //METTRE A JOUR L'IMAGE DE _outTile
+        repaint();
     }
 
     /**

@@ -6,9 +6,9 @@ import model.*;
 import javax.swing.*;
 import java.awt.*;
 
-public class DisplayControls extends JFrame implements GameObserver, TileObserver {
+public class DisplayControls extends JFrame implements GameObserver {
     private JPanel _mainPanel;
-    private JLabel currentPlayer, outTile;
+    private JLabel currentPlayer;
     BoardGameController _controller;
     public DisplayControls(BoardGameController controller, BoardGame board){
         _controller = controller;
@@ -17,12 +17,9 @@ public class DisplayControls extends JFrame implements GameObserver, TileObserve
         // Panel de controle (tuile supplémentaire + rotation tuile + touches déplacement)
         _mainPanel = new JPanel(new GridBagLayout());
 
-        outTile = new JLabel("", SwingConstants.CENTER);
-        outTile.setIcon(DisplayBoard.imgFromTile(board.getOutTile())); // A change !!!!!
         currentPlayer = new JLabel("Tour de : Joueur " + _controller.getCurrentPlayerNum(), SwingConstants.CENTER);
 
         JButton rotate,left,up,right,down,endTurn;
-        rotate = new JButton("rotate");
         left = new JButton("<");
         up = new JButton("^");
         right = new JButton(">");
@@ -42,27 +39,6 @@ public class DisplayControls extends JFrame implements GameObserver, TileObserve
         gbc.anchor = GridBagConstraints.CENTER;
         gbc.fill = GridBagConstraints.NONE;
         _mainPanel.add(currentPlayer, gbc);
-
-        // rotate : tout à gauche, centré verticalement
-        gbc.gridx = 0;
-        gbc.gridy = 1;
-        gbc.gridwidth = 1;
-        gbc.gridheight = 1;
-        gbc.weightx = 0.2;
-        gbc.weighty = 1.0;
-        gbc.anchor = GridBagConstraints.CENTER;
-        gbc.fill = GridBagConstraints.NONE;
-        _mainPanel.add(rotate, gbc);
-
-    // tile : juste après currentPlayer, prend 2 colonnes et 2 lignes
-        gbc.gridx = 1;
-        gbc.gridy = 1;
-        gbc.gridwidth = 2;
-        gbc.gridheight = 2;
-        gbc.weightx = 1.0;
-        gbc.weighty = 1.0;
-        gbc.fill = GridBagConstraints.BOTH;
-        _mainPanel.add(outTile, gbc);
 
 // left : à droite de tile, centré verticalement
         gbc.gridx = 3;
@@ -127,12 +103,6 @@ public class DisplayControls extends JFrame implements GameObserver, TileObserve
     public void reactToNextPlayerTurn(Player nextPlayer, Tile outTile) {
         currentPlayer.setText("Tour de : Joueur " + _controller.getCurrentPlayerNum());
         //METTRE A JOUR L'IMAGE D'_outTile
-        repaint();
-    }
-
-    @Override
-    public void reactToRotate(model.Type type, Direction direction) {
-        //METTRE A JOUR L'IMAGE DE _outTile
         repaint();
     }
 }
