@@ -33,6 +33,7 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
 
         // Event
         arrowClick();
+        _rotate.addActionListener(actionEvent -> _controller.rotate());
 
         // Panel de la outTile et bouton rotate
         JPanel outPanel = new JPanel();
@@ -181,7 +182,6 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
         Image image = null;
         if ( goal != null){
             String goalPath = "img/imgGoals/" + goal.toString().toLowerCase() + ".png";
-            System.out.println(goalPath);
             try{
                 image = _imgHelp.merge(path, goalPath);
                 image = image.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
@@ -205,12 +205,10 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
      * lorsqu'un bouton flèche est cliqué
      */
     private void arrowClick() {
-        System.out.println("ArrowClick");
         int index;
         Direction direction;
         for(JButton btn : _arrowBtn) {
             index = _arrowBtn.indexOf(btn);
-            System.out.println(index);
             switch (index) {
                 case 0,1,2 -> {
                     direction = Direction.TOP;
