@@ -78,7 +78,7 @@ package model {
        ~ getPosition(): Integer[2]
        ~ getNbGoalsDone():Integer
        ~ getNextGoal():Goal
-       + addPlayerObserver(observer : PlayerObserver)
+       + addPlayerObserver(observer :  )
        - notifyMove()
        - notifyNextGoal()
     }

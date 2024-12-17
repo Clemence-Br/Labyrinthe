@@ -17,7 +17,7 @@ public class DisplayControls extends JFrame implements GameObserver, TileObserve
         // Panel de controle (tuile supplémentaire + rotation tuile + touches déplacement)
         _mainPanel = new JPanel(new GridBagLayout());
 
-        outTile = new JLabel("Tile", SwingConstants.CENTER);
+        outTile = new JLabel("", SwingConstants.CENTER);
         outTile.setIcon(DisplayBoard.imgFromTile(board.getOutTile())); // A change !!!!!
         currentPlayer = new JLabel("Tour de : Joueur " + _controller.getCurrentPlayerNum(), SwingConstants.CENTER);
 
