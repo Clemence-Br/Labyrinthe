@@ -27,24 +27,24 @@ public class PlayerFactory {
      Player createPlayerLeftUp(){
          ArrayList<Goal> goals = createSubGoalsList(6);
          goals.add(Goal.START_BLUE);
-         return new Player(new int[]{0, 7},goals);
+         return new Player(new int[]{1, 0},goals,1);
      }
 
      Player createPlayerLeftDown(){
          ArrayList<Goal> goals = createSubGoalsList(6);
          goals.add(Goal.START_YELLOW);
-         return new Player(new int[]{0, 0},goals);
+         return new Player(new int[]{0, 6},goals, 3);
      }
 
      Player createPlayerRightUp(){
          ArrayList<Goal> goals = createSubGoalsList(6);
          goals.add(Goal.START_GREEN);
-         return new Player(new int[]{7, 7},goals);
+         return new Player(new int[]{6, 0},goals, 2);
      }
 
      Player createPlayerRightDown(){
          ArrayList<Goal> goals = createSubGoalsList(6);
          goals.add(Goal.START_RED);
-         return new Player(new int[]{7, 0},goals);
+         return new Player(new int[]{6, 6},goals, 4);
      }
 }

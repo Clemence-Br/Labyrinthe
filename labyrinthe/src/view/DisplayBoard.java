@@ -3,8 +3,12 @@ package view;
 import controller.BoardGameController;
 import model.*;
 
+import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 
 public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserver, TileObserver {
@@ -234,6 +238,54 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
     }
 
     /**
+     *  Generate a new image from a background image and a foreground image
+     *
+     * @param background is the background image
+     * @param foregroundPaths is the list of path of the other images
+     * @return an image combining the foreground image over the background image
+     */
+    public static BufferedImage mergeImage(Image background, String... foregroundPaths) throws IOException {
+        BufferedImage image1;
+        if (background instanceof BufferedImage) {
+            image1 = (BufferedImage) background;
+        } else { // Conversion en BufferedImage
+            image1 = new BufferedImage(background.getWidth(null), background.getHeight(null), BufferedImage.TYPE_INT_ARGB);
+            Graphics2D bGr = image1.createGraphics();
+            bGr.drawImage(background, 0, 0, null);
+            bGr.dispose();
+        }
+        BufferedImage mergedImage = new BufferedImage(image1.getWidth(), image1.getHeight(), BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g2d = mergedImage.createGraphics();
+        g2d.drawImage(image1, 0, 0, null);
+        g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER));
+        for (String path : foregroundPaths) {
+            File file = new File(path);
+            BufferedImage image2 = ImageIO.read(file);
+            g2d.drawImage(image2, 0, 0, null);
+        }
+        g2d.dispose();
+        return mergedImage;
+    }
+
+    /**
+     * Convertit une Icon en BufferedImage
+     *
+     * @param icon L'Icon à convertir
+     * @return L'image convertie en BufferedImage
+     */
+    public static BufferedImage iconToImage(Icon icon) {
+        if (icon == null) {
+            throw new IllegalArgumentException("L'icône ne peut pas être null");
+        }
+        BufferedImage image = new BufferedImage(icon.getIconWidth(), icon.getIconHeight(), BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g2d = image.createGraphics();
+        icon.paintIcon(null, g2d, 0, 0);
+        g2d.dispose();
+
+        return image;
+    }
+
+    /**
      * quand une tuile est deplacee, déplace toute sa ligne
      * @param index de la ligne ou la colonne bougée
      * @param direction vers laquelle les tuiles vont bouger
@@ -289,8 +341,25 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
      * @param coord un int[2] representant les coordonnées (x,y) de la destination
      */
     @Override
-    public void reactToMove(int[] coord) {
-
+    public void reactToMove(int[] coord, int id) {
+        System.out.println("deplacement à "+coord[0]+";"+coord[1]);
+        String pawnPath;
+        switch (id){
+            case 1: pawnPath = "img/imgPawn/blue.png"; break;
+            case 2: pawnPath = "img/imgPawn/green.png"; break;
+            case 3: pawnPath = "img/imgPawn/yellow.png"; break;
+            default: pawnPath = "img/imgPawn/red.png"; break;
+        }
+        try{
+            Image backgroundImg = iconToImage(_tilesLabel[coord[0]][coord[1]].getIcon());
+            backgroundImg = backgroundImg.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
+            Image image = mergeImage(backgroundImg,pawnPath);
+            image = image.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
+            _tilesLabel[coord[0]][coord[1]].setIcon(new ImageIcon(image));
+        }
+        catch (Exception e){
+            System.err.println("Une erreur est survenue lors de la fusion des images : " + e.getMessage());
+        }
     }
 
     @Override

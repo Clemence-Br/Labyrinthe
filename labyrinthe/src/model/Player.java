@@ -4,12 +4,14 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public class Player {
+    public int _id;
     private int[] _position; //coordonnees (x,y) sur le plateau
     private ArrayList<Goal> _goals; //La liste des objectifs que le joueur doit récupérer
     private ArrayList<Goal> _goalsDone; //La liste des objectifs que le joueur a récupéré
     private ArrayList<PlayerObserver> _observers;
 
-     Player(int[] coord, ArrayList<Goal> goals){
+     Player(int[] coord, ArrayList<Goal> goals, int id){
+         _id = id;
         _position = Arrays.copyOf(coord, 2);
         _goals = new ArrayList<>(goals);
         _goalsDone = new ArrayList<>();
@@ -58,7 +60,7 @@ public class Player {
 
     private void notifyMove(){
         for (PlayerObserver obs: _observers) {
-            obs.reactToMove(_position);
+            obs.reactToMove(_position, _id);
         }
     }
 

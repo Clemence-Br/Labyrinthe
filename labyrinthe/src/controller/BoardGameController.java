@@ -13,7 +13,7 @@ public class BoardGameController {
         if (index < 0 || index > 6)
             return;
         //else if (_game.tileHasBeenPlaced())
-            // return;
+            //return;
         Direction oppositeDir = switch (direction) {
             case TOP -> Direction.BOTTOM;
             case RIGHT -> Direction.LEFT;
