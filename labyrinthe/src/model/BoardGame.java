@@ -145,7 +145,7 @@ public class BoardGame {
         }
     }
 
-    public void addGameObserver(BoardObserver observer){
+    public void addBoardObserver(BoardObserver observer){
         _observers.add(observer);
     }
 

@@ -154,6 +154,7 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
      * lorsqu'un bouton flèche est cliqué
      */
     private void arrowClick() {
+        System.out.println("ArrowClick");
         int index;
         Direction direction;
         for(JButton btn : _arrowBtn) {
