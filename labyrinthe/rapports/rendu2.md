@@ -1,6 +1,7 @@
 To do:
 
 - test des methodes du modele --> "securiser" le code + commenter proprement
+- corriger la taille d'affichage de certains objectifs pour qu'ils soient reconnaissables et bloquent pas la vue
 - faire bouger les joueurs 
 - faire obtenir les objectifs aux joueurs
 - faire gagner un joueur (et finir la partie)
