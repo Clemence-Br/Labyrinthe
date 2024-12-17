@@ -5,14 +5,15 @@ import model.*;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
 public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserver {
     private JPanel mainPanel;
     private JLabel[][] _tilesLabel;
     private ArrayList<JButton> _arrowBtn;
-    private BoardGameController _controller;
-    private ImageHelper _imgHelp;
+    private static BoardGameController _controller;
+    private static ImageHelper _imgHelp;
     private JLabel _outTileLabel;
 
     public DisplayBoard(BoardGameController controller){
@@ -141,9 +142,23 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
                 case LEFT -> "img/imgPaths/T_left.png";
             };
 
-        ImageIcon icon = new ImageIcon(path);
-        Image image = icon.getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH);
+         Image image = null;
+        if ( _controller.getTileGoal(tile) != null){
+            String goalPath = "img/imgGoals/" + _controller.getTileGoal(tile).toString().toLowerCase() + ".png";
+            System.out.println(goalPath);
+            try{
+                image = _imgHelp.merge(path, goalPath);
+                image = image.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
 
+            }
+            catch (Exception e){
+                System.err.println("Une erreur est survenue lors de la fusion des images : " + e.getMessage());
+            }
+        }
+        else {
+            ImageIcon icon = new ImageIcon(path);
+            image = icon.getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH);
+        }
         if (image == null) return null;
 
         return new ImageIcon(image);
