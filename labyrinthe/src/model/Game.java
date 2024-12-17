@@ -99,6 +99,10 @@ public class Game {
         notifyNextPlayerTurn();
     }
 
+    public Goal getTileGoal(Tile tile){
+        return tile.getGoal();
+    }
+
     public void movePlayer(Direction direction) {
         //on recupere la tuile sur laquell on est
         Tile current = _boardGame.getTileAt(_players.get(_currentPlayer).getPosition());
@@ -158,7 +162,7 @@ public class Game {
         }
         for (int i = 0 ; i < 7 ; i ++){
             for (int j = 0 ; j < 7 ; j ++){
-                _boardGame.getTileAt(new int[]{i,j}).addTileObserver(dc);
+                _boardGame.getTileAt(new int[]{i,j}).addTileObserver(db);
             }
         }
     }

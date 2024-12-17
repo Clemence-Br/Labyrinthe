@@ -1,9 +1,6 @@
 package controller;
 
-import model.BoardGame;
-import model.Direction;
-import model.Game;
-import model.Goal;
+import model.*;
 
 public class BoardGameController {
     private Game _game ;
@@ -50,6 +47,10 @@ public class BoardGameController {
             return _game.getPlayerNextGoal(index);
         }
         return null;
+    }
+
+    public Goal getTileGoal(Tile tile){
+        return _game.getTileGoal(tile);
     }
 
     public Goal getCurrentGoal(int index){

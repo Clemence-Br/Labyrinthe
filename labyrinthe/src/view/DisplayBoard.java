@@ -5,14 +5,15 @@ import model.*;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
 public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserver, TileObserver {
     private JPanel mainPanel;
     private JLabel[][] _tilesLabel;
     private ArrayList<JButton> _arrowBtn;
-    private BoardGameController _controller;
-    private ImageHelper _imgHelp;
+    private static BoardGameController _controller;
+    private static ImageHelper _imgHelp;
     private JLabel _outTileLabel;
     private JButton _rotate;
 
@@ -132,13 +133,13 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
     private ImageIcon arrowImg(int row, int col) {
         String path = null;
         if (col == 0)
-            path = "img/arrow_right.png";
+            path = "img/imgPaths/arrow_right.png";
         if (col == 8)
-            path = "img/arrow_left.png";
+            path = "img/imgPaths/arrow_left.png";
         if (row == 0)
-            path = "img/arrow_bottom.png";
+            path = "img/imgPaths/arrow_bottom.png";
         if (row == 8)
-            path = "img/arrow_top.png";
+            path = "img/imgPaths/arrow_top.png";
         ImageIcon icon = new ImageIcon(path);
         Image image = icon.getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH);
 
@@ -155,29 +156,43 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
         String path = null;
         if (tile.getType() == model.Type.STRAIGHT)
             path =  switch (tile.getOrientation()) {
-                case TOP, BOTTOM -> "img/line_top.png";
-                case RIGHT,LEFT -> "img/line_right.png";
+                case TOP, BOTTOM -> "img/imgPaths/line_top.png";
+                case RIGHT,LEFT -> "img/imgPaths/line_right.png";
             };
 
         if (tile.getType() == model.Type.ANGLE)
             path = switch (tile.getOrientation()) {
-                case TOP -> "img/angle_top.png";
-                case RIGHT -> "img/angle_right.png";
-                case BOTTOM -> "img/angle_bottom.png";
-                case LEFT -> "img/angle_left.png";
+                case TOP -> "img/imgPaths/angle_top.png";
+                case RIGHT -> "img/imgPaths/angle_right.png";
+                case BOTTOM -> "img/imgPaths/angle_bottom.png";
+                case LEFT -> "img/imgPaths/angle_left.png";
             };
 
         if (tile.getType() == model.Type.T)
             path = switch (tile.getOrientation()) {
-                case TOP -> "img/T_top.png";
-                case RIGHT -> "img/T_right.png";
-                case BOTTOM -> "img/T_bottom.png";
-                case LEFT -> "img/T_left.png";
+                case TOP -> "img/imgPaths/T_top.png";
+                case RIGHT -> "img/imgPaths/T_right.png";
+                case BOTTOM -> "img/imgPaths/T_bottom.png";
+                case LEFT -> "img/imgPaths/T_left.png";
             };
 
-        ImageIcon icon = new ImageIcon(path);
-        Image image = icon.getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH);
+         Image image = null;
+        if ( _controller.getTileGoal(tile) != null){
+            String goalPath = "img/imgGoals/" + _controller.getTileGoal(tile).toString().toLowerCase() + ".png";
+            System.out.println(goalPath);
+            try{
+                image = _imgHelp.merge(path, goalPath);
+                image = image.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
 
+            }
+            catch (Exception e){
+                System.err.println("Une erreur est survenue lors de la fusion des images : " + e.getMessage());
+            }
+        }
+        else {
+            ImageIcon icon = new ImageIcon(path);
+            image = icon.getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH);
+        }
         if (image == null) return null;
 
         return new ImageIcon(image);
