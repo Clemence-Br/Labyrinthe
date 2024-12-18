@@ -95,25 +95,25 @@ public class Game {
             int[] coord = p.getPosition();
             if (direction == Direction.TOP ){
                 if (index == coord[0] ) {
-                    coord[1] = (coord[1] + 1)%7;
+                    coord[0] = (coord[1] + 1)%7;
                     p.move(coord);
                 }
             }
             else if (direction == Direction.BOTTOM){
                 if (index == coord[0] ) {
-                    coord[1] = (coord[1] - 1)%7;
+                    coord[0] = (coord[1] + 6)%7;
                     p.move(coord);
                 }
             }
             else if (direction == Direction.RIGHT){
                 if (index == coord[1] ) {
-                    coord[0] = (coord[0] - 1)%7;
+                    coord[1] = (coord[0] + 6)%7;
                     p.move(coord);
                 }
             }
             else if (direction == Direction.LEFT){
                 if (index == coord[1] ) {
-                    coord[0] = (coord[0] + 1)%7;
+                    coord[1] = (coord[0] + 1)%7;
                     p.move(coord);
                 }
             }
