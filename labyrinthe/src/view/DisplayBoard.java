@@ -230,6 +230,7 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
 
             int finalIndex = index;
             Direction finalDirection = direction;
+            System.out.println("index: "+finalIndex+" "+"direction:"+finalDirection);
             btn.addActionListener(actionEvent  -> _controller.moveLine(finalIndex, finalDirection));
         }
     }
@@ -242,6 +243,7 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
      * @return an image combining the foreground image over the background image
      */
     public static BufferedImage mergeImage(BufferedImage baseImage, String mergeImagePath){
+        System.out.println("HELP");
         BufferedImage mergedImage = new BufferedImage(baseImage.getWidth(), baseImage.getHeight(), BufferedImage.TYPE_INT_ARGB);
         BufferedImage mergeImage = null;
         try {mergeImage = ImageIO.read(new File(mergeImagePath));}
@@ -330,7 +332,9 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
      * @param coord un int[2] representant les coordonnées (x,y) de la destination
      */
     @Override
-    public void reactToMove(int[] coord, int id) {
+    public void reactToMove(int[] lastcoord, int[] coord, int id) {
+        //On ajoute le personnage a sa nouvelle position
+        System.out.println(coord[0]+" "+coord[1]);
         String pawnPath;
         switch (id){
             case 1: pawnPath = "img/imgPawn/blue.png"; break;
@@ -342,6 +346,11 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
         Image image = mergeImage(backgroundImg,pawnPath);
         image = image.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
         _tilesLabel[coord[0]][coord[1]].setIcon(new ImageIcon(image));
+
+        //On regenere la tuile ou il etait avant
+        System.out.println(lastcoord[0]+" "+lastcoord[1]);
+        Tile tile = _controller.getBoardGame().getTileAt(new int[]{lastcoord[0],lastcoord[1]});
+        _tilesLabel[lastcoord[0]][lastcoord[1]].setIcon(imgFromTile(tile));
     }
 
     @Override

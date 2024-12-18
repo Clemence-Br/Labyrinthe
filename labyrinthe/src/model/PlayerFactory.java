@@ -27,7 +27,7 @@ public class PlayerFactory {
      Player createPlayerLeftUp(){
          ArrayList<Goal> goals = createSubGoalsList(6);
          goals.add(Goal.START_BLUE);
-         return new Player(new int[]{1, 0},goals,1);
+         return new Player(new int[]{3, 3},goals,1);
      }
 
      Player createPlayerLeftDown(){
