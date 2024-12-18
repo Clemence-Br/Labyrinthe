@@ -182,7 +182,6 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
          Image image = null;
         if ( _controller.getTileGoal(tile) != null){
             String goalPath = "img/imgGoals/" + _controller.getTileGoal(tile).toString().toLowerCase() + ".png";
-            System.out.println(goalPath);
             try{
                 image = _imgHelp.merge(path, goalPath);
                 image = image.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
@@ -206,12 +205,10 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
      * lorsqu'un bouton flèche est cliqué
      */
     private void arrowClick() {
-        System.out.println("ArrowClick");
         int index;
         Direction direction;
         for(JButton btn : _arrowBtn) {
             index = _arrowBtn.indexOf(btn);
-            System.out.println(index);
             switch (index) {
                 case 0,1,2 -> {
                     direction = Direction.TOP;
@@ -256,16 +253,6 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
         g.drawImage(baseImage, 0, 0, null);
         g.drawImage(mergeImage, 0, 0, null);
         g.dispose();
-        //test à supp
-        try {
-            ImageIO.write((BufferedImage) mergedImage, "png", new File("debug_output.png"));
-            ImageIO.write((BufferedImage) mergeImage, "png", new File("debug_output3.png"));
-        }
-        catch (Exception e) {
-            e.printStackTrace();
-            System.exit(1);
-        }
-        //fin test
         return mergedImage;
     }
 
@@ -344,7 +331,6 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
      */
     @Override
     public void reactToMove(int[] coord, int id) {
-        System.out.println("deplacement à "+coord[0]+";"+coord[1]);
         String pawnPath;
         switch (id){
             case 1: pawnPath = "img/imgPawn/blue.png"; break;
