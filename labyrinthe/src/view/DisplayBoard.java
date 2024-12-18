@@ -240,30 +240,32 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
     /**
      *  Generate a new image from a background image and a foreground image
      *
-     * @param background is the background image
-     * @param foregroundPaths is the list of path of the other images
+     * @param baseImage is the background image
+     * @param mergeImagePath is the list of path of the other images
      * @return an image combining the foreground image over the background image
      */
-    public static BufferedImage mergeImage(Image background, String... foregroundPaths) throws IOException {
-        BufferedImage image1;
-        if (background instanceof BufferedImage) {
-            image1 = (BufferedImage) background;
-        } else { // Conversion en BufferedImage
-            image1 = new BufferedImage(background.getWidth(null), background.getHeight(null), BufferedImage.TYPE_INT_ARGB);
-            Graphics2D bGr = image1.createGraphics();
-            bGr.drawImage(background, 0, 0, null);
-            bGr.dispose();
+    public static BufferedImage mergeImage(BufferedImage baseImage, String mergeImagePath){
+        BufferedImage mergedImage = new BufferedImage(baseImage.getWidth(), baseImage.getHeight(), BufferedImage.TYPE_INT_ARGB);
+        BufferedImage mergeImage = null;
+        try {mergeImage = ImageIO.read(new File(mergeImagePath));}
+        catch (Exception e) {
+            e.printStackTrace();
+            System.exit(1);
         }
-        BufferedImage mergedImage = new BufferedImage(image1.getWidth(), image1.getHeight(), BufferedImage.TYPE_INT_ARGB);
-        Graphics2D g2d = mergedImage.createGraphics();
-        g2d.drawImage(image1, 0, 0, null);
-        g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER));
-        for (String path : foregroundPaths) {
-            File file = new File(path);
-            BufferedImage image2 = ImageIO.read(file);
-            g2d.drawImage(image2, 0, 0, null);
+        Graphics2D g = mergedImage.createGraphics();
+        g.drawImage(baseImage, 0, 0, null);
+        g.drawImage(mergeImage, 0, 0, null);
+        g.dispose();
+        //test à supp
+        try {
+            ImageIO.write((BufferedImage) mergedImage, "png", new File("debug_output.png"));
+            ImageIO.write((BufferedImage) mergeImage, "png", new File("debug_output3.png"));
         }
-        g2d.dispose();
+        catch (Exception e) {
+            e.printStackTrace();
+            System.exit(1);
+        }
+        //fin test
         return mergedImage;
     }
 
@@ -350,16 +352,10 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
             case 3: pawnPath = "img/imgPawn/yellow.png"; break;
             default: pawnPath = "img/imgPawn/red.png"; break;
         }
-        try{
-            Image backgroundImg = iconToImage(_tilesLabel[coord[0]][coord[1]].getIcon());
-            backgroundImg = backgroundImg.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
-            Image image = mergeImage(backgroundImg,pawnPath);
-            image = image.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
-            _tilesLabel[coord[0]][coord[1]].setIcon(new ImageIcon(image));
-        }
-        catch (Exception e){
-            System.err.println("Une erreur est survenue lors de la fusion des images : " + e.getMessage());
-        }
+        BufferedImage backgroundImg = iconToImage(_tilesLabel[coord[0]][coord[1]].getIcon());
+        Image image = mergeImage(backgroundImg,pawnPath);
+        image = image.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
+        _tilesLabel[coord[0]][coord[1]].setIcon(new ImageIcon(image));
     }
 
     @Override

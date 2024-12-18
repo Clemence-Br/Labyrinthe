@@ -91,9 +91,6 @@ public class DisplayControls extends JFrame implements GameObserver {
         gbc.anchor = GridBagConstraints.LAST_LINE_END;
         gbc.fill = GridBagConstraints.NONE;
         _mainPanel.add(endTurn, gbc);
-
-
-
     }
     public JPanel getMainPanel(){
         return _mainPanel;
