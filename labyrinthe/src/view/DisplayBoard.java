@@ -92,7 +92,7 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
                 }
                 else if (isCenter(i, j)) {
                     // Case de la grille 7x7 centrale
-                    JLabel tile = new JLabel(imgFromTile(board.getTileAt(new int[] {j - 1, i - 1})));
+                    JLabel tile = new JLabel(imgFromTile(board.getTileAt(new int[] {j - 1, i - 1}))); ///////////Pourquoi j puis i et pas l'inverse ??
                     tile.setHorizontalAlignment(SwingConstants.CENTER);
                     tile.setVerticalAlignment(SwingConstants.CENTER);
 
