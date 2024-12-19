@@ -141,32 +141,44 @@ public class Game {
         int[] nextCoord = new int[2];
         nextCoord[0] = _players.get(_currentPlayer).getPosition()[0];
         nextCoord[1] = _players.get(_currentPlayer).getPosition()[1];
-        Direction otherDirection = null;
+        Direction otherDirection ;
         switch (direction) {
+            case TOP -> {
+                System.out.println("On monte");
+                nextCoord[0] = (nextCoord[0]+6)%7 ;
+                otherDirection = Direction.BOTTOM;
+            }
             case LEFT -> {
-                nextCoord[0] -= 1;
+                System.out.println("On va vers la  gauche");
+                nextCoord[1] = (nextCoord[1]+6)%7;
+                otherDirection = Direction.RIGHT;
             }
             case BOTTOM -> {
-                nextCoord[1] -= 1;
+                System.out.println("On descend");
+
+                nextCoord[0] = (nextCoord[0]+1)%7;
                 otherDirection = Direction.TOP;
             }
-            case RIGHT -> {
-                nextCoord[0] += 1;
+            default -> {
+                System.out.println("On va vers la droite");
+
+                nextCoord[1] = (nextCoord[1]+1)%7;
                 otherDirection = Direction.LEFT;
-            }
-            case TOP -> {
-                nextCoord[1] += 1;
-                otherDirection = Direction.BOTTOM;
             }
         }
 
         //On cherche la tuile correspondante
         Tile nextTile = _boardGame.getTileAt(nextCoord);
 
+        System.out.println("current.doesPathCrossSide("+direction+")"+":"+current.doesPathCrossSide(direction));
+        System.out.println("nextTile.doesPathCrossSide("+otherDirection+")"+":"+nextTile.doesPathCrossSide(otherDirection));
+
         //Puis on regarde si un chemin permet de s'y rendre
-        if (current.getInputOnSide(direction) && nextTile.getInputOnSide(otherDirection)) {
+        if (current.doesPathCrossSide(direction) && nextTile.doesPathCrossSide(otherDirection)) {
+            System.out.println("=> ok");
             _players.get(_currentPlayer).move(nextCoord);
         }
+        _boardGame.displayBoard();
     }
 
     public void rotateOutTile(){

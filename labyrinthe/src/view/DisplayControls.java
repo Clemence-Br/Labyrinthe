@@ -91,6 +91,25 @@ public class DisplayControls extends JFrame implements GameObserver {
         gbc.anchor = GridBagConstraints.LAST_LINE_END;
         gbc.fill = GridBagConstraints.NONE;
         _mainPanel.add(endTurn, gbc);
+
+        left.addActionListener(actionEvent -> {
+            System.out.println("fleche vers la gauche");
+            controller.movePayer(Direction.LEFT);
+
+        });
+        right.addActionListener(actionEvent -> {
+            System.out.println("fleche vers la droite");
+            controller.movePayer(Direction.RIGHT);
+
+        });
+        up.addActionListener(actionEvent -> {
+            System.out.println("fleche qui monte");
+            controller.movePayer(Direction.TOP);
+        });
+        down.addActionListener(actionEvent -> {
+            System.out.println("fleche qui descend");
+            controller.movePayer(Direction.BOTTOM);
+        });
     }
     public JPanel getMainPanel(){
         return _mainPanel;

@@ -347,7 +347,7 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
         image = image.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
         _tilesLabel[coord[0]][coord[1]].setIcon(new ImageIcon(image));
 
-        //On regenere la tuile ou il etait avant
+        //On regenere la tuile ou il etait avant si c'etait la out tile
         if ((lastcoord[0] + coord[0] == 6) || (lastcoord[1]+coord[1] == 6) ){
             Tile tile = _controller.getBoardGame().getOutTile();
             _outTileLabel.setIcon(imgFromTile(tile));
