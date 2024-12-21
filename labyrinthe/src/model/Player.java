@@ -20,9 +20,14 @@ public class Player {
 
 
      void move(int[] coord){
+         int[] lastCoord = _position.clone();
         _position[0] = coord[0];
         _position[1] = coord[1];
-        notifyMove();
+         System.out.println("last coord:"+lastCoord[0]+";"+lastCoord[1]);
+         System.out.println("param coord:"+coord[0]+";"+coord[1]);
+         System.out.println("nouv coord:"+_position[0]+";"+_position[1]);
+
+         notifyMove(lastCoord);
     }
 
      void nextGoal(){
@@ -41,7 +46,7 @@ public class Player {
     }
 
     int[] getPosition(){
-        return _position;
+        return _position.clone();
     }
 
     int getNbGoalsDone(){
@@ -58,9 +63,9 @@ public class Player {
         _observers.add(observer);
     }
 
-    private void notifyMove(){
+    private void notifyMove(int[] lastCoord){
         for (PlayerObserver obs: _observers) {
-            obs.reactToMove(_position, _id);
+            obs.reactToMove(lastCoord, _position, _id);
         }
     }
 

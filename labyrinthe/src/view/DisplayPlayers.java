@@ -102,7 +102,7 @@ public class DisplayPlayers extends JFrame implements PlayerObserver{
     }
 
     @Override
-    public void reactToMove(int[] coord, int id) {
+    public void reactToMove(int[] lastCoord, int[] coord, int id) {
         //Rien a faire
     }
 

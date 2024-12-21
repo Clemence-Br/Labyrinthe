@@ -30,9 +30,9 @@ public class BoardGameController {
     }
 
 
-    public void movePayer(Direction direction){
-        if (_game.tileHasBeenPlaced()){
-            movePayer(direction);
+    public void movePlayer(Direction direction){
+        if (_game.tileHasBeenPlaced() && direction != null){
+            _game.movePlayer(direction);
         }
     }
 
@@ -73,5 +73,25 @@ public class BoardGameController {
 
     public BoardGame getBoardGame(){
         return _game.getBoardgame();
+    }
+
+    public Tile getOutTile() {
+        return _game.getBoardgame().getOutTile();
+    }
+
+    public Tile getTileAt(int[] coord) {
+        return _game.getBoardgame().getTileAt(coord);
+    }
+
+    public Type getType(Tile tile) {
+        return tile.getType();
+    }
+
+    public Direction getDirection(Tile tile) {
+        return tile.getOrientation();
+    }
+
+    public Goal getGoal(Tile tile) {
+        return tile.getGoal();
     }
 }

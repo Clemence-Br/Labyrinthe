@@ -15,7 +15,7 @@ public class DisplayGame extends JFrame {
 
     public DisplayGame (BoardGameController controller, DisplayPlayers players, DisplayBoard board, DisplayControls controls){
         super("Labyrinthe");
-        setSize(1600, 1000);
+        setSize(1800, 1000);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
         // Instanciation

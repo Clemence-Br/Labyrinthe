@@ -32,10 +32,11 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
 
         // Création de la grille 9*9
         JPanel grid = new JPanel(new GridLayout(9, 9, 2, 2));
-        fillGrid(grid, controller.getBoardGame());
+        fillGrid(grid);
 
         // Event
         arrowClick();
+        _rotate.addActionListener(actionEvent -> _controller.rotate());
 
         // Panel de la outTile et bouton rotate
         JPanel outPanel = new JPanel();
@@ -76,7 +77,7 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
     /**
      * remplissage du tableau de jeu avec les boutons (9*9)
      */
-    private void fillGrid(JPanel grid, BoardGame board) {
+    private void fillGrid(JPanel grid) {
         // Ajout des composants à la grille 9*9
         for (int i = 0; i < 9; i++) {
             for (int j = 0; j < 9; j++) {
@@ -92,19 +93,21 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
                 }
                 else if (isCenter(i, j)) {
                     // Case de la grille 7x7 centrale
-                    JLabel tile = new JLabel(imgFromTile(board.getTileAt(new int[] {j - 1, i - 1})));
-                    tile.setHorizontalAlignment(SwingConstants.CENTER);
-                    tile.setVerticalAlignment(SwingConstants.CENTER);
+                    Tile tile = _controller.getTileAt(new int[] {j - 1, i - 1});
+                    JLabel tileLabel = new JLabel(imgFromTile(tile.getType(), tile.getOrientation(), tile.getGoal()));
+                    tileLabel.setHorizontalAlignment(SwingConstants.CENTER);
+                    tileLabel.setVerticalAlignment(SwingConstants.CENTER);
 
-                    grid.add(tile);
-                    _tilesLabel[i-1][j-1] = tile; // Ajout dans la liste de labels de tuiles
+                    grid.add(tileLabel);
+                    _tilesLabel[i-1][j-1] = tileLabel; // Ajout dans la liste de labels de tuiles
                 }
                 else{
                     grid.add(new JLabel()); // Label vide pour les espaces exterieurs
                 }
             }
         }
-        _outTileLabel.setIcon(imgFromTile(board.getOutTile()));
+        Tile tile = _controller.getOutTile();
+        _outTileLabel.setIcon(imgFromTile(tile.getType(), tile.getOrientation(), tile.getGoal()));
     }
 
     /**
@@ -152,37 +155,36 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
     }
 
     /**
-     * @param tile tuile dont on a besoin l'image
+     * @param type de la tuile
+     * @param direction de la tuile
      * @return image correspondant à une tuile en fonction de son type et sa direction
      */
-    static ImageIcon imgFromTile(model.Tile tile) {
+    static ImageIcon imgFromTile(model.Type type, Direction direction, Goal goal) {
         String path = null;
-        if (tile.getType() == model.Type.STRAIGHT)
-            path =  switch (tile.getOrientation()) {
+        if (type == model.Type.STRAIGHT)
+            path = switch (direction) {
                 case TOP, BOTTOM -> "img/imgPaths/line_top.png";
                 case RIGHT,LEFT -> "img/imgPaths/line_right.png";
             };
 
-        if (tile.getType() == model.Type.ANGLE)
-            path = switch (tile.getOrientation()) {
+        if (type == model.Type.ANGLE)
+            path = switch (direction) {
                 case TOP -> "img/imgPaths/angle_top.png";
                 case RIGHT -> "img/imgPaths/angle_right.png";
                 case BOTTOM -> "img/imgPaths/angle_bottom.png";
                 case LEFT -> "img/imgPaths/angle_left.png";
             };
 
-        if (tile.getType() == model.Type.T)
-            path = switch (tile.getOrientation()) {
+        if (type == model.Type.T)
+            path = switch (direction) {
                 case TOP -> "img/imgPaths/T_top.png";
                 case RIGHT -> "img/imgPaths/T_right.png";
                 case BOTTOM -> "img/imgPaths/T_bottom.png";
                 case LEFT -> "img/imgPaths/T_left.png";
             };
-
-         Image image = null;
-        if ( _controller.getTileGoal(tile) != null){
-            String goalPath = "img/imgGoals/" + _controller.getTileGoal(tile).toString().toLowerCase() + ".png";
-            System.out.println(goalPath);
+        Image image = null;
+        if ( goal != null){
+            String goalPath = "img/imgGoals/" + goal.toString().toLowerCase() + ".png";
             try{
                 image = _imgHelp.merge(path, goalPath);
                 image = image.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
@@ -206,12 +208,10 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
      * lorsqu'un bouton flèche est cliqué
      */
     private void arrowClick() {
-        System.out.println("ArrowClick");
         int index;
         Direction direction;
         for(JButton btn : _arrowBtn) {
             index = _arrowBtn.indexOf(btn);
-            System.out.println(index);
             switch (index) {
                 case 0,1,2 -> {
                     direction = Direction.TOP;
@@ -240,30 +240,23 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
     /**
      *  Generate a new image from a background image and a foreground image
      *
-     * @param background is the background image
-     * @param foregroundPaths is the list of path of the other images
+     * @param baseImage is the background image
+     * @param mergeImagePath is the list of path of the other images
      * @return an image combining the foreground image over the background image
      */
-    public static BufferedImage mergeImage(Image background, String... foregroundPaths) throws IOException {
-        BufferedImage image1;
-        if (background instanceof BufferedImage) {
-            image1 = (BufferedImage) background;
-        } else { // Conversion en BufferedImage
-            image1 = new BufferedImage(background.getWidth(null), background.getHeight(null), BufferedImage.TYPE_INT_ARGB);
-            Graphics2D bGr = image1.createGraphics();
-            bGr.drawImage(background, 0, 0, null);
-            bGr.dispose();
+    public static BufferedImage mergeImage(BufferedImage baseImage, String mergeImagePath){
+        System.out.println("HELP");
+        BufferedImage mergedImage = new BufferedImage(baseImage.getWidth(), baseImage.getHeight(), BufferedImage.TYPE_INT_ARGB);
+        BufferedImage mergeImage = null;
+        try {mergeImage = ImageIO.read(new File(mergeImagePath));}
+        catch (Exception e) {
+            e.printStackTrace();
+            System.exit(1);
         }
-        BufferedImage mergedImage = new BufferedImage(image1.getWidth(), image1.getHeight(), BufferedImage.TYPE_INT_ARGB);
-        Graphics2D g2d = mergedImage.createGraphics();
-        g2d.drawImage(image1, 0, 0, null);
-        g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER));
-        for (String path : foregroundPaths) {
-            File file = new File(path);
-            BufferedImage image2 = ImageIO.read(file);
-            g2d.drawImage(image2, 0, 0, null);
-        }
-        g2d.dispose();
+        Graphics2D g = mergedImage.createGraphics();
+        g.drawImage(baseImage, 0, 0, null);
+        g.drawImage(mergeImage, 0, 0, null);
+        g.dispose();
         return mergedImage;
     }
 
@@ -331,8 +324,8 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
     }
 
     @Override
-    public void reactToRotate(model.Type type, Direction direction) {
-        //METTRE A JOUR L'IMAGE DE _outTile
+    public void reactToRotate(model.Type type, Direction direction, Goal goal) {
+        _outTileLabel.setIcon(imgFromTile(type, direction, goal));
         repaint();
     }
 
@@ -341,8 +334,9 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
      * @param coord un int[2] representant les coordonnées (x,y) de la destination
      */
     @Override
-    public void reactToMove(int[] coord, int id) {
-        System.out.println("deplacement à "+coord[0]+";"+coord[1]);
+    public void reactToMove(int[] lastcoord, int[] coord, int id) {
+        //On ajoute le personnage a sa nouvelle position
+        System.out.println(coord[0]+" "+coord[1]);
         String pawnPath;
         switch (id){
             case 1: pawnPath = "img/imgPawn/blue.png"; break;
@@ -350,15 +344,15 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
             case 3: pawnPath = "img/imgPawn/yellow.png"; break;
             default: pawnPath = "img/imgPawn/red.png"; break;
         }
-        try{
-            Image backgroundImg = iconToImage(_tilesLabel[coord[0]][coord[1]].getIcon());
-            backgroundImg = backgroundImg.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
-            Image image = mergeImage(backgroundImg,pawnPath);
-            image = image.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
-            _tilesLabel[coord[0]][coord[1]].setIcon(new ImageIcon(image));
-        }
-        catch (Exception e){
-            System.err.println("Une erreur est survenue lors de la fusion des images : " + e.getMessage());
+        BufferedImage backgroundImg = iconToImage(_tilesLabel[coord[0]][coord[1]].getIcon());
+        Image image = mergeImage(backgroundImg,pawnPath);
+        image = image.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
+        _tilesLabel[coord[0]][coord[1]].setIcon(new ImageIcon(image));
+
+        //On regenere la tuile ou il etait avant si c'etait la out tile
+        if ((lastcoord[0] + coord[0] == 6) || (lastcoord[1]+coord[1] == 6) ){
+            Tile tile = _controller.getBoardGame().getOutTile();
+            _outTileLabel.setIcon(imgFromTile(_controller.getType(tile), _controller.getDirection(tile), _controller.getGoal(tile)));
         }
     }
 
