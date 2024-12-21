@@ -44,6 +44,11 @@ public class BoardGame {
         placeTilesInBoard(tiles);
     }
 
+    /**
+     * Insere les tuiles fixes du plateau dans la liste des tuiles du plateau
+     * @param tiles la liste de départ (=34 tiles)
+     * @return La liste completee de tuiles
+     */
     private ArrayList<Tile> addFixedTiles(ArrayList<Tile> tiles){
         TileFactory tf = new TileFactory();
         tiles.add(0,tf.createTileAngle(Direction.RIGHT));
@@ -81,10 +86,16 @@ public class BoardGame {
         return _tiles[x][y];
     }
 
+    /**
+     * @return la Tile qui est en dohors du plateau
+     */
     public Tile getOutTile(){
         return _outTile;
     }
 
+    /**
+     * fait tourner la Tile en dehors du plateau de 90 degres dans le sens horaire
+     */
     void rotateOutTile(){
         _outTile.rotate();
     }
@@ -126,7 +137,7 @@ public class BoardGame {
                 _tiles[0][index]=_outTile;
             }
         }
-        _outTile = nextOut;
+        _outTile = nextOut; //On met à jour la out tile
         notifyMoveTiles(index,direction);
     }
 
@@ -145,10 +156,19 @@ public class BoardGame {
         }
     }
 
+    /**
+     * ajoute un observer au BoardGame
+     * @param observer le BoardObserver à ajouter
+     */
     public void addBoardObserver(BoardObserver observer){
         _observers.add(observer);
     }
 
+    /**
+     * notifie touts les observers du plateau lorsqu'une ligne de tuiles bouge
+     * @param index l'index de la ligne ou colonne ou il y a le mouvement (int entre 0 et 6)
+     * @param direction la direction Direction du mouvement
+     */
     private void notifyMoveTiles(int index, Direction direction){
         for (BoardObserver observer: _observers) {
             observer.reactToIsMoved(index, direction);
