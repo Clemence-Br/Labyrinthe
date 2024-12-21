@@ -46,25 +46,25 @@ public class BoardGame {
 
     private ArrayList<Tile> addFixedTiles(ArrayList<Tile> tiles){
         TileFactory tf = new TileFactory();
-        tiles.add(0,tf.createTileAngle(1));
+        tiles.add(0,tf.createTileAngle(Direction.RIGHT));
         tiles.get(0).setGoal(Goal.START_BLUE);
-        tiles.add(2,tf.createTileT(3));
-        tiles.add(4,tf.createTileT(3));
-        tiles.add(6,tf.createTileAngle(0));
+        tiles.add(2,tf.createTileT(Direction.TOP));
+        tiles.add(4,tf.createTileT(Direction.TOP));
+        tiles.add(6,tf.createTileAngle(Direction.TOP));
         tiles.get(6).setGoal(Goal.START_YELLOW);
-        tiles.add(14,tf.createTileT(2));
-        tiles.add(16,tf.createTileT(3));
-        tiles.add(18,tf.createTileT(0));
-        tiles.add(20,tf.createTileT(0));
-        tiles.add(28,tf.createTileT(2));
-        tiles.add(30,tf.createTileT(2));
-        tiles.add(32,tf.createTileT(1));
-        tiles.add(34,tf.createTileT(0));
-        tiles.add(42,tf.createTileAngle(2));
+        tiles.add(14,tf.createTileT(Direction.RIGHT));
+        tiles.add(16,tf.createTileT(Direction.TOP));
+        tiles.add(18,tf.createTileT(Direction.LEFT));
+        tiles.add(20,tf.createTileT(Direction.LEFT));
+        tiles.add(28,tf.createTileT(Direction.RIGHT));
+        tiles.add(30,tf.createTileT(Direction.RIGHT));
+        tiles.add(32,tf.createTileT(Direction.BOTTOM));
+        tiles.add(34,tf.createTileT(Direction.LEFT));
+        tiles.add(42,tf.createTileAngle(Direction.BOTTOM));
         tiles.get(42).setGoal(Goal.START_GREEN);
-        tiles.add(44,tf.createTileT(1));
-        tiles.add(46,tf.createTileT(1));
-        tiles.add(48,tf.createTileAngle(3));
+        tiles.add(44,tf.createTileT(Direction.BOTTOM));
+        tiles.add(46,tf.createTileT(Direction.BOTTOM));
+        tiles.add(48,tf.createTileAngle(Direction.LEFT));
         tiles.get(48).setGoal(Goal.START_RED);
 
         return tiles;

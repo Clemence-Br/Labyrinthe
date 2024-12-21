@@ -19,10 +19,10 @@ public class Tile {
         _goal = null;
     }
 
-     Tile(boolean[] inputs,int orientation){
+     Tile(boolean[] inputs, Direction orientation){
         _observers = new ArrayList<>();
         _inputs = Arrays.copyOf(inputs, 4);
-        for (int i = 0; i < orientation; i++)
+        for (int i = 0; i < orientation.ordinal(); i++)
             rotate();
         _goal = null;
     }
@@ -73,9 +73,9 @@ public class Tile {
     public Direction getOrientation() {
         if (getType() == Type.T) {
             if (_inputs[0] && _inputs[1] && _inputs[2] && !_inputs[3]) return Direction.TOP;
-            if (_inputs[0] && _inputs[1] && _inputs[3] && !_inputs[2]) return Direction.RIGHT;
-            if (_inputs[0] && _inputs[2] && _inputs[3] && !_inputs[1]) return Direction.BOTTOM;
-            if (_inputs[1] && _inputs[2] && _inputs[3] && !_inputs[0]) return Direction.LEFT;
+            if (!_inputs[0] && _inputs[1] && _inputs[2] && _inputs[3]) return Direction.RIGHT;
+            if (_inputs[0] && !_inputs[1] && _inputs[2] && _inputs[3]) return Direction.BOTTOM;
+            if (_inputs[0] && _inputs[1] && !_inputs[2] && _inputs[3]) return Direction.LEFT;
         }
 
         if (getType() == Type.ANGLE) {

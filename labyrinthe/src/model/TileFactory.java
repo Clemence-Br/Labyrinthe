@@ -24,11 +24,11 @@ public class TileFactory {
         return new Tile(new boolean[]{true, true, true, false});
     }
 
-     Tile createTileAngle(int orienation){
-        return new Tile(new boolean[]{true, true, false, false},orienation);
+     Tile createTileAngle(Direction orientation){
+        return new Tile(new boolean[]{true, true, false, false},orientation);
     }
 
-     Tile createTileT(int orientation) {
-        return new Tile(new boolean[]{false, true, true, true}, orientation);
+     Tile createTileT(Direction orientation) {
+        return new Tile(new boolean[]{true, true, true, false}, orientation);
     }
 }
