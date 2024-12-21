@@ -30,9 +30,9 @@ public class BoardGameController {
     }
 
 
-    public void movePayer(Direction direction){
-        if (_game.tileHasBeenPlaced()){
-            movePayer(direction);
+    public void movePlayer(Direction direction){
+        if (_game.tileHasBeenPlaced() && direction != null){
+            _game.movePlayer(direction);
         }
     }
 

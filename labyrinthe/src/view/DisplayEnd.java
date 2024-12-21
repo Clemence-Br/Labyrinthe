@@ -34,7 +34,7 @@ public class DisplayEnd extends JFrame implements PlayerObserver {
     }
 
     @Override
-    public void reactToMove(int[] coord) {
+    public void reactToMove(int[] lastCoord, int[] coord, int id){
         //Rien à faire
     }
 

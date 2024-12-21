@@ -3,9 +3,12 @@ package view;
 import controller.BoardGameController;
 import model.*;
 
+import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 
 public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserver, TileObserver {
@@ -235,6 +238,47 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
     }
 
     /**
+     *  Generate a new image from a background image and a foreground image
+     *
+     * @param baseImage is the background image
+     * @param mergeImagePath is the list of path of the other images
+     * @return an image combining the foreground image over the background image
+     */
+    public static BufferedImage mergeImage(BufferedImage baseImage, String mergeImagePath){
+        System.out.println("HELP");
+        BufferedImage mergedImage = new BufferedImage(baseImage.getWidth(), baseImage.getHeight(), BufferedImage.TYPE_INT_ARGB);
+        BufferedImage mergeImage = null;
+        try {mergeImage = ImageIO.read(new File(mergeImagePath));}
+        catch (Exception e) {
+            e.printStackTrace();
+            System.exit(1);
+        }
+        Graphics2D g = mergedImage.createGraphics();
+        g.drawImage(baseImage, 0, 0, null);
+        g.drawImage(mergeImage, 0, 0, null);
+        g.dispose();
+        return mergedImage;
+    }
+
+    /**
+     * Convertit une Icon en BufferedImage
+     *
+     * @param icon L'Icon à convertir
+     * @return L'image convertie en BufferedImage
+     */
+    public static BufferedImage iconToImage(Icon icon) {
+        if (icon == null) {
+            throw new IllegalArgumentException("L'icône ne peut pas être null");
+        }
+        BufferedImage image = new BufferedImage(icon.getIconWidth(), icon.getIconHeight(), BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g2d = image.createGraphics();
+        icon.paintIcon(null, g2d, 0, 0);
+        g2d.dispose();
+
+        return image;
+    }
+
+    /**
      * quand une tuile est deplacee, déplace toute sa ligne
      * @param index de la ligne ou la colonne bougée
      * @param direction vers laquelle les tuiles vont bouger
@@ -296,8 +340,26 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
      * @param coord un int[2] representant les coordonnées (x,y) de la destination
      */
     @Override
-    public void reactToMove(int[] coord) {
-        //A supp avec initComponant
+    public void reactToMove(int[] lastcoord, int[] coord, int id) {
+        //On ajoute le personnage a sa nouvelle position
+        System.out.println(coord[0]+" "+coord[1]);
+        String pawnPath;
+        switch (id){
+            case 1: pawnPath = "img/imgPawn/blue.png"; break;
+            case 2: pawnPath = "img/imgPawn/green.png"; break;
+            case 3: pawnPath = "img/imgPawn/yellow.png"; break;
+            default: pawnPath = "img/imgPawn/red.png"; break;
+        }
+        BufferedImage backgroundImg = iconToImage(_tilesLabel[coord[0]][coord[1]].getIcon());
+        Image image = mergeImage(backgroundImg,pawnPath);
+        image = image.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
+        _tilesLabel[coord[0]][coord[1]].setIcon(new ImageIcon(image));
+
+        //On regenere la tuile ou il etait avant si c'etait la out tile
+        if ((lastcoord[0] + coord[0] == 6) || (lastcoord[1]+coord[1] == 6) ){
+            Tile tile = _controller.getBoardGame().getOutTile();
+            _outTileLabel.setIcon(imgFromTile(tile));
+        }
     }
 
     @Override

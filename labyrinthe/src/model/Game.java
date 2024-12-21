@@ -84,9 +84,40 @@ public class Game {
 
     public void moveLine(int index, Direction direction){
         _boardGame.moveLine(index,direction);
+        movePlayerWithLine(index,direction);
         _lastTileIndex = index;
         _lastMoveDirection = direction;
         _tilePlaced = true;
+    }
+
+    private void movePlayerWithLine(int index, Direction direction){
+        for (Player p: _players) {
+            int[] coord = p.getPosition();
+            if (direction == Direction.LEFT ){
+                if (index == coord[0] ) {
+                    coord[1] = (coord[1] + 1)%7;
+                    p.move(coord);
+                }
+            }
+            else if (direction == Direction.RIGHT){
+                if (index == coord[0] ) {
+                    coord[1] = (coord[1] + 6)%7;
+                    p.move(coord);
+                }
+            }
+            else if (direction == Direction.BOTTOM){
+                if (index == coord[1] ) {
+                    coord[0] = (coord[0] + 6)%7;
+                    p.move(coord);
+                }
+            }
+            else if (direction == Direction.TOP){
+                if (index == coord[1] ) {
+                    coord[0] = (coord[0] + 1)%7;
+                    p.move(coord);
+                }
+            }
+        }
     }
 
     public void nextPlayerTurn(){
@@ -110,32 +141,44 @@ public class Game {
         int[] nextCoord = new int[2];
         nextCoord[0] = _players.get(_currentPlayer).getPosition()[0];
         nextCoord[1] = _players.get(_currentPlayer).getPosition()[1];
-        Direction otherDirection = null;
+        Direction otherDirection ;
         switch (direction) {
+            case TOP -> {
+                System.out.println("On monte");
+                nextCoord[0] = (nextCoord[0]+6)%7 ;
+                otherDirection = Direction.BOTTOM;
+            }
             case LEFT -> {
-                nextCoord[0] -= 1;
+                System.out.println("On va vers la  gauche");
+                nextCoord[1] = (nextCoord[1]+6)%7;
+                otherDirection = Direction.RIGHT;
             }
             case BOTTOM -> {
-                nextCoord[1] -= 1;
+                System.out.println("On descend");
+
+                nextCoord[0] = (nextCoord[0]+1)%7;
                 otherDirection = Direction.TOP;
             }
-            case RIGHT -> {
-                nextCoord[0] += 1;
+            default -> {
+                System.out.println("On va vers la droite");
+
+                nextCoord[1] = (nextCoord[1]+1)%7;
                 otherDirection = Direction.LEFT;
-            }
-            case TOP -> {
-                nextCoord[1] += 1;
-                otherDirection = Direction.BOTTOM;
             }
         }
 
         //On cherche la tuile correspondante
         Tile nextTile = _boardGame.getTileAt(nextCoord);
 
+        System.out.println("current.doesPathCrossSide("+direction+")"+":"+current.doesPathCrossSide(direction));
+        System.out.println("nextTile.doesPathCrossSide("+otherDirection+")"+":"+nextTile.doesPathCrossSide(otherDirection));
+
         //Puis on regarde si un chemin permet de s'y rendre
-        if (current.getInputOnSide(direction) && nextTile.getInputOnSide(otherDirection)) {
+        if (current.doesPathCrossSide(direction) && nextTile.doesPathCrossSide(otherDirection)) {
+            System.out.println("=> ok");
             _players.get(_currentPlayer).move(nextCoord);
         }
+        _boardGame.displayBoard();
     }
 
     public void rotateOutTile(){

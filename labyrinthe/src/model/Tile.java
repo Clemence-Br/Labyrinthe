@@ -123,7 +123,8 @@ public class Tile {
      * @param direction le cote pour lequel on veut savoir
      * @return true si un chemin traverse se cote, false sinon
      */
-     boolean getInputOnSide(Direction direction){
+     boolean doesPathCrossSide(Direction direction){
+         System.out.println(_inputs[0]+";"+_inputs[1]+";"+_inputs[2]+";"+_inputs[3]);
         return switch (direction) {
             case TOP -> _inputs[Direction.TOP.ordinal()];
             case RIGHT -> _inputs[Direction.RIGHT.ordinal()];
