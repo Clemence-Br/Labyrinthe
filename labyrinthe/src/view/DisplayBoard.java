@@ -325,12 +325,6 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
 
     @Override
     public void reactToRotate(model.Type type, Direction direction, Goal goal) {
-        direction = switch (direction) {
-            case TOP -> Direction.RIGHT;
-            case RIGHT -> Direction.BOTTOM;
-            case BOTTOM -> Direction.LEFT;
-            case LEFT -> Direction.TOP;
-        };
         _outTileLabel.setIcon(imgFromTile(type, direction, goal));
         repaint();
     }
