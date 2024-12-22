@@ -20,5 +20,5 @@ public interface PlayerObserver {
     /**
      * est appelee si le joueur gagne
      */
-    void reactToWin();
+    void reactToWin(int id);
 }

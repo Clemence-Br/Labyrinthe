@@ -10,9 +10,9 @@ import java.awt.*;
 public class DisplayPlayers extends JFrame implements PlayerObserver{
     private final BoardGameController _controller;
     JPanel mainPanel;
-    private JLabel currentObj1, currentObj2, currentObj3, currentObj4;
-    private JLabel nbGoalsDone1, nbGoalsDone2, nbGoalsDone3, nbGoalsDone4;
-    private JLabel nbLeftGoals1, nbLeftGoals2, nbLeftGoals3, nbLeftGoals4;
+    private final JLabel currentObj1, currentObj2, currentObj3, currentObj4;
+    private final JLabel nbGoalsDone1, nbGoalsDone2, nbGoalsDone3, nbGoalsDone4;
+    private final JLabel nbLeftGoals1, nbLeftGoals2, nbLeftGoals3, nbLeftGoals4;
 
     public DisplayPlayers(BoardGameController controller){
 
@@ -134,8 +134,7 @@ public class DisplayPlayers extends JFrame implements PlayerObserver{
         }
     }
 
-    @Override
-    public void reactToWin() {
+    public void reactToWin(int id) {
         //Rien à faire
     }
 }

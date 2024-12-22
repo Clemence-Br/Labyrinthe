@@ -11,12 +11,11 @@ import java.io.File;
 import java.util.ArrayList;
 
 public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserver, TileObserver {
-    private JPanel mainPanel;
-    private JLabel[][] _tilesLabel;
-    private ArrayList<JButton> _arrowBtn;
+    private final JPanel mainPanel;
+    private final JLabel[][] _tilesLabel;
+    private final ArrayList<JButton> _arrowBtn;
     private static BoardGameController _controller;
-    private static ImageHelper _imgHelp;
-    private JLabel _outTileLabel;
+    private final JLabel _outTileLabel;
 
     public DisplayBoard(BoardGameController controller){
         // Instanciation
@@ -24,7 +23,6 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
         _tilesLabel = new JLabel[7][7];
         _arrowBtn = new ArrayList<>();
         mainPanel = new JPanel(new GridBagLayout());
-        _imgHelp = new ImageHelper();
         _outTileLabel = new JLabel();
         JButton _rotate = new JButton("rotate");
 
@@ -187,7 +185,7 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
         if ( goal != null){ //Si un goal se trouve sur cette tuile
             String goalPath = "img/imgGoals/" + goal.toString().toLowerCase() + ".png"; //on recupere son image
             try{
-                image = _imgHelp.merge(path, goalPath); //on la merge avec l'image actuelle de la tuile
+                image = ImageHelper.merge(path, goalPath); //on la merge avec l'image actuelle de la tuile
                 image = image.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
 
             }
@@ -365,7 +363,7 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
      * si un joueur gagne on retire le plateau pour que le jeu s'arrete
      */
     @Override
-    public void reactToWin() {
+    public void reactToWin(int id) {
         mainPanel.removeAll(); // Supprime tous les composants
         mainPanel.revalidate(); // Réorganise le layout
         mainPanel.repaint(); //Redessine le panel

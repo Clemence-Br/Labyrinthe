@@ -102,7 +102,7 @@ package model {
     interface PlayerObserver{
         +reactToMove(coord : Integer[2])
         +reactToNextGoal(newGoal : Goal)
-        +reactToWin()
+        +reactToWin(int id)
     }
 
     interface TileObserver{
@@ -162,14 +162,12 @@ package controller {
 }
 
 package view {
-    class DisplayBoard extends JFrame implements model.PlayerObserver, model.BoardObserver, model.TileObserver {
+    class DisplayBoard implements model.PlayerObserver, model.BoardObserver, model.TileObserver {
         -mainPanel : JPanel
         -_tilesLabel : JLabel[][]
         -_arrowBtn : JButton[*]
-        -{static} _controller : BoardGameController
         -{static} _imgHelp : ImageHelper
         -_outTile : JLabel
-        -_rotate : JButton
 
         + <<create>> DisplayBoard(controller : BoardGameController)
         + getMainPanel(): JPanel
@@ -188,7 +186,7 @@ package view {
         + reactToWin()
     }
 
-    class DisplayControls extends JFrame implements model.GameObserver {
+    class DisplayControls implements model.GameObserver {
         -_mainPanel : JPanel
         -_currentPlayer : JLabel
         _controller : BoardGameController
@@ -198,9 +196,8 @@ package view {
         + reactToNextPlayerTurn(nextPLayer : Player, outTile : Tile)
     }
 
-    class DisplayEnd extends JFrame implements model.PlayerObserver {
+    class DisplayEnd implements model.PlayerObserver {
         _label : JLabel
-        -_controller : BoardGameController
 
         + <<create>> DisplayEnd(controller : BoardGameController)
         + reactToMove(lastCoord : Integer[2], coord : Integer[2], id : Integer)
@@ -208,17 +205,8 @@ package view {
         + reactToWin()
     }
 
-    class DisplayEnd extends JFrame {
-        -_mainPanel : JPanel
-        -pPlayers : JPanel
-        -pBoard : JPanel
-        -pControls : JPanel
-        -_controller : BoardGameController
-        -_dPlayers : DisplayPlayers
-        -_dBoard : DisplayBoard
-        -_dControls : DisplayControls
-
-        + <<create>> DisplayGame(controller : BoardGameController, players : DisplayPlayers, board : DisplayBoard, controls : DisplayControls)
+    class DisplayGame {
+        + <<create>> DisplayGame(players : DisplayPlayers, board : DisplayBoard, controls : DisplayControls)
     }
 
     class DisplayPlayer implements model.PlayerObserver{
@@ -285,10 +273,15 @@ BoardGameController "1" o---> "1\n -_game\n\t" Game : owns >
 BoardGameController ..> Goal : uses
 BoardGameController ..> Direction : uses
 
-DisplayBoard "1" o---> "1\n -_controller\t" BoardGameController : owns >
-DisplayBoard "1" o---> "1\n -_dp\t" DisplayPlayer : owns >
+DisplayBoard "1" o---> "1\n  - {static} _controller\t" BoardGameController : owns >
 
 DisplayPlayer "1" o---> "1\n -_controller\t" BoardGameController : owns >
+
+DisplayEnd ..> BoardGameController : owns >
+
+DisplayGame ..> DisplayPlayer : owns >
+DisplayGame ..> DisplayBoard: owns >
+DisplayGame ..> DisplayControls : owns >
 
 Main ..> BoardGameController : > <<create>>
 Main ..> view : > <<uses>>

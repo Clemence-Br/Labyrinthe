@@ -8,7 +8,6 @@ import javax.swing.*;
 import java.awt.*;
 
 public class DisplayEnd extends JFrame implements PlayerObserver {
-    private BoardGameController _controller;
     JLabel label;
 
     public DisplayEnd(BoardGameController controller){
@@ -17,13 +16,11 @@ public class DisplayEnd extends JFrame implements PlayerObserver {
         setLocationRelativeTo(null);  // Centre la fenêtre à l'écran
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
-        _controller = controller;
-
         // Création du panel principal
         JPanel mainPanel = new JPanel(new BorderLayout());  // Nouveau panel
 
         // Création du label
-        label = new JLabel(" Joueur " + _controller.getCurrentPlayerNum() + " a gagné la partie ! ", JLabel.CENTER); // Label centré
+        label = new JLabel(" Joueur " + controller.getCurrentPlayerNum() + " a gagné la partie ! ", JLabel.CENTER); // Label centré
         label.setForeground(Color.GREEN);  // Couleur du texte en bleu
         label.setBackground(Color.GRAY);  // Fond jaune
         label.setOpaque(true);
@@ -44,8 +41,8 @@ public class DisplayEnd extends JFrame implements PlayerObserver {
     }
 
     @Override
-    public void reactToWin() {
-        label.setText(" Joueur " + _controller.getCurrentPlayerNum() + " a gagné la partie ! ");
+    public void reactToWin(int id) {
+        label.setText(" Joueur " + id + " a gagné la partie ! ");
         // Affichage de la fenêtre
         repaint();
         setVisible(true);
