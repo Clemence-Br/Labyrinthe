@@ -6,7 +6,7 @@ Assurez-vous d'installer la version 23.0.1 de Java.
 
 1. Clonez le projet depuis le dépôt git : `git clone https://git.unistra.fr/wanner-boucher/a31-labyrinthe.git`
 2. Placez-vous dans le dossier **labyrinthe/src/**
-3. Compilez le fichier Main.java avec javac : `javac Main.java`
+3. Compilez le fichier Main.java avec javac : `javac Main.java model/*.java controller/*.java view/*.java`
 4. Exécutez le programme avec java : `java Main`
 
 ### Avec IDE
