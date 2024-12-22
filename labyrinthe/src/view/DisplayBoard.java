@@ -8,6 +8,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 
 public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserver, TileObserver {
@@ -221,7 +222,7 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
         if ( goal != null){ //Si un goal se trouve sur cette tuile
             String goalPath = "img/imgGoals/" + goal.toString().toLowerCase() + ".png"; //on recupere son image
             try{
-                image = ImageHelper.merge(path, goalPath); //on la merge avec l'image actuelle de la tuile
+                image = merge(path, goalPath); //on la merge avec l'image actuelle de la tuile
                 image = image.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
 
             }
@@ -270,6 +271,27 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
             Direction finalDirection = direction;
             btn.addActionListener(actionEvent  -> _controller.moveLine(finalIndex, finalDirection));
         }
+    }
+
+    /**
+     *  Generate a new image from a background image and a foreground image
+     *
+     * @param backgroundPath is the path of the background image
+     * @param foregroundPaths is the list of path of the other images
+     * @return an image combining the foreground image over the background image
+     */
+    public static BufferedImage merge(String backgroundPath, String... foregroundPaths ) throws IOException {
+        BufferedImage image1 = ImageIO.read(new File(backgroundPath));
+        BufferedImage mergedImage = new BufferedImage( image1.getWidth(), image1.getHeight(), BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g2d = mergedImage.createGraphics();
+        g2d.drawImage(image1, 0, 0, null);
+        g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER));
+        for ( String path : foregroundPaths ) {
+            BufferedImage image2 = ImageIO.read(new File(path));
+            g2d.drawImage(image2, 0, 0, null);
+        }
+        g2d.dispose();
+        return mergedImage;
     }
 
     /**
