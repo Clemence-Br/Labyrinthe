@@ -10,7 +10,7 @@ public class DisplayControls extends JFrame implements GameObserver {
     private JPanel _mainPanel;
     private JLabel currentPlayer;
     BoardGameController _controller;
-    public DisplayControls(BoardGameController controller, BoardGame board){
+    public DisplayControls(BoardGameController controller){
         _controller = controller;
 
         //Initialisation des composants

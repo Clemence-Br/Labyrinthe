@@ -60,7 +60,7 @@ public class BoardGameController {
         return null;
     }
 
-    public  int getNbGoalsDone(int index){
+    public int getNbGoalsDone(int index){
         if (index >= 0 && index < 4) {
             return _game.getPlayerNbGoalsDone(index);
         }
@@ -68,7 +68,7 @@ public class BoardGameController {
     }
 
     public int getCurrentPlayerNum(){
-        return  _game.getcurrentPlayerIndex() + 1;
+        return  _game.getCurrentPlayerIndex() + 1;
     }
 
     public BoardGame getBoardGame(){

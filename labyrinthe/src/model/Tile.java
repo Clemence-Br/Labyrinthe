@@ -52,13 +52,6 @@ public class Tile {
     }
 
     /**
-     * @return les inputs de la tuile
-     */
-    boolean[] getInputs(){
-        return _inputs;
-    }
-
-    /**
      * @return le type Type de tuile
      */
     public Type getType() {
@@ -127,7 +120,7 @@ public class Tile {
     /**
      * Choisit une direction aléatoire
      */
-     private Direction getRandomDirection() {
+     private static Direction getRandomDirection() {
         Random rand = new Random();
 
         ArrayList<Direction> validDirections = new ArrayList<>();

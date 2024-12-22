@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public class Player {
-    public int _id; //l'identifiant du joueur pour les reconnaitre et différencier
+    private int _id; //l'identifiant du joueur pour les reconnaitre et différencier
     private int[] _position; //coordonnees (x,y) sur le plateau
     private ArrayList<Goal> _goals; //La liste des objectifs que le joueur doit récupérer
     private ArrayList<Goal> _goalsDone; //La liste des objectifs que le joueur a récupéré

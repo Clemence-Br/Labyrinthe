@@ -175,7 +175,7 @@ public class BoardGame {
         }
     }
 
-    /************************** Méthodes provisoires pour tester le plateau *********************/
+    /************************** Méthodes provisoires pour tester le plateau dans le terminal*********************/
     /**
      * Affiche le plateau en console avec des caractères représentant les tuiles
      */

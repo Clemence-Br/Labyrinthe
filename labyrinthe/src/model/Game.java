@@ -45,7 +45,7 @@ public class Game {
     /**
      * @return l'index du joueur dont c'est le tour dans la liste des joueurs
      */
-    public int getcurrentPlayerIndex(){
+    public int getCurrentPlayerIndex(){
         return _currentPlayer;
     }
 
@@ -104,6 +104,15 @@ public class Game {
      */
     public Direction getLastMoveDirection(){
         return _lastMoveDirection;
+    }
+
+    /**
+     * recupere le goal d'une certaine tuile
+     * @param tile la tuile pour laquelle on veut l'obtenir
+     * @return Goal le goal de la tuille, peut etre null
+     */
+    public Goal getTileGoal(Tile tile){
+        return tile.getGoal();
     }
 
     /**
@@ -172,15 +181,6 @@ public class Game {
         _currentPlayer = (_currentPlayer + 1)%4; //on prends le joueur suivant
         _tilePlaced = false; //on reinitialise le tour
         notifyNextPlayerTurn();
-    }
-
-    /**
-     * recupere le goal d'une certaine tuile
-     * @param tile la tuile pour laquelle on veut l'obtenir
-     * @return Goal le goal de la tuille, peut etre null
-     */
-    public Goal getTileGoal(Tile tile){
-        return tile.getGoal();
     }
 
     /**

@@ -13,15 +13,14 @@ package model {
             -_inputs : boolean[4]
 
             ~ <<Create>> Tile(inputs : boolean[])
-            ~ <<Create>> Tile(inputs : boolean[], orientation : Integer)
-            ~ getGoal():Goal
+            ~ <<Create>> Tile(inputs : boolean[], orientation : Direction)
+            + getGoal():Goal
             ~ setGoal(goal : Goal)
-            ~ getInputs(): boolean[]
             + getType(): Type
             + getOrientation(): Direction
             ~ rotate()
             - {static} getRandomDirection(): Direction
-            ~ getInputOnSide(direction : Direction): boolean
+            ~ doesPathCrossSide(direction : Direction): boolean
             + addTileObserver(observer : TileObserver)
             - notifyRotate()
     }
@@ -31,8 +30,8 @@ package model {
             ~ createTileStraight() : Tile
             ~ createTileAngle() : Tile
             ~ createTileT() : Tile
-            ~ createTileAngle(orientation : Integer) : Tile
-            ~ createTileT(orientation : Integer) : Tile
+            ~ createTileAngle(orientation : Direction) : Tile
+            ~ createTileT(orientation : Direction) : Tile
     }
 
     class BoardGame{
@@ -40,47 +39,55 @@ package model {
         - makeAllTiles()
         - addFixedTiles(tiles : Tile[*]): Tile[*]
         + getTileAt(coord Integer[2]) : Tile
+        + getOutTile() : Tile
         ~ rotateOutTile()
         ~ moveLine(index : Integer, direction : Direction)
         - placeTilesInBoard(tiles Tiles[*])
+        + addBoardObserver(observer : BoardObserver)
+        - notifyMoveTiles(index : Integer, direction Direction)
     }
 
     class Game{
-        -_lastTileIndex : Integer
         -_currentPlayer : Integer
+        -_lastTileIndex : Integer
         -_tilePlaced : boolean
 
         + <<Create>> Game()
-        -makeAllPlayers()
         + getBoardGame(): BoardGame
+        + getCurrentPlayerIndex() : Integer
+        -makeAllPlayers()
         + getLastTileIndex(): Integer
         + getPlayerCurrentGoal(indexP : Integer): Goal
         + getPlayerNextGoal(indexP : Integer): Goal
         + getPlayerNbGoalsDone(indexP : Integer)
         + getLastMoveDirection(): Direction
-        + moveLine(index : Integer, direction : Direction)
+        + getTileGoal(tile : Tile) : Goal
         + tileHasBeenPlaced(): boolean
+        + moveLine(index : Integer, direction : Direction)
+        + movePlayerWithLine(index :Integer, direction Direction)
         + nextPlayerTurn()
         + movePlayer(direction : Direction)
-        ~ rotateOutTile()
+        + rotateOutTile()
         + addGameObserver(observer : GameObserver)
         - notifyNextPlayerTurn()
-        - notifyInitDisplay
+        + addAllObservers(dc : DisplayControls, db : DisplayBoard, dp DisplayPlayers, de : DisplayEnd)
     }
 
     class Player{
+       -_id : Integer
        -_position : Integer[2]
 
-       ~ <<Create>> Player(coord : Integer[2], goals : Goal[*])
+       ~ <<Create>> Player(coord : Integer[2], goals : Goal[*], id Integer)
        ~ move(coord : Integer[2])
        ~ nextGoal()
        ~ getCurrentGoal(): Goal
        ~ getPosition(): Integer[2]
        ~ getNbGoalsDone():Integer
        ~ getNextGoal():Goal
-       + addPlayerObserver(observer :  )
+       + addPlayerObserver(observer :  PlayerObserver)
        - notifyMove()
        - notifyNextGoal()
+       - notifyWin()
     }
 
     class PlayerFactory{
@@ -95,15 +102,19 @@ package model {
     interface PlayerObserver{
         +reactToMove(coord : Integer[2])
         +reactToNextGoal(newGoal : Goal)
+        +reactToWin()
     }
 
     interface TileObserver{
-         +reactToRotate(rotation : Integer)
+         +reactToRotate(type : Type, orientation : Direction, goal : Goal)
     }
 
     interface GameObserver{
-        + reactToNextPlayerTurn(nextPlayer : Player)
-        + initComponant(boardGame : BoardGame)
+        + reactToNextPlayerTurn(nextPlayer : Player, outTile Tile)
+    }
+
+    interface BoardObserver{
+            + reactToIsMoved(index : Integer, direction Direction)
     }
 
     enum Goal{
@@ -137,28 +148,77 @@ package controller {
         + movePlayer(direction : Direction)
         + endTurn()
         + getNextGoal(index : Integer): Goal
+        + getTileGoal(tile : Tile): Goal
         + getCurrentGoal(index : Integer): Goal
         + getNbGoalsDone(index : Integer): Integer
+        + getCurrentPlayerNum(): Integer
+        + getBoardGame(): BoardGame
+        + getOutTile(): Tile
+        + getTileAt(coord : Integer[2]): Tile
+        + getType(tile : Tile): Type
+        + getDirection(tile : Tile): Direction
+        + getGoal(tile : Tile): Goal
     }
 }
 
 package view {
-    class DisplayBoard implements model.TileObserver, model.PlayerObserver, model.GameObserver {
-        - mainPanel : JPanel
-        - _tilesLabel : JLabel[*]
+    class DisplayBoard extends JFrame implements model.PlayerObserver, model.BoardObserver, model.TileObserver {
+        -mainPanel : JPanel
+        -_tilesLabel : JLabel[][]
+        -_arrowBtn : JButton[*]
+        -{static} _controller : BoardGameController
+        -{static} _imgHelp : ImageHelper
+        -_outTile : JLabel
+        -_rotate : JButton
 
-        + <<create>> DisplayBoard(controller : BoardGameController, dp DisplayPlayer)
-        + initComponant(board : BoardGame) {redefines}
-        - fillgrid(grid : JPanel, board : BoardGame)
+        + <<create>> DisplayBoard(controller : BoardGameController)
+        + getMainPanel(): JPanel
+        - fillgrid(grid JPanel)
         - isBorder(row : Integer, col : Integer): Boolean
         - isCenter(row : Integer, col : Integer): Boolean
         - arrowImg(row : Integer, col : Integer): ImageIcon
-        - imgFromTile(tile : Tile): ImageIcon
-        + reactToMove(coord : Integer[2])
-        + reactToIsMoved(coord : Integer[2])
-        + reactToNextGoal(newGoal : Goal)
-        + reactToRotate(rotation : int)
-        + reactToNextPlayerTurn(nextPlayer : Player)
+        {static}imgFromTile(type : Type, direction : Direction, goal : Goal): ImageIcon
+        - arrowClick()
+        +{static}mergeImage(baseImage : BufferedImage, mergeImagePath : String): BufferedImage
+        +{static}iconToImage(icon : Icon): BufferedImage
+        + reactToIsMoved(index : Integer, direction : Direction)
+        + reactToRotate(type : Type, direction : Direction, goal : Goal)
+        + reactToMove(lastCoord : Integer[2], coord : Integer[2], id : Integer)
+        + reactToNextGoal(newGoal : Goal, nbGoalsLeft : Integer, nbGoalsDone : Integer)
+        + reactToWin()
+    }
+
+    class DisplayControls extends JFrame implements model.GameObserver {
+        -_mainPanel : JPanel
+        -_currentPlayer : JLabel
+        _controller : BoardGameController
+
+        + <<create>> DisplayControls(controller : BoardGameController)
+        + getMainPanel(): JPanel
+        + reactToNextPlayerTurn(nextPLayer : Player, outTile : Tile)
+    }
+
+    class DisplayEnd extends JFrame implements model.PlayerObserver {
+        _label : JLabel
+        -_controller : BoardGameController
+
+        + <<create>> DisplayEnd(controller : BoardGameController)
+        + reactToMove(lastCoord : Integer[2], coord : Integer[2], id : Integer)
+        + reactToNextGoal(newGoal : Goal, nbGoalsLeft : Integer, nbGoalsDone : Integer)
+        + reactToWin()
+    }
+
+    class DisplayEnd extends JFrame {
+        -_mainPanel : JPanel
+        -pPlayers : JPanel
+        -pBoard : JPanel
+        -pControls : JPanel
+        -_controller : BoardGameController
+        -_dPlayers : DisplayPlayers
+        -_dBoard : DisplayBoard
+        -_dControls : DisplayControls
+
+        + <<create>> DisplayGame(controller : BoardGameController, players : DisplayPlayers, board : DisplayBoard, controls : DisplayControls)
     }
 
     class DisplayPlayer implements model.PlayerObserver{
@@ -199,7 +259,7 @@ TileFactory ..> Tile : uses
 
 BoardGame "1" *---> "1\n[49]\n -_tiles\t" Tile : owns >
 BoardGame "1" *---> "1\n -_outTile\t" Tile : owns >
-BoardGame "1" *---> "*\n -_dispoCoord\t" Tile : owns >
+BoardGame "*" *---> "*\n -_observers\t" BoardObserver : notify >
 BoardGame ..> Direction : uses
 BoardGame ..> TileFactory : uses
 
@@ -216,8 +276,10 @@ Player ..> Direction : uses
 Game "1" *---> "4\n -_players\t" Player : owns >
 Game "1" *---> "1\n -_boardGame\t" BoardGame : owns >
 Game "1" o---> "1\n -_lastMoveDirection\t" Direction : owns >
-Game "*" *---> "*\n -m_observers\t" GameObserver : notify >
+Game "*" *---> "*\n -_observers\t" GameObserver : notify >
 Game ..> PlayerFactory : uses
+Game ..> Goal : return
+Game ..> Direction : return
 
 BoardGameController "1" o---> "1\n -_game\n\t" Game : owns >
 BoardGameController ..> Goal : uses
