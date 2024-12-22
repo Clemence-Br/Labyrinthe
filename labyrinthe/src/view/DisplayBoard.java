@@ -30,6 +30,9 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
         JPanel grid = new JPanel(new GridLayout(9, 9, 2, 2));
         fillGrid(grid);
 
+        //ajout des joueurs sur le plateau
+        placePlayersOnStart();
+
         // Event
         arrowClick();
         _rotate.addActionListener(actionEvent -> _controller.rotate());
@@ -63,6 +66,7 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
         gbc.fill = GridBagConstraints.HORIZONTAL; // Étire horizontalement
         gbc.anchor = GridBagConstraints.SOUTH; // Positionne vers le haut
         mainPanel.add(outPanel, gbc);
+
     }
 
     /**
@@ -107,6 +111,38 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
         }
         Tile tile = _controller.getOutTile();
         _outTileLabel.setIcon(imgFromTile(tile.getType(), tile.getOrientation(), tile.getGoal()));
+    }
+
+    private void placePlayersOnStart(){
+        //placement du joueur bleu (top left)
+        String bluePawnPath = "img/imgPawn/blue.png";
+        BufferedImage backgroundImg = iconToImage(_tilesLabel[0][0].getIcon());
+        Image image = mergeImage(backgroundImg,bluePawnPath);
+        image = image.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
+        _tilesLabel[0][0].setIcon(new ImageIcon(image));
+
+        //placement du joueur vert (top right)
+        String greenPawnPath = "img/imgPawn/green.png";
+        backgroundImg = iconToImage(_tilesLabel[0][6].getIcon());
+        image = mergeImage(backgroundImg,greenPawnPath);
+        image = image.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
+        _tilesLabel[0][6].setIcon(new ImageIcon(image));
+
+        //placement du joueur jaune (down left)
+        String yellowPawnPath = "img/imgPawn/yellow.png";
+        backgroundImg = iconToImage(_tilesLabel[6][0].getIcon());
+        image = mergeImage(backgroundImg,yellowPawnPath);
+        image = image.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
+        _tilesLabel[6][0].setIcon(new ImageIcon(image));
+
+        //placement du joueur rouge (down right)
+        String redPawnPath = "img/imgPawn/red.png";
+        backgroundImg = iconToImage(_tilesLabel[6][6].getIcon());
+        image = mergeImage(backgroundImg,redPawnPath);
+        image = image.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
+        _tilesLabel[6][6].setIcon(new ImageIcon(image));
+
+        repaint();
     }
 
     /**
@@ -340,13 +376,12 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
     @Override
     public void reactToMove(int[] lastcoord, int[] coord, int id) {
         //On ajoute le personnage a sa nouvelle position
-        String pawnPath;
-        switch (id){
-            case 1: pawnPath = "img/imgPawn/blue.png"; break;
-            case 2: pawnPath = "img/imgPawn/green.png"; break;
-            case 3: pawnPath = "img/imgPawn/yellow.png"; break;
-            default: pawnPath = "img/imgPawn/red.png"; break;
-        }
+        String pawnPath = switch (id) {
+            case 1 -> "img/imgPawn/blue.png";
+            case 2 -> "img/imgPawn/green.png";
+            case 3 -> "img/imgPawn/yellow.png";
+            default -> "img/imgPawn/red.png";
+        };
         BufferedImage backgroundImg = iconToImage(_tilesLabel[coord[0]][coord[1]].getIcon());
         Image image = mergeImage(backgroundImg,pawnPath);
         image = image.getScaledInstance(100, 100, Image.SCALE_SMOOTH);

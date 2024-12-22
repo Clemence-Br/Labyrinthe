@@ -10,6 +10,10 @@ import java.awt.*;
 public class DisplayEnd extends JFrame implements PlayerObserver {
     JLabel label;
 
+    /**
+     * cree l'ecran de fin du jeu
+     * @param controller le controlleur du jeu
+     */
     public DisplayEnd(GameController controller){
         super("Game Over");
         setSize(600, 300);
@@ -40,6 +44,10 @@ public class DisplayEnd extends JFrame implements PlayerObserver {
         //Rien à faire
     }
 
+    /**
+     * rends visible l'ecran de fin quand un joueur gagne
+     * @param id l'identifiant du gagnant
+     */
     @Override
     public void reactToWin(int id) {
         label.setText(" Joueur " + id + " a gagné la partie ! ");
