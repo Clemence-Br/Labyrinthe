@@ -207,7 +207,7 @@ package view {
         + <<create>> DisplayGame(players : DisplayPlayers, board : DisplayBoard, controls : DisplayControls)
     }
 
-    class DisplayPlayer implements model.PlayerObserver{
+    class DisplayPlayers implements model.PlayerObserver{
         ~ mainPanel : JPanel
         - p1 : JPanel
         - p2 : JPanel
@@ -230,7 +230,7 @@ package view {
         - nbLeftGoals3 : JLabel
         - nbLeftGoals4 : JLabel
 
-        + <<create>> DisplayPlayer(controller : BoardGameController)
+        + <<create>> DisplayPlayers(controller : BoardGameController)
         + reactToMove(coord : Integer[2]) {redefines}
         + reactToNextGoal(newGoal : Goal) {redefines}
     }
@@ -273,16 +273,22 @@ GameController ..> Direction : uses
 
 DisplayBoard "1" o---> "1\n  - {static} _controller\t" GameController : owns >
 
-DisplayPlayer "1" o---> "1\n -_controller\t" GameController : owns >
+DisplayPlayers "1" o---> "1\n -_controller\t" GameController : owns >
 
 DisplayEnd ..> GameController : owns >
 
-DisplayGame ..> DisplayPlayer : owns >
+DisplayGame ..> DisplayPlayers : owns >
 DisplayGame ..> DisplayBoard: owns >
 DisplayGame ..> DisplayControls : owns >
 
-Main ..> GameController : > <<create>>
-Main ..> view : > <<uses>>
+Main ..> Game : > <<creates>>
+Main ..> GameController : > <<creates>>
+Main ..> DisplayControls : > <<creates>>
+Main ..> DisplayBoard : > <<creates>>
+Main ..> DisplayPlayers : > <<creates>>
+Main ..> DisplayGame : > <<creates>>
+Main ..> DisplayEnd : > <<creates>>
+
 Main ..> Game : > <<uses>>
 
 
