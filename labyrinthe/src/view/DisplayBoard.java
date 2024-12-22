@@ -1,6 +1,6 @@
 package view;
 
-import controller.BoardGameController;
+import controller.GameController;
 import model.*;
 
 import javax.imageio.ImageIO;
@@ -14,10 +14,10 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
     private final JPanel mainPanel;
     private final JLabel[][] _tilesLabel;
     private final ArrayList<JButton> _arrowBtn;
-    private static BoardGameController _controller;
+    private static GameController _controller;
     private final JLabel _outTileLabel;
 
-    public DisplayBoard(BoardGameController controller){
+    public DisplayBoard(GameController controller){
         // Instanciation
         _controller = controller;
         _tilesLabel = new JLabel[7][7];
@@ -321,6 +321,12 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
         mainPanel.repaint();
     }
 
+    /**
+     * rafraichit l'image de la tuile qui est tournée
+     * @param type son type
+     * @param direction la direction dans laquelle elle est orientee
+     * @param goal l'objectif se trouvant sur cette tuile
+     */
     @Override
     public void reactToRotate(model.Type type, Direction direction, Goal goal) {
         _outTileLabel.setIcon(imgFromTile(type, direction, goal));
@@ -334,7 +340,6 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
     @Override
     public void reactToMove(int[] lastcoord, int[] coord, int id) {
         //On ajoute le personnage a sa nouvelle position
-        System.out.println(coord[0]+" "+coord[1]);
         String pawnPath;
         switch (id){
             case 1: pawnPath = "img/imgPawn/blue.png"; break;
@@ -360,7 +365,8 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
     }
 
     /**
-     * si un joueur gagne on retire le plateau pour que le jeu s'arrete
+     *  si un joueur gagne on retire le plateau pour que le jeu s'arrete
+     * @param id le numéro identifiant le joueur
      */
     @Override
     public void reactToWin(int id) {

@@ -1,7 +1,5 @@
 package view;
 
-import controller.BoardGameController;
-
 import javax.swing.*;
 import java.awt.*;
 
@@ -36,9 +34,9 @@ public class DisplayGame extends JFrame {
 // Configuration de pBoard (moitié gauche)
         gbc.gridx = 0;
         gbc.gridy = 0;
-        gbc.gridwidth = 1;             // Une seule colonne (moitié gauche)
+        gbc.gridwidth = 1;
         gbc.gridheight = 4;
-        gbc.weightx = 0.5;             // Poids horizontal à exactement 0.5
+        gbc.weightx = 0.5;
         gbc.weighty = 1.0;
         gbc.fill = GridBagConstraints.BOTH;
         mainPanel.add(pBoard, gbc);
@@ -48,7 +46,7 @@ public class DisplayGame extends JFrame {
         gbc.gridy = 0;
         gbc.gridwidth = 1;
         gbc.gridheight = 2;
-        gbc.weightx = 0.5;             // Poids horizontal à exactement 0.5
+        gbc.weightx = 0.5;
         gbc.weighty = 0.6;
         gbc.fill = GridBagConstraints.BOTH;
         mainPanel.add(pPlayers, gbc);
@@ -58,7 +56,7 @@ public class DisplayGame extends JFrame {
         gbc.gridy = 2;
         gbc.gridwidth = 1;
         gbc.gridheight = 2;
-        gbc.weightx = 0.5;             // Poids horizontal égal pour garantir l'équilibre
+        gbc.weightx = 0.5;
         gbc.weighty = 0.4;
         gbc.fill = GridBagConstraints.BOTH;
         mainPanel.add(pControls, gbc);

@@ -1,25 +1,26 @@
 package view;
 
-import controller.BoardGameController;
+import controller.GameController;
 import model.*;
 
 import javax.swing.*;
 import java.awt.*;
 
 public class DisplayControls extends JFrame implements GameObserver {
-    private JPanel _mainPanel;
-    private JLabel currentPlayer;
-    BoardGameController _controller;
-    public DisplayControls(BoardGameController controller){
+    private JPanel _mainPanel; //le panel principal dans lequel sont tous les composants
+    private JLabel currentPlayer; //Donne le joueur dont c'est le tour
+    GameController _controller;
+
+    public DisplayControls(GameController controller){
         _controller = controller;
 
         //Initialisation des composants
         // Panel de controle (tuile supplémentaire + rotation tuile + touches déplacement)
         _mainPanel = new JPanel(new GridBagLayout());
 
-        currentPlayer = new JLabel("Tour de : Joueur " + _controller.getCurrentPlayerNum(), SwingConstants.CENTER);
+        currentPlayer = new JLabel("Tour de : Joueur " + _controller.getCurrentPlayerId(), SwingConstants.CENTER);
 
-        JButton rotate,left,up,right,down,endTurn;
+        JButton left,up,right,down,endTurn;
         left = new JButton("<");
         up = new JButton("^");
         right = new JButton(">");
@@ -93,37 +94,41 @@ public class DisplayControls extends JFrame implements GameObserver {
         _mainPanel.add(endTurn, gbc);
 
 
-        left.addActionListener(actionEvent -> {
-            System.out.println("fleche vers la gauche");
-            controller.movePlayer(Direction.LEFT);
-        });
-        right.addActionListener(actionEvent -> {
-            System.out.println("fleche vers la droite");
-            controller.movePlayer(Direction.RIGHT);
-        });
-        up.addActionListener(actionEvent -> {
-            System.out.println("fleche qui monte");
-            controller.movePlayer(Direction.TOP);
-        });
-        down.addActionListener(actionEvent -> {
-            System.out.println("fleche qui descend");
-            controller.movePlayer(Direction.BOTTOM);
-        });
+        /*
+            left.addActionListener(actionEvent -> {
+                controller.movePlayer(Direction.LEFT);
+            });
+            right.addActionListener(actionEvent -> {
+                controller.movePlayer(Direction.RIGHT);
+            });
+            up.addActionListener(actionEvent -> {
+                controller.movePlayer(Direction.TOP);
+            });
+            down.addActionListener(actionEvent -> {
+                controller.movePlayer(Direction.BOTTOM);
+            });
 
+         */
 
-        endTurn.addActionListener(actionEvent -> {
-            System.out.println("bouton endturn");
-            controller.endTurn();
-        });
+            endTurn.addActionListener(actionEvent -> {
+                controller.endTurn();
+            });
     }
+
+    /**
+     * @return le panel principal contenant les autres composants
+     */
     public JPanel getMainPanel(){
         return _mainPanel;
     }
 
+    /**
+     * Met a jour le label insiquant le joueur dont c'est le tour
+     * @param nextPlayer le prochain joueur
+     */
     @Override
-    public void reactToNextPlayerTurn(Player nextPlayer, Tile outTile) {
-        currentPlayer.setText("Tour de : Joueur " + _controller.getCurrentPlayerNum());
-        //METTRE A JOUR L'IMAGE D'_outTile
+    public void reactToNextPlayerTurn(Player nextPlayer) {
+        currentPlayer.setText("Tour de : Joueur " + _controller.getCurrentPlayerId());
         repaint();
     }
 }

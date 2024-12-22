@@ -54,14 +54,12 @@ package model {
 
         + <<Create>> Game()
         + getBoardGame(): BoardGame
-        + getCurrentPlayerIndex() : Integer
+        + getCurrentPlayerId() : Integer
         -makeAllPlayers()
         + getLastTileIndex(): Integer
         + getPlayerCurrentGoal(indexP : Integer): Goal
-        + getPlayerNextGoal(indexP : Integer): Goal
         + getPlayerNbGoalsDone(indexP : Integer)
         + getLastMoveDirection(): Direction
-        + getTileGoal(tile : Tile) : Goal
         + tileHasBeenPlaced(): boolean
         + moveLine(index : Integer, direction : Direction)
         + movePlayerWithLine(index :Integer, direction Direction)
@@ -81,6 +79,7 @@ package model {
        ~ move(coord : Integer[2])
        ~ nextGoal()
        ~ getCurrentGoal(): Goal
+       ~ getId(): int
        ~ getPosition(): Integer[2]
        ~ getNbGoalsDone():Integer
        ~ getNextGoal():Goal
@@ -110,7 +109,7 @@ package model {
     }
 
     interface GameObserver{
-        + reactToNextPlayerTurn(nextPlayer : Player, outTile Tile)
+        + reactToNextPlayerTurn(nextPlayer : Player)
     }
 
     interface BoardObserver{
@@ -141,17 +140,15 @@ package model {
 }
 
 package controller {
-    class BoardGameController{
-        + <<Create>> BoardGameController(game : Game)
+    class GameController{
+        + <<Create>> GameController(game : Game)
         + moveLine(index : Integer, direction : Direction)
         + rotate()
         + movePlayer(direction : Direction)
         + endTurn()
-        + getNextGoal(index : Integer): Goal
-        + getTileGoal(tile : Tile): Goal
         + getCurrentGoal(index : Integer): Goal
         + getNbGoalsDone(index : Integer): Integer
-        + getCurrentPlayerNum(): Integer
+        + getCurrentPlayerId(): Integer
         + getBoardGame(): BoardGame
         + getOutTile(): Tile
         + getTileAt(coord : Integer[2]): Tile
@@ -189,11 +186,11 @@ package view {
     class DisplayControls implements model.GameObserver {
         -_mainPanel : JPanel
         -_currentPlayer : JLabel
-        _controller : BoardGameController
+        _controller : GameController
 
         + <<create>> DisplayControls(controller : BoardGameController)
         + getMainPanel(): JPanel
-        + reactToNextPlayerTurn(nextPLayer : Player, outTile : Tile)
+        + reactToNextPlayerTurn(nextPLayer : Player)
     }
 
     class DisplayEnd implements model.PlayerObserver {
@@ -202,7 +199,7 @@ package view {
         + <<create>> DisplayEnd(controller : BoardGameController)
         + reactToMove(lastCoord : Integer[2], coord : Integer[2], id : Integer)
         + reactToNextGoal(newGoal : Goal, nbGoalsLeft : Integer, nbGoalsDone : Integer)
-        + reactToWin()
+        + reactToWin(int id)
     }
 
     class DisplayGame {
@@ -269,21 +266,21 @@ Game ..> PlayerFactory : uses
 Game ..> Goal : return
 Game ..> Direction : return
 
-BoardGameController "1" o---> "1\n -_game\n\t" Game : owns >
-BoardGameController ..> Goal : uses
-BoardGameController ..> Direction : uses
+GameController "1" o---> "1\n -_game\n\t" Game : owns >
+GameController ..> Goal : uses
+GameController ..> Direction : uses
 
-DisplayBoard "1" o---> "1\n  - {static} _controller\t" BoardGameController : owns >
+DisplayBoard "1" o---> "1\n  - {static} _controller\t" GameController : owns >
 
-DisplayPlayer "1" o---> "1\n -_controller\t" BoardGameController : owns >
+DisplayPlayer "1" o---> "1\n -_controller\t" GameController : owns >
 
-DisplayEnd ..> BoardGameController : owns >
+DisplayEnd ..> GameController : owns >
 
 DisplayGame ..> DisplayPlayer : owns >
 DisplayGame ..> DisplayBoard: owns >
 DisplayGame ..> DisplayControls : owns >
 
-Main ..> BoardGameController : > <<create>>
+Main ..> GameController : > <<create>>
 Main ..> view : > <<uses>>
 Main ..> Game : > <<uses>>
 

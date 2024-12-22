@@ -134,7 +134,6 @@ public class Tile {
      * @return true si un chemin traverse se cote, false sinon
      */
      boolean doesPathCrossSide(Direction direction){
-         System.out.println(_inputs[0]+";"+_inputs[1]+";"+_inputs[2]+";"+_inputs[3]);
         return switch (direction) {
             case TOP -> _inputs[Direction.TOP.ordinal()];
             case RIGHT -> _inputs[Direction.RIGHT.ordinal()];

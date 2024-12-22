@@ -1,6 +1,6 @@
 package view;
 
-import controller.BoardGameController;
+import controller.GameController;
 import model.Goal;
 import model.PlayerObserver;
 
@@ -8,13 +8,13 @@ import javax.swing.*;
 import java.awt.*;
 
 public class DisplayPlayers extends JFrame implements PlayerObserver{
-    private final BoardGameController _controller;
+    private final GameController _controller;
     JPanel mainPanel;
     private final JLabel currentObj1, currentObj2, currentObj3, currentObj4;
     private final JLabel nbGoalsDone1, nbGoalsDone2, nbGoalsDone3, nbGoalsDone4;
     private final JLabel nbLeftGoals1, nbLeftGoals2, nbLeftGoals3, nbLeftGoals4;
 
-    public DisplayPlayers(BoardGameController controller){
+    public DisplayPlayers(GameController controller){
 
         _controller = controller;
 
@@ -97,6 +97,9 @@ public class DisplayPlayers extends JFrame implements PlayerObserver{
         p4.add(nbLeftGoals4);
     }
 
+    /**
+     * @return le panel principal contenant tous les composants
+     */
     public JPanel getMainPanel(){
         return mainPanel;
     }
@@ -106,9 +109,15 @@ public class DisplayPlayers extends JFrame implements PlayerObserver{
         //Rien a faire
     }
 
+    /**
+     * met à jour les informations affichées lorsqu'un joueur passe à son objectif suivant
+     * @param newGoal son nouvel objectif
+     * @param nbGoalsLeft le nombre d'objectifs qu'il lui reste
+     * @param nbGoalsDone le nombre d'objecctifs qu'il a validés
+     */
     @Override
     public void reactToNextGoal(Goal newGoal, int nbGoalsLeft, int nbGoalsDone) {
-         int playerIndex = _controller.getCurrentPlayerNum();
+         int playerIndex = _controller.getCurrentPlayerId();
 
         switch (playerIndex) {
             case 1 -> {

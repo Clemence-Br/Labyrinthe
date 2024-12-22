@@ -32,9 +32,6 @@ public class Player {
          int[] lastCoord = _position.clone();
         _position[0] = coord[0];
         _position[1] = coord[1];
-         System.out.println("last coord:"+lastCoord[0]+";"+lastCoord[1]);
-         System.out.println("param coord:"+coord[0]+";"+coord[1]);
-         System.out.println("nouv coord:"+_position[0]+";"+_position[1]);
 
          notifyMove(lastCoord);
     }
@@ -59,6 +56,13 @@ public class Player {
             return _goals.get(0);
         notifyWin();
         return null;
+    }
+
+    /**
+      * @return l'identifiant de ce joueur
+     */
+    int getId(){
+         return _id;
     }
 
     /**

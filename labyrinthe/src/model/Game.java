@@ -9,7 +9,7 @@ import java.util.ArrayList;
 
 public class Game {
     private ArrayList<Player> _players; //La liste de tous les joueurs
-    private BoardGame _boardGame; //Le plateau du jeu
+    private final BoardGame _boardGame; //Le plateau du jeu
     private int _currentPlayer; //Index du joueur du tour courant
     private int _lastTileIndex; //colone ou ligne du dernier mouvement qui a été joué
     private Direction _lastMoveDirection; //Direction du dernier mouvement qui a été fait
@@ -43,10 +43,10 @@ public class Game {
     }
 
     /**
-     * @return l'index du joueur dont c'est le tour dans la liste des joueurs
+     * @return l'identifiant du joueur dont c'est le tour dans la liste des joueurs
      */
-    public int getCurrentPlayerIndex(){
-        return _currentPlayer;
+    public int getCurrentPlayerId(){
+        return _players.get(_currentPlayer).getId();
     }
 
     /**
@@ -82,15 +82,6 @@ public class Game {
     }
 
     /**
-     * recupere le prochain goal du joueur d'index indexP dans la liste des joueurs
-     * @param indexP l'index du joueur (compris entre 0 et 3) dans la liste de joueuers _players
-     * @return Goal le prochain objectif de ce joueur
-     */
-    public Goal getPlayerNextGoal(int indexP) {
-        return _players.get(indexP).getNextGoal();
-    }
-
-    /**
      * recupere le nombre de goal validés par le joueur d'index indexP dans la liste des joueurs
      * @param indexP l'index du joueur (compris entre 0 et 3) dans la liste de joueuers _players
      * @return le nombre d'objectifs que ce joueur a deja validé
@@ -104,15 +95,6 @@ public class Game {
      */
     public Direction getLastMoveDirection(){
         return _lastMoveDirection;
-    }
-
-    /**
-     * recupere le goal d'une certaine tuile
-     * @param tile la tuile pour laquelle on veut l'obtenir
-     * @return Goal le goal de la tuille, peut etre null
-     */
-    public Goal getTileGoal(Tile tile){
-        return tile.getGoal();
     }
 
     /**
@@ -171,6 +153,7 @@ public class Game {
     }
 
     /**
+     * verifie si le joueur avait atteint son objectif,
      * passe au tour du joueur suivant et fait les mises à jour nécéssaires
      */
     public void nextPlayerTurn(){
@@ -185,50 +168,40 @@ public class Game {
 
     /**
      * deplace le joueur d'une case dans une direction
-     * @param direction la direction de laquelle le joueur vient
+     * @param direction la direction de laquelle va le joueur
      */
     public void movePlayer(Direction direction) {
         //on recupere la tuile sur laquell on est
         Tile current = _boardGame.getTileAt(_players.get(_currentPlayer).getPosition());
         //On cherche les coordonees de la case ou le joueur veut se rendre
         int[] nextCoord = new int[2];
-        nextCoord[0] = _players.get(_currentPlayer).getPosition()[0];
+        nextCoord[0] = _players.get(_currentPlayer).getPosition()[0]; //on les initialise
         nextCoord[1] = _players.get(_currentPlayer).getPosition()[1];
-        Direction otherDirection ;
+        Direction otherDirection;
         switch (direction) {
-            case TOP -> {
-                System.out.println("On monte");
+            case TOP -> { //vers le haut
                 nextCoord[0] = (nextCoord[0]+6)%7 ;
-                otherDirection = Direction.BOTTOM;
+                otherDirection = Direction.BOTTOM ;
             }
-            case LEFT -> {
-                System.out.println("On va vers la  gauche");
-                nextCoord[1] = (nextCoord[1]+6)%7;
-                otherDirection = Direction.RIGHT;
+            case LEFT -> { //vers la gauche
+                nextCoord[1] = (nextCoord[1]+6)%7 ;
+                otherDirection = Direction.RIGHT ;
             }
-            case BOTTOM -> {
-                System.out.println("On descend");
-
-                nextCoord[0] = (nextCoord[0]+1)%7;
-                otherDirection = Direction.TOP;
+            case BOTTOM -> { //vers le bas
+                nextCoord[0] = (nextCoord[0]+1)%7 ;
+                otherDirection = Direction.TOP ;
             }
-            default -> {
-                System.out.println("On va vers la droite");
-
-                nextCoord[1] = (nextCoord[1]+1)%7;
-                otherDirection = Direction.LEFT;
+            default -> { //vers la droite
+                nextCoord[1] = (nextCoord[1]+1)%7 ;
+                otherDirection = Direction.LEFT ;
             }
         }
 
         //On cherche la tuile correspondante
         Tile nextTile = _boardGame.getTileAt(nextCoord);
 
-        System.out.println("current.doesPathCrossSide("+otherDirection+")"+":"+current.doesPathCrossSide(otherDirection));
-        System.out.println("nextTile.doesPathCrossSide("+direction+")"+":"+nextTile.doesPathCrossSide(direction));
-
         //Puis on regarde si un chemin permet de s'y rendre
         if (current.doesPathCrossSide(direction) && nextTile.doesPathCrossSide(otherDirection)) {
-            System.out.println("=> ok");
             _players.get(_currentPlayer).move(nextCoord);
         }
         _boardGame.displayBoard();
@@ -254,7 +227,7 @@ public class Game {
      */
     private void notifyNextPlayerTurn(){
         for (GameObserver observer: _observers) {
-            observer.reactToNextPlayerTurn(_players.get(_currentPlayer), _boardGame.getOutTile());
+            observer.reactToNextPlayerTurn(_players.get(_currentPlayer));
         }
     }
 

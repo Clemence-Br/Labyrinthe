@@ -1,6 +1,6 @@
 package view;
 
-import controller.BoardGameController;
+import controller.GameController;
 import model.Goal;
 import model.PlayerObserver;
 
@@ -10,7 +10,7 @@ import java.awt.*;
 public class DisplayEnd extends JFrame implements PlayerObserver {
     JLabel label;
 
-    public DisplayEnd(BoardGameController controller){
+    public DisplayEnd(GameController controller){
         super("Game Over");
         setSize(600, 300);
         setLocationRelativeTo(null);  // Centre la fenêtre à l'écran
@@ -20,7 +20,7 @@ public class DisplayEnd extends JFrame implements PlayerObserver {
         JPanel mainPanel = new JPanel(new BorderLayout());  // Nouveau panel
 
         // Création du label
-        label = new JLabel(" Joueur " + controller.getCurrentPlayerNum() + " a gagné la partie ! ", JLabel.CENTER); // Label centré
+        label = new JLabel(" Joueur " + controller.getCurrentPlayerId() + " a gagné la partie ! ", JLabel.CENTER); // Label centré
         label.setForeground(Color.GREEN);  // Couleur du texte en bleu
         label.setBackground(Color.GRAY);  // Fond jaune
         label.setOpaque(true);
