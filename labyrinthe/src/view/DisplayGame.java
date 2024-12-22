@@ -6,20 +6,19 @@ import javax.swing.*;
 import java.awt.*;
 
 public class DisplayGame extends JFrame {
-    private JPanel mainPanel;
-    private JPanel pPlayers, pBoard, pControls;
-    private BoardGameController _controller;
-    private DisplayPlayers _dPlayers;
-    private DisplayBoard _dBoard;
-    private DisplayControls _dControls;
-
-    public DisplayGame (BoardGameController controller, DisplayPlayers players, DisplayBoard board, DisplayControls controls){
+    public DisplayGame ( DisplayPlayers players, DisplayBoard board, DisplayControls controls){
         super("Labyrinthe");
         setSize(1800, 1000);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
+        JPanel mainPanel;
+        JPanel pPlayers, pBoard, pControls;
+        DisplayPlayers _dPlayers;
+        DisplayBoard _dBoard;
+        DisplayControls _dControls;
+
+
         // Instanciation
-        _controller = controller;
         _dPlayers = players;
         _dBoard = board;
         _dControls = controls;

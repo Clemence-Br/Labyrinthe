@@ -17,7 +17,6 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
     private static BoardGameController _controller;
     private static ImageHelper _imgHelp;
     private JLabel _outTileLabel;
-    private JButton _rotate;
 
     public DisplayBoard(BoardGameController controller){
         // Instanciation
@@ -27,7 +26,7 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
         mainPanel = new JPanel(new GridBagLayout());
         _imgHelp = new ImageHelper();
         _outTileLabel = new JLabel();
-        _rotate = new JButton("rotate");
+        JButton _rotate = new JButton("rotate");
 
         // Création de la grille 9*9
         JPanel grid = new JPanel(new GridLayout(9, 9, 2, 2));
@@ -68,6 +67,9 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
         mainPanel.add(outPanel, gbc);
     }
 
+    /**
+     * @return le panel principal qui contient tous les composants
+     */
     public JPanel getMainPanel(){
         pack();
         return mainPanel;
@@ -182,10 +184,10 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
                 case LEFT -> "img/imgPaths/T_left.png";
             };
         Image image = null;
-        if ( goal != null){
-            String goalPath = "img/imgGoals/" + goal.toString().toLowerCase() + ".png";
+        if ( goal != null){ //Si un goal se trouve sur cette tuile
+            String goalPath = "img/imgGoals/" + goal.toString().toLowerCase() + ".png"; //on recupere son image
             try{
-                image = _imgHelp.merge(path, goalPath);
+                image = _imgHelp.merge(path, goalPath); //on la merge avec l'image actuelle de la tuile
                 image = image.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
 
             }
@@ -359,6 +361,9 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
         //Rien à faire
     }
 
+    /**
+     * si un joueur gagne on retire le plateau pour que le jeu s'arrete
+     */
     @Override
     public void reactToWin() {
         mainPanel.removeAll(); // Supprime tous les composants

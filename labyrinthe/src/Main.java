@@ -10,20 +10,11 @@ public class Main {
 
         DisplayPlayers dp = new DisplayPlayers(controller);
         DisplayBoard db = new DisplayBoard(controller);
-        DisplayControls dc = new DisplayControls(controller, game.getBoardgame());
-        DisplayGame dg = new DisplayGame(controller,dp,db,dc);
+        DisplayControls dc = new DisplayControls(controller);
+        DisplayGame dg = new DisplayGame(dp,db,dc);
         DisplayEnd de = new DisplayEnd(controller);
 
         game.addAllObservers(dc,db,dp,de);
         game.getBoardgame().displayBoard();
-
-        /*
-        BoardGame board = new BoardGame();
-        // Afficher le plateau
-        board.displayBoard();
-
-        board.moveLine(5, Direction.LEFT);
-
-        board.displayBoard();*/
     }
 }
