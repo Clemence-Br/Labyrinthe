@@ -170,8 +170,8 @@ public class Game {
         //On cherche la tuile correspondante
         Tile nextTile = _boardGame.getTileAt(nextCoord);
 
-        System.out.println("current.doesPathCrossSide("+direction+")"+":"+current.doesPathCrossSide(direction));
-        System.out.println("nextTile.doesPathCrossSide("+otherDirection+")"+":"+nextTile.doesPathCrossSide(otherDirection));
+        System.out.println("current.doesPathCrossSide("+otherDirection+")"+":"+current.doesPathCrossSide(otherDirection));
+        System.out.println("nextTile.doesPathCrossSide("+direction+")"+":"+nextTile.doesPathCrossSide(direction));
 
         //Puis on regarde si un chemin permet de s'y rendre
         if (current.doesPathCrossSide(direction) && nextTile.doesPathCrossSide(otherDirection)) {

@@ -245,7 +245,6 @@ public class DisplayBoard extends JFrame implements PlayerObserver, BoardObserve
      * @return an image combining the foreground image over the background image
      */
     public static BufferedImage mergeImage(BufferedImage baseImage, String mergeImagePath){
-        System.out.println("HELP");
         BufferedImage mergedImage = new BufferedImage(baseImage.getWidth(), baseImage.getHeight(), BufferedImage.TYPE_INT_ARGB);
         BufferedImage mergeImage = null;
         try {mergeImage = ImageIO.read(new File(mergeImagePath));}
