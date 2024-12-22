@@ -16,7 +16,9 @@ public class Game {
     private boolean _tilePlaced; //True si une tuile a deja ete placee durant le tour courant, false sinon
     private ArrayList<GameObserver> _observers;
 
-
+    /**
+     * Cree un jeu Game
+     */
     public Game(){
         //Creation du plateau
         _boardGame = new BoardGame();
@@ -40,6 +42,9 @@ public class Game {
         return _boardGame;
     }
 
+    /**
+     * @return l'index du joueur dont c'est le tour dans la liste des joueurs
+     */
     public int getcurrentPlayerIndex(){
         return _currentPlayer;
     }
@@ -60,28 +65,59 @@ public class Game {
         _players.add(leftDown);
     }
 
+    /**
+     * @return l'index (int compris entre 0 et 6) de la ligne ou colonne de la derniere tuile deplacee
+     */
     public int getLastTileIndex(){
         return _lastTileIndex;
     }
 
+    /**
+     * recupere le goal en cours du joueur d'index indexP dans la liste des joueurs
+     * @param indexP l'index du joueur (compris entre 0 et 3) dans la liste de joueuers _players
+     * @return Goal l'objectif en cours de ce joueur
+     */
     public Goal getPlayerCurrentGoal(int indexP){
         return _players.get(indexP).getCurrentGoal();
     }
+
+    /**
+     * recupere le prochain goal du joueur d'index indexP dans la liste des joueurs
+     * @param indexP l'index du joueur (compris entre 0 et 3) dans la liste de joueuers _players
+     * @return Goal le prochain objectif de ce joueur
+     */
     public Goal getPlayerNextGoal(int indexP) {
         return _players.get(indexP).getNextGoal();
     }
+
+    /**
+     * recupere le nombre de goal validés par le joueur d'index indexP dans la liste des joueurs
+     * @param indexP l'index du joueur (compris entre 0 et 3) dans la liste de joueuers _players
+     * @return le nombre d'objectifs que ce joueur a deja validé
+     */
     public int getPlayerNbGoalsDone(int indexP) {
         return _players.get(indexP).getNbGoalsDone();
     }
 
+    /**
+     * @return la direction du dernier mouvement effectué sur le plateau
+     */
     public Direction getLastMoveDirection(){
         return _lastMoveDirection;
     }
 
+    /**
+     * @return true si le joueur à deja placé sa tuile durant le tour courant, false sinon
+     */
     public boolean tileHasBeenPlaced(){
         return _tilePlaced;
     }
 
+    /**
+     * deplace une rengee de tuiles du plateau
+     * @param index l'index de la ligne ou colonne à déplacer (entre 0 et 6 compris)
+     * @param direction la direction souhaitée du mouvement
+     */
     public void moveLine(int index, Direction direction){
         _boardGame.moveLine(index,direction);
         movePlayerWithLine(index,direction);
@@ -90,28 +126,33 @@ public class Game {
         _tilePlaced = true;
     }
 
+    /**
+     * deplace tous les joueurs qui sont sur une certaine ligne dans une direction
+     * @param index l'index de la ligne ou colonne
+     * @param direction la direction du mouvement
+     */
     private void movePlayerWithLine(int index, Direction direction){
         for (Player p: _players) {
             int[] coord = p.getPosition();
-            if (direction == Direction.LEFT ){
-                if (index == coord[0] ) {
+            if (direction == Direction.LEFT ){ //de gauche à droite
+                if (index == coord[0] ) { //si il se trouve sur la ligne
                     coord[1] = (coord[1] + 1)%7;
                     p.move(coord);
                 }
             }
-            else if (direction == Direction.RIGHT){
+            else if (direction == Direction.RIGHT){ //de droite à gauche
                 if (index == coord[0] ) {
                     coord[1] = (coord[1] + 6)%7;
                     p.move(coord);
                 }
             }
-            else if (direction == Direction.BOTTOM){
+            else if (direction == Direction.BOTTOM){ // de bas en haut
                 if (index == coord[1] ) {
                     coord[0] = (coord[0] + 6)%7;
                     p.move(coord);
                 }
             }
-            else if (direction == Direction.TOP){
+            else if (direction == Direction.TOP){ //d e haut en bas
                 if (index == coord[1] ) {
                     coord[0] = (coord[0] + 1)%7;
                     p.move(coord);
@@ -120,20 +161,32 @@ public class Game {
         }
     }
 
+    /**
+     * passe au tour du joueur suivant et fait les mises à jour nécéssaires
+     */
     public void nextPlayerTurn(){
         //Si l'objectif du joueur correspond à l'objectif sur lequel il se trouve à la fin de son tour, on le met a jour
         if (_boardGame.getTileAt(_players.get(_currentPlayer).getPosition()).getGoal() == _players.get(_currentPlayer).getCurrentGoal()){
             _players.get(_currentPlayer).nextGoal();
         }
-        _currentPlayer = (_currentPlayer + 1)%4;
-        _tilePlaced = false;
+        _currentPlayer = (_currentPlayer + 1)%4; //on prends le joueur suivant
+        _tilePlaced = false; //on reinitialise le tour
         notifyNextPlayerTurn();
     }
 
+    /**
+     * recupere le goal d'une certaine tuile
+     * @param tile la tuile pour laquelle on veut l'obtenir
+     * @return Goal le goal de la tuille, peut etre null
+     */
     public Goal getTileGoal(Tile tile){
         return tile.getGoal();
     }
 
+    /**
+     * deplace le joueur d'une case dans une direction
+     * @param direction la direction de laquelle le joueur vient
+     */
     public void movePlayer(Direction direction) {
         //on recupere la tuile sur laquell on est
         Tile current = _boardGame.getTileAt(_players.get(_currentPlayer).getPosition());
@@ -181,20 +234,37 @@ public class Game {
         _boardGame.displayBoard();
     }
 
+    /**
+     * fait tourner la tuile non placee de 90 degres dans le sens horaire
+     */
     public void rotateOutTile(){
         _boardGame.rotateOutTile();
     }
 
+    /**
+     * ajoute un observer au jeu
+     * @param observer l'observeur a ajouter
+     */
     public void addGameObserver(GameObserver observer){
         _observers.add(observer);
     }
 
+    /**
+     * notifie tous les observeurs lorsqu'on passe au tour suivant
+     */
     private void notifyNextPlayerTurn(){
         for (GameObserver observer: _observers) {
             observer.reactToNextPlayerTurn(_players.get(_currentPlayer), _boardGame.getOutTile());
         }
     }
 
+    /**
+     * ajoute les observeurs à toutes les classes observables du jeu
+     * @param dc DisplayControls la classe qui affiche les controles (deplacement du joueur et fin du tour)
+     * @param db DisplayBoard la classe qui affiche le plateau
+     * @param dp DisplayPlayer la classe qui affiche les informations sur les joueurs (objectifs)
+     * @param de DisplayEnd la classe qui affiche le gagnant du jeu
+     */
     public void addAllObservers(DisplayControls dc, DisplayBoard db, DisplayPlayers dp, DisplayEnd de){
         addGameObserver(dc);
         _boardGame.addBoardObserver(db);

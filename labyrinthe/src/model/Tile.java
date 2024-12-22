@@ -10,6 +10,10 @@ public class Tile {
     private Goal _goal; //Objectif qui se site sur la tuile (peut etre null)
     private ArrayList<TileObserver> _observers;
 
+    /**
+     * cree une tuile
+     * @param inputs bool[4] contenant true si un chemin traverse ce coté, false sinon
+     */
      Tile(boolean[] inputs){
         _observers = new ArrayList<>();
         _inputs = Arrays.copyOf(inputs, 4);
@@ -19,6 +23,11 @@ public class Tile {
         _goal = null;
     }
 
+    /**
+     * creee une tuile en lui donnant une orientation
+     * @param inputs bool[4] contenant true si un chemin traverse ce coté, false sinon
+     * @param orientation la direction de son orientation de depart
+     */
      Tile(boolean[] inputs, Direction orientation){
         _observers = new ArrayList<>();
         _inputs = Arrays.copyOf(inputs, 4);
@@ -27,9 +36,17 @@ public class Tile {
         _goal = null;
     }
 
+    /**
+     * @return le goal present sur cette tuile, null s'il n'y en a pas
+     */
     public Goal getGoal(){
         return _goal;
     }
+
+    /**
+     * place un objectif sur la tuile
+     * @param goal le goal a placer sur cette tuile
+     */
     void setGoal(Goal goal){
         _goal = goal;
     }
@@ -133,10 +150,17 @@ public class Tile {
         };
     }
 
+    /**
+     * ajoute un observeur a la tuile
+     * @param observer l'observeur a ajouter
+     */
     public void addTileObserver(TileObserver observer){
         _observers.add(observer);
     }
 
+    /**
+     * notifie tous les observeurs lorsque la tuile tourne
+     */
     private void notifyRotate(){
         for (TileObserver observer: _observers) {
             observer.reactToRotate(getType(), getOrientation(), getGoal());
